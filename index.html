@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Lactancia Contigo — Plataforma Digital de Acompañamiento en Lactancia Materna</title>
+<meta name="description" content="Proyecto de salud digital para el acompañamiento en lactancia materna postparto en Chile">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="scroll-progress"></div>
+
+<nav class="navbar">
+<div class="nav-inner">
+<a href="#portada" class="nav-logo">🤱 Lactancia Contigo</a>
+<button class="nav-toggle" aria-label="Menú">☰</button>
+<div class="nav-links">
+<a href="#portada">Inicio</a>
+<a href="#contexto">Contexto</a>
+<a href="#problema">Problema</a>
+<a href="#justificacion">Justificación</a>
+<a href="#solucion">Solución</a>
+<a href="#objetivos">Objetivos</a>
+<a href="#funcionalidades">Funciones</a>
+<a href="#matrona">Matrona</a>
+<a href="#esalud">E-Salud</a>
+<a href="#ontologia">Ontología</a>
+<a href="#etica">Ética</a>
+<a href="#calidad">Calidad</a>
+<a href="#brechas">Brechas</a>
+<a href="#caso">Caso</a>
+<a href="#innovacion">Innovación</a>
+<a href="#gestion">Gestión</a>
+<a href="#evaluacion">Evaluación</a>
+<a href="#conclusion">Conclusión</a>
+</div>
+</div>
+</nav>
+
+<!-- ===== 1. PORTADA ===== -->
+<section class="section hero" id="portada">
+<div class="section-inner">
+<div class="reveal">
+<img src="uss-logo.svg" alt="Logo Universidad San Sebastián" class="uss-logo">
+</div>
+<div class="reveal">
+<div class="hero-badge"><span class="dot"></span> Proyecto Salud Digital 2026</div>
+</div>
+<h1 class="reveal reveal-delay-1">Lactancia Contigo</h1>
+<p class="hero-sub reveal reveal-delay-2">Plataforma digital de acompañamiento en lactancia materna postparto en Chile: conectando a madres con matronas a través de la tecnología para una lactancia exitosa.</p>
+<div class="hero-meta reveal reveal-delay-3">
+<span>🎓 Universidad San Sebastián</span>
+<span>👩‍⚕️ Obstetricia y Puericultura</span>
+<span>📅 2026</span>
+</div>
+<div class="hero-team reveal reveal-delay-3">
+<p class="team-docente">👨‍🏫 Docente: <strong>Cristhofer Zurita</strong></p>
+<p class="team-label">👥 Integrantes:</p>
+<div class="team-names">
+<span>María José Chávez</span>
+<span>Constanza Díaz</span>
+<span>Analía Méndez</span>
+<span>Brenda Millaneri</span>
+<span>Valentina Peran</span>
+<span>Natalia Revolledo</span>
+<span>Belén Uribe</span>
+<span>Kasandra Velásquez</span>
+<span>Marianne Yunge</span>
+</div>
+</div>
+<div class="hero-illustration reveal reveal-delay-4">🤱</div>
+</div>
+</section>
+
+<!-- ===== 2. CONTEXTO ===== -->
+<section class="section" id="contexto">
+<div class="section-inner">
+<span class="section-tag reveal">Contexto</span>
+<h2 class="section-title reveal">Contexto en Salud Pública en Chile</h2>
+<p class="section-subtitle reveal">La lactancia materna constituye una de las intervenciones más costo-efectivas para la reducción de morbimortalidad infantil y materna a nivel global.</p>
+
+<div class="stats-row reveal">
+<div class="stat-card"><div class="stat-number" data-target="820" data-suffix="k">0</div><div class="stat-label">Muertes infantiles prevenibles/año con LM (OMS)</div></div>
+<div class="stat-card"><div class="stat-number" data-target="57" data-suffix="%">0</div><div class="stat-label">Lactancia exclusiva al 6° mes en Chile (2023)</div></div>
+<div class="stat-card"><div class="stat-number" data-target="20" data-suffix="k">0</div><div class="stat-label">Muertes maternas evitables/año (Lancet)</div></div>
+</div>
+
+<div class="two-cols reveal">
+<div class="content-block">
+<h3>🏛️ Importancia Clínica de la Lactancia Materna</h3>
+<p>La Organización Mundial de la Salud (OMS) y UNICEF recomiendan la lactancia materna exclusiva (LME) durante los primeros seis meses de vida, seguida de alimentación complementaria adecuada hasta los dos años o más. La leche materna proporciona todos los nutrientes necesarios, anticuerpos protectores (IgA secretora), factores de crecimiento y prebióticos que fortalecen el microbioma intestinal del lactante.</p>
+<p>La evidencia científica demuestra que la LME reduce en un 13% la mortalidad infantil por causas prevenibles, disminuye la incidencia de infecciones respiratorias agudas en un 72%, de diarreas en un 50%, y de otitis media en un 23%. Además, se asocia a menor riesgo de obesidad infantil, diabetes tipo 2 y leucemia.</p>
+<p>Para la madre, la lactancia disminuye el riesgo de cáncer de mama premenopáusico en un 20%, cáncer de ovario, diabetes tipo 2 y depresión postparto. Favorece la involución uterina y fortalece el vínculo afectivo madre-hijo.</p>
+</div>
+<div class="content-block">
+<h3>🇨🇱 Políticas Públicas en Chile</h3>
+<p>La <strong>Estrategia Nacional de Salud 2021-2030</strong> del Ministerio de Salud establece metas específicas para el aumento de la lactancia materna exclusiva al sexto mes. Chile cuenta con una trayectoria importante en promoción de LM a través del programa <strong>Chile Crece Contigo</strong>, la Iniciativa Hospital Amigo del Niño (IHAN) y las normativas de protección a la maternidad.</p>
+<p>Desde la Atención Primaria de Salud (APS), los CESFAM constituyen el principal punto de contacto para el seguimiento de la diada madre-hijo. Sin embargo, la cobertura de controles postparto es insuficiente durante las primeras semanas, período crítico donde se producen la mayoría de los abandonos de lactancia.</p>
+<p>El <strong>Programa Nacional de Salud Digital</strong> (2018-2022 y su actualización) promueve la incorporación de tecnologías para mejorar el acceso y continuidad del cuidado, alineándose con la estrategia de transformación digital del sistema público.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ===== 3. PROBLEMA ===== -->
+<section class="section" id="problema">
+<div class="section-inner">
+<span class="section-tag reveal">Problema</span>
+<h2 class="section-title reveal">Identificación del Problema</h2>
+<p class="section-subtitle reveal">Existe una brecha crítica entre el alta hospitalaria y el primer control en APS, dejando a las madres sin acompañamiento profesional durante el período más vulnerable de la lactancia.</p>
+
+<div class="cards-grid reveal">
+<div class="card">
+<div class="card-icon pink">🚪</div>
+<h3>Falta de Acompañamiento Postparto</h3>
+<p>Tras el alta hospitalaria (24-48 horas postcesárea, 12-24 horas posparto vaginal), las madres enfrentan el establecimiento de la lactancia sin apoyo profesional continuo. El primer control en CESFAM suele realizarse entre 7 y 10 días después, dejando un vacío asistencial crítico durante las primeras horas y días donde se consolida o abandona la lactancia.</p>
+</div>
+<div class="card">
+<div class="card-icon green">📚</div>
+<h3>Déficit en Educación Prenatal y Postnatal</h3>
+<p>Los talleres prenatales tienen baja cobertura y asistencia. Muchas madres llegan al puerperio sin conocimientos sobre técnicas de acople, posiciones de amamantamiento, signos de transferencia efectiva de leche y manejo de complicaciones frecuentes como grietas del pezón, ingurgitación mamaria o mastitis.</p>
+</div>
+<div class="card">
+<div class="card-icon pink">🏥</div>
+<h3>Barreras de Acceso a Profesionales</h3>
+<p>La distribución inequitativa de matronas, las largas listas de espera en APS, la distancia geográfica en zonas rurales y la falta de horarios compatibles con el puerperio inmediato dificultan el acceso oportuno a consejería profesional cuando más se necesita.</p>
+</div>
+<div class="card">
+<div class="card-icon green">💭</div>
+<h3>Mitos Culturales Persistentes</h3>
+<p>Creencias como "mi leche no es suficiente", "el calostro no alimenta", "hay que complementar con fórmula desde el inicio" o "la lactancia no debe doler nunca" generan inseguridad materna y decisiones de abandono precoz basadas en información errónea transmitida intergeneracionalmente.</p>
+</div>
+</div>
+
+<div class="case-box reveal" style="margin-top:32px;">
+<span class="quote-icon">⚠️</span>
+<h4>Consecuencias Clínicas y Sociales</h4>
+<p>El abandono precoz de la lactancia incrementa la incidencia de infecciones gastrointestinales y respiratorias en lactantes, contribuye a la malnutrición, aumenta los costos sanitarios por hospitalizaciones evitables, y afecta el desarrollo cognitivo y emocional. A nivel materno, se asocia a mayor riesgo de depresión postparto, dificultades en el vínculo y sentimientos de culpa e inadecuación.</p>
+</div>
+</div>
+</section>
+
+<!-- ===== 4. JUSTIFICACIÓN ===== -->
+<section class="section" id="justificacion">
+<div class="section-inner">
+<span class="section-tag reveal">Justificación</span>
+<h2 class="section-title reveal">¿Por qué una Solución Digital?</h2>
+
+<div class="two-cols reveal">
+<div class="content-block">
+<h3>🔗 La Brecha en Continuidad del Cuidado</h3>
+<p>El modelo actual de atención en Chile presenta una fragmentación significativa entre el nivel hospitalario (donde ocurre el parto) y la APS (donde se realiza el seguimiento). Esta desconexión genera un "período ciego" donde las madres carecen de acompañamiento profesional justo cuando enfrentan los mayores desafíos de la lactancia: la bajada de leche, el acople correcto y la interpretación de señales del recién nacido.</p>
+<p>La salud digital, entendida como el uso de tecnologías de información y comunicación (TIC) aplicadas al cuidado de la salud, permite crear un puente virtual que asegura la continuidad asistencial. Las intervenciones basadas en mHealth han demostrado aumentar las tasas de LME entre un 10% y 25% según revisiones sistemáticas publicadas en el Journal of Medical Internet Research (JMIR).</p>
+</div>
+<div class="content-block">
+<h3>📱 Telesalud en Chile: Contexto Favorable</h3>
+<p>Chile presenta condiciones óptimas para la implementación de soluciones digitales en salud: un 92% de penetración de internet, más del 85% de la población con acceso a smartphones, y un marco regulatorio en desarrollo a través de la <strong>Estrategia de Salud Digital</strong> del MINSAL.</p>
+<p>La pandemia de COVID-19 aceleró la adopción de teleconsultas en el sistema público, demostrando que tanto los profesionales como las usuarias pueden adaptarse a modalidades de atención remota. Esta experiencia constituye una base cultural y tecnológica sobre la cual construir soluciones más sofisticadas y específicas como la plataforma propuesta.</p>
+<p>El <strong>Programa Nacional de Telesalud</strong> promueve activamente la incorporación de herramientas digitales en la APS, generando un entorno institucional favorable para la implementación de proyectos como Lactancia Contigo.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ===== 5-6. SOLUCIÓN ===== -->
+<section class="section" id="solucion">
+<div class="section-inner">
+<span class="section-tag reveal">Solución</span>
+<h2 class="section-title reveal">Lactancia Contigo: La Plataforma</h2>
+<p class="section-subtitle reveal">Una plataforma digital integral de acompañamiento en lactancia materna, diseñada para operar dentro del ecosistema de la Atención Primaria de Salud chilena.</p>
+
+<div class="two-cols reveal">
+<div class="content-block">
+<h3>💡 ¿Qué es?</h3>
+<p>Lactancia Contigo es una aplicación web y móvil que conecta a madres con lactantes de 0 a 6 meses con matronas de su CESFAM, ofreciendo acompañamiento continuo, educación basada en evidencia y seguimiento personalizado del proceso de lactancia. La plataforma funciona como extensión digital del cuidado presencial, no como sustituto, fortaleciendo el modelo de APS.</p>
+<h3 style="margin-top:20px;">🏥 Contexto de Implementación</h3>
+<p>Se implementa en los Centros de Salud Familiar (CESFAM) del sistema público, integrándose al flujo de atención existente. Cada madre es vinculada a su matrona de sector, quien supervisa su proceso a través de la plataforma. Se incorpora desde el control prenatal del tercer trimestre y se mantiene activa hasta los 6 meses postparto.</p>
+</div>
+<div class="content-block">
+<h3>👥 Público Objetivo e Innovación</h3>
+<p><strong>Primario:</strong> Madres con lactantes de 0 a 6 meses atendidas en el sistema público de salud (FONASA), con especial foco en primigestas y madres en situación de vulnerabilidad social.</p>
+<p><strong>Secundario:</strong> Matronas/es de APS que requieren herramientas para optimizar el seguimiento remoto y la educación en lactancia.</p>
+<p style="margin-top:12px;"><strong>Innovación:</strong> A diferencia de apps genéricas de maternidad, Lactancia Contigo se integra al sistema de salud público chileno, vincula a cada madre con su profesional tratante y utiliza inteligencia artificial para personalizar las recomendaciones según el perfil clínico y social de cada diada madre-hijo.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ===== 7. OBJETIVOS ===== -->
+<section class="section" id="objetivos">
+<div class="section-inner">
+<span class="section-tag reveal">Objetivos</span>
+<h2 class="section-title reveal">Objetivos del Proyecto</h2>
+
+<div class="case-box reveal" style="margin-bottom:30px;">
+<h4>🎯 Objetivo General</h4>
+<p>Desarrollar e implementar una plataforma digital de acompañamiento en lactancia materna que, integrada al modelo de Atención Primaria de Salud, permita mejorar las tasas de lactancia materna exclusiva al sexto mes en población usuaria de CESFAM, mediante el fortalecimiento de la continuidad del cuidado entre el nivel hospitalario y la atención primaria en Chile.</p>
+</div>
+
+<div class="cards-grid reveal">
+<div class="card">
+<div class="card-icon pink">1</div>
+<h3>OE1 — Continuidad Asistencial</h3>
+<p>Reducir en un 40% la brecha de contacto profesional entre el alta hospitalaria y el primer control postparto en APS, mediante la habilitación de canales digitales de comunicación matrona-madre durante las primeras 72 horas posparto.</p>
+</div>
+<div class="card">
+<div class="card-icon green">2</div>
+<h3>OE2 — Educación Basada en Evidencia</h3>
+<p>Proporcionar contenido educativo multimedia validado por profesionales de obstetricia, logrando que al menos el 80% de las usuarias complete los módulos sobre técnica de lactancia, signos de alarma y manejo de complicaciones frecuentes durante los primeros 30 días.</p>
+</div>
+<div class="card">
+<div class="card-icon pink">3</div>
+<h3>OE3 — Detección Precoz</h3>
+<p>Implementar un sistema de seguimiento digital con alertas automatizadas que permita identificar precozmente al menos el 70% de los casos con riesgo de abandono de lactancia, facilitando la intervención oportuna de la matrona.</p>
+</div>
+<div class="card">
+<div class="card-icon green">4</div>
+<h3>OE4 — Satisfacción Usuaria</h3>
+<p>Alcanzar un índice de satisfacción superior al 85% entre las madres usuarias de la plataforma, evaluado mediante encuesta estandarizada al tercer y sexto mes de uso, considerando variables de accesibilidad, utilidad y experiencia de usuario.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ===== 8. FUNCIONALIDADES ===== -->
+<section class="section" id="funcionalidades">
+<div class="section-inner">
+<span class="section-tag reveal">Funcionalidades</span>
+<h2 class="section-title reveal">Funcionalidades de la Plataforma</h2>
+<p class="section-subtitle reveal">Cada módulo ha sido diseñado para responder a necesidades reales identificadas en el proceso de lactancia materna.</p>
+
+<div class="cards-grid reveal">
+<div class="card">
+<div class="card-icon pink">💬</div>
+<h3>Chat con Matrona</h3>
+<p>Canal de mensajería asíncrona y sincrónica que conecta a cada madre con su matrona de sector. Permite enviar texto, imágenes (para evaluar acople o lesiones del pezón) y audios. La matrona puede responder con orientaciones personalizadas, derivar a control presencial si lo requiere, o escalar a especialista. Disponible en horario extendido con respuesta garantizada en menos de 4 horas hábiles.</p>
+</div>
+<div class="card">
+<div class="card-icon green">📊</div>
+<h3>Seguimiento Digital Continuo</h3>
+<p>Registro estructurado de indicadores clave: frecuencia y duración de las tomas, pañales mojados, curva de peso del lactante, estado emocional materno (escala de Edimburgo adaptada) y adherencia a LME. Los datos generan un dashboard clínico que la matrona puede revisar antes de cada control, optimizando la consulta presencial.</p>
+</div>
+<div class="card">
+<div class="card-icon pink">🎬</div>
+<h3>Videos Educativos</h3>
+<p>Biblioteca multimedia con contenido validado por comité de expertos: técnicas de acople en diferentes posiciones (cuna, rugby, acostada), extracción y conservación de leche, manejo de complicaciones, y alimentación materna. Los videos se desbloquean progresivamente según la edad del lactante, asegurando pertinencia temporal.</p>
+</div>
+<div class="card">
+<div class="card-icon green">💡</div>
+<h3>Tips Personalizados</h3>
+<p>Sistema de notificaciones inteligentes que envía recomendaciones personalizadas basadas en el perfil de cada diada: edad gestacional, tipo de parto, paridad, factores de riesgo identificados y patrones de uso de la plataforma. Los tips se adaptan según la fase de lactancia (calostro, transicional, madura).</p>
+</div>
+<div class="card">
+<div class="card-icon pink">🔔</div>
+<h3>Alertas Clínicas</h3>
+<p>Sistema automatizado de alertas tempranas que notifica a la matrona cuando se detectan patrones de riesgo: disminución en frecuencia de tomas, baja de peso significativa, signos de depresión postparto, o inactividad prolongada en la plataforma. Permite intervención proactiva antes de que ocurra el abandono de la lactancia.</p>
+</div>
+<div class="card">
+<div class="card-icon green">📅</div>
+<h3>Agenda de Controles</h3>
+<p>Integración con calendario de controles del CESFAM. Envía recordatorios automatizados, permite confirmar o reagendar citas, y genera resúmenes pre-consulta con los datos registrados en la plataforma para optimizar el tiempo del control presencial.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ===== 9. ROL DE LA MATRONA ===== -->
+<section class="section" id="matrona">
+<div class="section-inner">
+<span class="section-tag reveal">Rol Profesional</span>
+<h2 class="section-title reveal">Rol de la Matrona/Matrón</h2>
+<p class="section-subtitle reveal">La matrona es el eje central de la plataforma: su experticia clínica y competencias en consejería son irremplazables. La tecnología amplifica su alcance.</p>
+
+<div class="cards-grid reveal">
+<div class="card">
+<div class="card-icon pink">🩺</div>
+<h3>Consejería en Lactancia</h3>
+<p>La matrona ejerce la consejería en lactancia como competencia profesional fundamental, aplicando los principios de la comunicación efectiva y la escucha activa. A través de la plataforma, puede realizar consejería asíncrona mediante mensajería, evaluando imágenes del acople enviadas por la madre, identificando problemas de técnica y brindando orientación personalizada. Esta función se sustenta en las competencias establecidas por la International Board of Lactation Consultant Examiners (IBLCE).</p>
+</div>
+<div class="card">
+<div class="card-icon green">📋</div>
+<h3>Evaluación Clínica Remota</h3>
+<p>Mediante los datos registrados en la plataforma (frecuencia de tomas, patrón de eliminación, curva ponderal), la matrona realiza una evaluación clínica a distancia que complementa el examen presencial. Puede detectar precozmente signos de hipogalactia, ictericia neonatal, deshidratación o problemas de acople, derivando oportunamente a control presencial o urgencia según criterio clínico profesional.</p>
+</div>
+<div class="card">
+<div class="card-icon pink">📖</div>
+<h3>Educación en Salud</h3>
+<p>Diseña, valida y actualiza el contenido educativo de la plataforma, asegurando que esté basado en evidencia científica actualizada y sea culturalmente pertinente. Adapta los mensajes educativos al perfil de cada madre, considerando su nivel educacional, experiencia previa de lactancia, red de apoyo familiar y factores de riesgo psicosocial identificados en el control prenatal.</p>
+</div>
+<div class="card">
+<div class="card-icon green">💚</div>
+<h3>Acompañamiento Emocional</h3>
+<p>Más allá del aspecto técnico, la matrona provee contención emocional a través de la plataforma. El postparto es un período de alta vulnerabilidad psicológica, y la disponibilidad de un canal de comunicación con la profesional de confianza reduce la ansiedad materna, favorece la autoeficacia y contribuye a la prevención de la depresión postparto. Este rol se conecta con el modelo de cuidados centrados en la persona de la APS.</p>
+</div>
+</div>
+
+<div class="case-box reveal" style="margin-top:30px;">
+<h4>Relación con APS y Continuidad del Cuidado</h4>
+<p>La plataforma fortalece el modelo de salud familiar al permitir que la matrona de sector mantenga un vínculo activo con las madres de su población a cargo entre los controles presenciales. Esto materializa el principio de continuidad del cuidado que fundamenta la APS, transformando la atención episódica en un acompañamiento longitudinal. El rol de la matrona como gestora del cuidado se potencia al disponer de datos objetivos y una vía de comunicación permanente con sus usuarias.</p>
+</div>
+</div>
+</section>
+
+<!-- ===== 10. E-SALUD ===== -->
+<section class="section" id="esalud">
+<div class="section-inner">
+<span class="section-tag reveal">E-Salud</span>
+<h2 class="section-title reveal">Relación con E-Salud</h2>
+<p class="section-subtitle reveal">Lactancia Contigo se enmarca en los tres pilares de la salud digital definidos por la OMS y el Programa Nacional de Telesalud de Chile.</p>
+
+<div class="cards-grid reveal">
+<div class="card">
+<div class="card-icon pink">🖥️</div>
+<h3>Telemedicina</h3>
+<p>La plataforma implementa teleconsulta asíncrona entre matrona y madre, permitiendo evaluación clínica remota mediante el análisis de datos registrados, fotografías de la lactancia y reportes automatizados. Esto se alinea con la normativa técnica de telemedicina del MINSAL (Resolución Exenta N°856/2018) y la Ley N°21.541 de Telesalud, que regula la prestación de servicios de salud a distancia en Chile, otorgando el marco legal para la teleconsulta por profesionales no médicos como matronas.</p>
+</div>
+<div class="card">
+<div class="card-icon green">🎓</div>
+<h3>Teleeducación</h3>
+<p>El módulo educativo constituye una intervención de teleeducación en salud, proporcionando contenido multimedia validado científicamente, accesible 24/7 desde el dispositivo móvil de la usuaria. Los videos, infografías y módulos interactivos siguen principios de diseño instruccional adaptativo, permitiendo que cada madre acceda al contenido pertinente según su etapa de lactancia y necesidades específicas.</p>
+</div>
+<div class="card">
+<div class="card-icon pink">🤝</div>
+<h3>Teleasistencia</h3>
+<p>El sistema de alertas, seguimiento continuo y comunicación proactiva constituye teleasistencia sanitaria: monitoreo remoto del proceso de lactancia con intervención ante desviaciones. Esto permite detectar y abordar problemas antes de que escalen, reduciendo consultas de urgencia innecesarias y hospitalizaciones evitables por complicaciones asociadas al abandono de lactancia.</p>
+</div>
+</div>
+
+<div class="content-block reveal" style="margin-top:30px;">
+<h3>📋 Alineamiento con Políticas Nacionales</h3>
+<p>El proyecto se articula con la <strong>Estrategia de Transformación Digital en Salud</strong> del MINSAL, que promueve la incorporación de TIC en todos los niveles de atención. Asimismo, se vincula con los Objetivos Sanitarios de la Década 2021-2030, particularmente en los ejes de salud materno-infantil y fortalecimiento de la APS. La plataforma contribuye al cumplimiento de las metas del programa Chile Crece Contigo al fortalecer el acompañamiento durante los primeros meses de vida.</p>
+</div>
+</div>
+</section>
+
+<!-- ===== 11. ONTOLOGÍA ===== -->
+<section class="section" id="ontologia">
+<div class="section-inner">
+<span class="section-tag reveal">Ontología</span>
+<h2 class="section-title reveal">Ontología e Interoperabilidad</h2>
+
+<div class="two-cols reveal">
+<div class="content-block">
+<h3>🔄 Interoperabilidad en Salud</h3>
+<p>La interoperabilidad se define como la capacidad de diferentes sistemas de información en salud para intercambiar, interpretar y utilizar datos de manera coordinada. Lactancia Contigo se diseña siguiendo estándares internacionales para garantizar la integración con los sistemas clínicos existentes en Chile.</p>
+<p>Se implementa el estándar <strong>HL7 FHIR (Fast Healthcare Interoperability Resources)</strong>, que permite el intercambio de recursos clínicos estructurados como datos del paciente, observaciones clínicas, planes de cuidado y resultados. Esto facilita la conexión con SIDRA (Sistema de Información de la Red Asistencial), la ficha clínica electrónica de APS y los registros del Programa Nacional de Inmunizaciones.</p>
+</div>
+<div class="content-block">
+<h3>🏗️ Estándares y Taxonomías</h3>
+<p>La plataforma utiliza terminologías estandarizadas como <strong>SNOMED-CT</strong> para la codificación de diagnósticos y procedimientos relacionados con la lactancia, y <strong>CIE-10</strong> para la clasificación de complicaciones. Los datos de seguimiento se estructuran según el modelo de información de openEHR, permitiendo la portabilidad y reutilización de datos clínicos.</p>
+<p>La arquitectura de datos implementa un modelo ontológico que define las relaciones semánticas entre conceptos clave: madre, lactante, tipo de lactancia, complicaciones, intervenciones y resultados. Esto permite no solo el registro sino el análisis inteligente de datos para la toma de decisiones clínicas y la generación de indicadores poblacionales.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ===== 12. ÉTICA ===== -->
+<section class="section" id="etica">
+<div class="section-inner">
+<span class="section-tag reveal">Ética y Legal</span>
+<h2 class="section-title reveal">Aspectos Éticos, Legales y Ciberseguridad</h2>
+
+<div class="cards-grid reveal">
+<div class="card">
+<div class="card-icon pink">🔒</div>
+<h3>Protección de Datos Personales</h3>
+<p>La plataforma cumple con la <strong>Ley 19.628</strong> sobre Protección de la Vida Privada y sus modificaciones. Los datos personales y de salud se clasifican como datos sensibles, requiriendo consentimiento expreso e informado para su recopilación y tratamiento. Se implementan principios de minimización de datos, limitación de finalidad y proporcionalidad en el tratamiento de información.</p>
+</div>
+<div class="card">
+<div class="card-icon green">📜</div>
+<h3>Confidencialidad Clínica</h3>
+<p>Todos los datos clínicos se manejan bajo estricta confidencialidad, alineándose con el secreto profesional que rige la práctica de la matrona según el Código de Ética del Colegio de Matronas de Chile. El acceso a la información está segmentado por roles: cada matrona solo visualiza datos de las madres de su sector, y existen protocolos de auditoría para todo acceso a datos sensibles.</p>
+</div>
+<div class="card">
+<div class="card-icon pink">✅</div>
+<h3>Consentimiento Informado Digital</h3>
+<p>El proceso de consentimiento informado se implementa de forma digital, cumpliendo con la Ley 20.584 de Derechos y Deberes del Paciente. La madre recibe información clara sobre: qué datos se recopilan, con qué finalidad, quién tiene acceso, por cuánto tiempo se almacenan, y cómo ejercer sus derechos de acceso, rectificación y eliminación. El consentimiento es revocable en cualquier momento.</p>
+</div>
+<div class="card">
+<div class="card-icon green">🛡️</div>
+<h3>Ciberseguridad</h3>
+<p>Se implementan medidas de seguridad técnicas y organizativas: cifrado end-to-end (AES-256) para datos en tránsito y reposo, autenticación multifactor para profesionales, servidores alojados en territorio chileno conforme a la normativa de datos de salud, respaldos automatizados, pruebas de penetración periódicas y plan de respuesta ante incidentes de seguridad.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ===== 13. CALIDAD ===== -->
+<section class="section" id="calidad">
+<div class="section-inner">
+<span class="section-tag reveal">Calidad</span>
+<h2 class="section-title reveal">Estándares de Calidad y Seguridad</h2>
+
+<div class="two-cols reveal">
+<div class="content-block">
+<h3>📋 Protocolos Clínicos</h3>
+<p>Todo el contenido clínico y las recomendaciones de la plataforma se basan en guías de práctica clínica actualizadas: la Guía Perinatal del MINSAL (2015), las recomendaciones de la OMS sobre lactancia materna (2023), y los protocolos de la Academy of Breastfeeding Medicine (ABM). Un comité clínico multidisciplinario revisa y actualiza los contenidos semestralmente.</p>
+<p>Los algoritmos de alertas y detección de riesgo son validados por un panel de expertos en lactancia, y las respuestas automatizadas incluyen siempre la recomendación de consultar a la matrona cuando la situación lo requiere, evitando la sustitución del juicio clínico profesional.</p>
+</div>
+<div class="content-block">
+<h3>📊 Indicadores de Calidad</h3>
+<p>La plataforma implementa un sistema de monitoreo de calidad basado en indicadores medibles: tiempo de respuesta del chat (meta <4 horas), tasa de resolución de consultas, NPS (Net Promoter Score) de las usuarias, tasa de derivación a control presencial, y concordancia entre evaluación remota y hallazgos presenciales. Estos indicadores se reportan mensualmente al equipo directivo del CESFAM para la mejora continua del servicio.</p>
+<p>Se aplican estándares de usabilidad según las heurísticas de Nielsen para interfaces de salud, garantizando accesibilidad WCAG 2.1 nivel AA, y se realizan pruebas de usabilidad con madres reales antes de cada actualización mayor.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ===== 14. BRECHAS ===== -->
+<section class="section" id="brechas">
+<div class="section-inner">
+<span class="section-tag reveal">Brechas Digitales</span>
+<h2 class="section-title reveal">Brechas Digitales y Aporte Tecnológico</h2>
+
+<div class="two-cols reveal">
+<div class="content-block">
+<h3>📱 ¿Qué son las Brechas Digitales?</h3>
+<p>Las brechas digitales representan las desigualdades en el acceso, uso y apropiación de tecnologías de información y comunicación entre distintos grupos poblacionales. En Chile, si bien la penetración de internet supera el 90%, persisten brechas significativas asociadas a edad, nivel socioeconómico, ruralidad, nivel educacional y alfabetización digital.</p>
+<p>En el contexto de salud materna, estas brechas se manifiestan en: madres sin acceso a datos móviles, baja alfabetización digital en población vulnerable, desconfianza hacia herramientas tecnológicas en salud, y falta de dispositivos adecuados para acceder a plataformas complejas.</p>
+</div>
+<div class="content-block">
+<h3>🌉 Cómo la Plataforma Reduce Brechas</h3>
+<p><strong>Diseño inclusivo:</strong> Interfaz simple e intuitiva con iconografía clara, tamaños de texto ajustables, y soporte para lectores de pantalla. Se privilegia el bajo consumo de datos móviles y la compatibilidad con dispositivos de gama baja.</p>
+<p><strong>Modo offline:</strong> Los contenidos educativos pueden descargarse para visualización sin conexión, permitiendo el acceso en zonas con conectividad limitada.</p>
+<p><strong>Capacitación:</strong> Se incluye un tutorial interactivo de onboarding y la matrona acompaña presencialmente el primer uso de la plataforma durante el control prenatal.</p>
+<p><strong>Acceso alternativo:</strong> Para madres sin smartphone, se ofrece acceso vía SMS para alertas básicas y un canal telefónico de respaldo.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ===== 15. CASO DE USO ===== -->
+<section class="section" id="caso">
+<div class="section-inner">
+<span class="section-tag reveal">Caso de Uso</span>
+<h2 class="section-title reveal">Caso de Uso: Historia de María</h2>
+
+<div class="case-box reveal">
+<span class="quote-icon">📖</span>
+<h4>María, 23 años — Madre Primeriza</h4>
+<p>María es una madre primeriza de 23 años, atendida en el CESFAM de su comuna en la Región Metropolitana. Durante su embarazo, asistió a los controles prenatales donde su matrona, Claudia, le presentó la plataforma Lactancia Contigo y la ayudó a crear su cuenta.</p>
+<p style="margin-top:12px;">Tras un parto vaginal sin complicaciones, María recibe el alta a las 24 horas. En casa, al segundo día, experimenta dolor intenso al amamantar y observa grietas en ambos pezones. Su bebé llora constantemente y ella siente que "su leche no alcanza". Su suegra le sugiere dar fórmula.</p>
+<p style="margin-top:12px;">Angustiada, María abre la app y envía un mensaje a Claudia con una foto del acople. En 2 horas, Claudia responde: identifica un acople superficial, le envía un video de corrección de técnica y le explica que el llanto frecuente es normal en la bajada de leche. Le indica aplicar leche materna en las grietas y le agenda una videollamada para el día siguiente.</p>
+<p style="margin-top:12px;">En la videollamada, Claudia guía a María para mejorar la posición. Le recuerda que el calostro es suficiente y que la bajada de leche ocurrirá entre el día 3 y 5. María recibe tips diarios personalizados y registra las tomas en la app. Al día 5, la bajada de leche llega y el bebé comienza a ganar peso. María continúa con LME gracias al apoyo oportuno de su matrona a través de la plataforma.</p>
+</div>
+</div>
+</section>
+
+<!-- ===== 16. FLUJO ===== -->
+<section class="section" id="flujo">
+<div class="section-inner">
+<span class="section-tag reveal">Flujo de Uso</span>
+<h2 class="section-title reveal">Flujo de Uso Paso a Paso</h2>
+<p class="section-subtitle reveal">Desde el registro hasta el seguimiento continuo, un recorrido claro y sencillo.</p>
+
+<div class="flow-steps reveal">
+<div class="flow-step"><h4>Registro</h4><p>La matrona registra a la madre durante el control prenatal del tercer trimestre. Se crea el perfil con datos clínicos relevantes.</p></div>
+<div class="flow-step"><h4>Onboarding</h4><p>Tutorial interactivo de la app. La matrona acompaña el primer uso presencialmente.</p></div>
+<div class="flow-step"><h4>Alta y Activación</h4><p>Al alta hospitalaria se activa el seguimiento activo. La plataforma envía el primer contacto digital.</p></div>
+<div class="flow-step"><h4>Uso Diario</h4><p>La madre registra tomas, consulta videos, envía dudas por chat y recibe tips personalizados.</p></div>
+<div class="flow-step"><h4>Seguimiento</h4><p>La matrona revisa dashboards, responde consultas, activa alertas y programa controles presenciales.</p></div>
+</div>
+</div>
+</section>
+
+<!-- ===== 17. INNOVACIÓN ===== -->
+<section class="section" id="innovacion">
+<div class="section-inner">
+<span class="section-tag reveal">Innovación</span>
+<h2 class="section-title reveal">Innovación Tecnológica</h2>
+<p class="section-subtitle reveal">Lactancia Contigo incorpora tecnologías emergentes para optimizar la experiencia y los resultados clínicos.</p>
+
+<div class="cards-grid reveal">
+<div class="card">
+<div class="card-icon pink">🤖</div>
+<h3>IA para Recomendaciones</h3>
+<p>Un motor de inteligencia artificial analiza los datos registrados por la madre (frecuencia de tomas, patrones de sueño del lactante, estado emocional) y genera recomendaciones personalizadas basadas en modelos predictivos entrenados con datos de lactancia exitosa. El sistema identifica factores de riesgo de abandono con una anticipación de 48-72 horas, permitiendo intervención preventiva.</p>
+</div>
+<div class="card">
+<div class="card-icon green">🎯</div>
+<h3>Personalización Adaptativa</h3>
+<p>La plataforma adapta dinámicamente su contenido según el perfil de cada diada: tipo de parto, paridad, edad gestacional, complicaciones identificadas y patrones de uso. Una madre con cesárea recibe contenido sobre posiciones que evitan presión en la herida; una madre de gemelos recibe guías de lactancia simultánea. Esta personalización mejora la relevancia y adherencia.</p>
+</div>
+<div class="card">
+<div class="card-icon pink">🔔</div>
+<h3>Alertas Inteligentes</h3>
+<p>El sistema de alertas utiliza algoritmos de machine learning para distinguir entre variaciones normales y patrones preocupantes. Considera múltiples variables simultáneamente: si la madre deja de registrar tomas por 12 horas, si el patrón de pañales cambia, o si las respuestas al screening de ánimo indican riesgo de depresión postparto. La alerta se envía tanto a la madre como a la matrona con nivel de prioridad diferenciado.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ===== 18. GESTIÓN DEL CAMBIO ===== -->
+<section class="section" id="gestion">
+<div class="section-inner">
+<span class="section-tag reveal">Gestión del Cambio</span>
+<h2 class="section-title reveal">Gestión del Cambio</h2>
+
+<div class="timeline reveal">
+<div class="timeline-item">
+<h4>Fase 1 — Sensibilización (Mes 1-2)</h4>
+<p>Presentación del proyecto al equipo directivo y profesional del CESFAM. Identificación de líderes de opinión entre las matronas, socialización de beneficios y resolución de resistencias iniciales. Se realiza un diagnóstico de la cultura digital del equipo y las condiciones tecnológicas del establecimiento.</p>
+</div>
+<div class="timeline-item">
+<h4>Fase 2 — Capacitación (Mes 2-3)</h4>
+<p>Programa de formación para matronas: uso técnico de la plataforma, protocolos de teleconsulta en lactancia, manejo de datos y registros digitales. Se incluyen talleres prácticos con simulación de casos y acompañamiento durante las primeras semanas de uso real. Se certifica a cada profesional antes de la implementación.</p>
+</div>
+<div class="timeline-item">
+<h4>Fase 3 — Piloto (Mes 3-5)</h4>
+<p>Implementación piloto con un grupo controlado de 50 madres y 5 matronas en un CESFAM seleccionado. Se evalúan indicadores de proceso, se recogen retroalimentaciones y se realizan ajustes técnicos y de flujo antes del escalamiento.</p>
+</div>
+<div class="timeline-item">
+<h4>Fase 4 — Escalamiento (Mes 6-12)</h4>
+<p>Expansión progresiva a otros sectores del CESFAM y posteriormente a otros establecimientos de la comuna. Se establece un equipo de soporte técnico y clínico permanente, y se integra la plataforma en los protocolos institucionales de atención prenatal y postparto.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ===== 19. EVALUACIÓN ===== -->
+<section class="section" id="evaluacion">
+<div class="section-inner">
+<span class="section-tag reveal">Evaluación</span>
+<h2 class="section-title reveal">Evaluación del Proyecto</h2>
+<p class="section-subtitle reveal">Un sistema de indicadores medibles permite evaluar el impacto y la efectividad de la plataforma.</p>
+
+<table class="indicator-table reveal">
+<thead>
+<tr><th>Indicador</th><th>Fórmula / Descripción</th><th>Meta</th><th>Frecuencia</th></tr>
+</thead>
+<tbody>
+<tr><td>Tasa de LME al 6° mes</td><td>N° madres con LME al 6° mes / Total de madres registradas × 100</td><td>≥ 65%</td><td>Semestral</td></tr>
+<tr><td>Satisfacción usuaria</td><td>Encuesta estandarizada (escala Likert 1-5)</td><td>≥ 4.2/5</td><td>Trimestral</td></tr>
+<tr><td>Adherencia a la plataforma</td><td>N° madres activas al mes 3 / Total registradas × 100</td><td>≥ 70%</td><td>Mensual</td></tr>
+<tr><td>Tiempo de respuesta chat</td><td>Promedio de horas entre consulta y respuesta</td><td>< 4 hrs</td><td>Semanal</td></tr>
+<tr><td>Detección precoz de riesgo</td><td>N° alertas activadas con intervención oportuna / Total alertas × 100</td><td>≥ 80%</td><td>Mensual</td></tr>
+<tr><td>Reducción de consultas urgencia</td><td>Comparación pre-post de consultas por complicaciones de lactancia</td><td>↓ 30%</td><td>Semestral</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<!-- ===== 20. BENEFICIOS E IMPACTO ===== -->
+<section class="section" id="beneficios">
+<div class="section-inner">
+<span class="section-tag reveal">Impacto</span>
+<h2 class="section-title reveal">Beneficios e Impacto en Salud Pública</h2>
+
+<div class="benefit-cols reveal">
+<div class="benefit-col pink-bg">
+<h3>👩 Para la Madre</h3>
+<ul>
+<li>Acompañamiento profesional continuo que reduce la ansiedad y favorece la autoeficacia materna en el proceso de lactancia</li>
+<li>Acceso inmediato a orientación profesional sin necesidad de desplazamiento, crucial durante el puerperio</li>
+<li>Educación basada en evidencia que desmitifica creencias erróneas y empodera la toma de decisiones informada</li>
+<li>Detección precoz de depresión postparto mediante screening integrado</li>
+<li>Fortalecimiento del vínculo con la matrona tratante y el equipo de salud</li>
+</ul>
+</div>
+<div class="benefit-col green-bg">
+<h3>👶 Para el Recién Nacido</h3>
+<ul>
+<li>Mayor probabilidad de recibir lactancia materna exclusiva durante los primeros 6 meses, con todos sus beneficios inmunológicos y nutricionales</li>
+<li>Detección temprana de problemas de alimentación, deshidratación o ictericia a través del monitoreo continuo</li>
+<li>Menor exposición a riesgos asociados al uso inadecuado de fórmulas: preparación incorrecta, contaminación, alergias</li>
+<li>Mejor desarrollo cognitivo y emocional asociado a la lactancia materna prolongada</li>
+</ul>
+</div>
+<div class="benefit-col white-bg">
+<h3>🏥 Para el Sistema de Salud</h3>
+<ul>
+<li>Reducción de hospitalizaciones por deshidratación, desnutrición e infecciones asociadas al abandono precoz de LM</li>
+<li>Optimización del tiempo profesional de las matronas mediante la priorización de casos de mayor riesgo</li>
+<li>Generación de datos epidemiológicos sobre patrones de lactancia a nivel poblacional</li>
+<li>Disminución de costos asociados a fórmulas lácteas del programa PNAC</li>
+<li>Fortalecimiento del modelo de APS y continuidad del cuidado</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ===== 21. LIMITACIONES ===== -->
+<section class="section" id="limitaciones">
+<div class="section-inner">
+<span class="section-tag reveal">Limitaciones</span>
+<h2 class="section-title reveal">Limitaciones del Proyecto</h2>
+
+<div class="two-cols reveal">
+<div class="content-block">
+<h3>📱 Acceso Digital</h3>
+<p>A pesar de la alta penetración de smartphones en Chile, persiste un porcentaje de madres sin acceso a dispositivos adecuados o conectividad estable, particularmente en zonas rurales y población en situación de vulnerabilidad extrema. La brecha de alfabetización digital puede dificultar la adopción en madres de mayor edad o menor nivel educacional. Las estrategias de acceso alternativo (SMS, teléfono) mitigan parcialmente esta limitación pero no replican la experiencia completa de la plataforma.</p>
+</div>
+<div class="content-block">
+<h3>👩‍⚕️ Recursos Humanos</h3>
+<p>La implementación exitosa requiere que las matronas dispongan de tiempo protegido dentro de su jornada laboral para gestionar las consultas digitales, lo cual puede ser complejo en CESFAM con alta carga asistencial. La resistencia al cambio por parte de algunos profesionales, la necesidad de capacitación continua y la rotación de personal representan desafíos para la sustentabilidad del proyecto. Además, la plataforma no reemplaza la evaluación clínica presencial, por lo que debe integrarse como complemento y no como sustituto.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ===== 22. CONCLUSIÓN ===== -->
+<section class="section" id="conclusion">
+<div class="section-inner" style="text-align:center;">
+<span class="section-tag reveal">Conclusión</span>
+<h2 class="section-title reveal">Conclusión</h2>
+
+<div class="content-block reveal" style="max-width:800px; margin:0 auto; text-align:left;">
+<p>Lactancia Contigo representa una propuesta innovadora y factible para abordar uno de los desafíos más relevantes de la salud materno-infantil en Chile: la brecha de acompañamiento profesional durante el período crítico de establecimiento de la lactancia materna. Al integrar tecnología digital con el modelo de Atención Primaria de Salud, la plataforma no pretende reemplazar el vínculo presencial entre matrona y madre, sino potenciarlo, asegurando continuidad del cuidado cuando más se necesita.</p>
+<p>El proyecto se sustenta en evidencia científica sólida, se alinea con las políticas públicas vigentes en Chile y responde a los criterios de calidad, seguridad, ética e interoperabilidad que exige la salud digital contemporánea. Su diseño centrado en la usuaria, la personalización mediante inteligencia artificial y la integración con los sistemas clínicos existentes lo posicionan como una herramienta con potencial de escalamiento a nivel nacional.</p>
+<p>El rol de la matrona como eje articulador de la plataforma reafirma la importancia insustituible del profesional de salud en el acompañamiento de la lactancia. La tecnología amplifica su alcance, optimiza su tiempo y le proporciona datos objetivos para una toma de decisiones más informada, pero es su experticia clínica, su calidez humana y su compromiso profesional lo que hace posible que cada madre reciba el apoyo que necesita para una lactancia exitosa.</p>
+</div>
+
+<div class="hero-illustration reveal" style="margin-top:40px; width:160px; height:160px; font-size:4rem;">💚</div>
+</div>
+</section>
+
+<!-- ===== 23. REFERENCIAS ===== -->
+<section class="section" id="referencias">
+<div class="section-inner">
+<span class="section-tag reveal">Referencias</span>
+<h2 class="section-title reveal">Referencias Bibliográficas</h2>
+
+<ul class="ref-list reveal">
+<li>Organización Mundial de la Salud (OMS). (2023). <em>Recomendaciones sobre lactancia materna.</em> Ginebra: OMS.</li>
+<li>UNICEF. (2022). <em>Breastfeeding: A Mother's Gift, for Every Child.</em> Nueva York: UNICEF.</li>
+<li>Ministerio de Salud de Chile (MINSAL). (2015). <em>Guía Perinatal.</em> Santiago: MINSAL.</li>
+<li>Ministerio de Salud de Chile (MINSAL). (2021). <em>Estrategia Nacional de Salud 2021-2030.</em> Santiago: MINSAL.</li>
+<li>Ministerio de Salud de Chile (MINSAL). (2018). <em>Estrategia de Salud Digital.</em> Santiago: MINSAL.</li>
+<li>Ley N° 19.628 sobre Protección de la Vida Privada. Congreso Nacional de Chile.</li>
+<li>Ley N° 20.584 sobre Derechos y Deberes de los Pacientes. Congreso Nacional de Chile.</li>
+<li>Ley N° 21.541 sobre Telesalud. Congreso Nacional de Chile.</li>
+<li>Rollins, N. et al. (2016). Why invest, and what it will take to improve breastfeeding practices? <em>The Lancet</em>, 387(10017), 491-504.</li>
+<li>Victora, C. et al. (2016). Breastfeeding in the 21st century: epidemiology, mechanisms, and lifelong effect. <em>The Lancet</em>, 387(10017), 475-490.</li>
+<li>Academy of Breastfeeding Medicine. (2020). <em>ABM Clinical Protocols.</em></li>
+<li>Programa Chile Crece Contigo. Ministerio de Desarrollo Social de Chile.</li>
+</ul>
+</div>
+</section>
+
+<footer class="footer">
+<p>🤱 <strong>Lactancia Contigo</strong> — Proyecto de Salud Digital</p>
+<p>Universidad San Sebastián · Carrera de Obstetricia y Puericultura · 2026</p>
+<p style="margin-top:4px;">Docente: Cristhofer Zurita</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
