@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Lactancia Contigo — Plataforma Digital de Acompañamiento en Lactancia Materna</title>
+<meta name="description" content="Proyecto de salud digital para el acompañamiento en lactancia materna postparto en Chile">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ========== DESIGN TOKENS ========== */
+:root {
+  --pink: #FADADD;
+  --pink-dark: #f0b8be;
+  --green: #C7EDE6;
+  --green-dark: #8fd4c7;
+  --white: #FFFFFF;
+  --text: #2d2d3a;
+  --text-light: #6b6b80;
+  --shadow: 0 8px 32px rgba(0,0,0,0.08);
+  --shadow-hover: 0 12px 40px rgba(0,0,0,0.14);
+  --radius: 18px;
+  --transition: 0.4s cubic-bezier(.25,.8,.25,1);
+}
+
+/* ========== RESET & BASE ========== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-snap-type: y proximity;
+  font-size: 16px;
+}
+
+body {
+  font-family: 'Open Sans', sans-serif;
+  color: var(--text);
+  background: var(--white);
+  overflow-x: hidden;
+  line-height: 1.7;
+}
+
+h1, h2, h3, h4 { font-family: 'Poppins', sans-serif; line-height: 1.25; }
+
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; display: block; }
+ul { list-style: none; }
+
+/* ========== NAVIGATION ========== */
+.navbar {
+  position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+  background: rgba(255,255,255,0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+  transition: var(--transition);
+}
+.navbar.scrolled { box-shadow: 0 2px 20px rgba(0,0,0,0.08); }
+.nav-inner {
+  max-width: 1200px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 24px;
+}
+.nav-logo {
+  font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 1.15rem;
+  background: linear-gradient(135deg, #e8909a, #7ec8bc);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.nav-links { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
+.nav-links a {
+  font-size: 0.72rem; padding: 5px 10px; border-radius: 20px;
+  transition: var(--transition); font-weight: 500; white-space: nowrap;
+}
+.nav-links a:hover, .nav-links a.active {
+  background: var(--pink); color: #c25a6a;
+}
+.nav-toggle {
+  display: none; background: none; border: none; cursor: pointer;
+  font-size: 1.5rem; color: var(--text);
+}
+
+/* ========== SECTIONS ========== */
+.section {
+  min-height: 100vh; padding: 100px 24px 60px;
+  display: flex; align-items: center; justify-content: center;
+  position: relative;
+}
+.section-inner {
+  max-width: 1100px; width: 100%; margin: 0 auto;
+}
+.section-tag {
+  display: inline-block; font-size: 0.7rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 2px;
+  padding: 6px 16px; border-radius: 20px;
+  background: var(--pink); color: #c25a6a;
+  margin-bottom: 16px;
+}
+.section-title {
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  margin-bottom: 20px; color: var(--text);
+}
+.section-subtitle {
+  font-size: 1.05rem; color: var(--text-light);
+  max-width: 700px; margin-bottom: 40px;
+}
+
+/* Alternate backgrounds */
+.section:nth-child(even) { background: linear-gradient(180deg, #fef7f8 0%, #f4fdfb 100%); }
+
+/* ========== HERO / PORTADA ========== */
+.hero {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #fef0f1 0%, #e8faf6 50%, #fef7f8 100%);
+  text-align: center;
+  padding-top: 120px;
+}
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--white); border-radius: 40px;
+  padding: 8px 20px; font-size: 0.8rem; font-weight: 600;
+  box-shadow: var(--shadow); margin-bottom: 32px;
+  color: #c25a6a;
+}
+.hero-badge .dot { width: 8px; height: 8px; border-radius: 50%; background: #e8909a; animation: pulse-dot 2s infinite; }
+@keyframes pulse-dot { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+.hero h1 {
+  font-size: clamp(2.2rem, 5.5vw, 3.8rem);
+  background: linear-gradient(135deg, #d4707e 0%, #6bb8a8 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  margin-bottom: 20px;
+}
+.hero-sub {
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  color: var(--text-light); max-width: 680px; margin: 0 auto 40px;
+}
+.hero-meta {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 12px;
+  margin-bottom: 40px;
+}
+.hero-meta span {
+  background: var(--white); padding: 8px 18px; border-radius: 30px;
+  font-size: 0.82rem; font-weight: 500; box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+}
+.hero-illustration {
+  width: 280px; height: 280px; margin: 0 auto;
+  border-radius: 50%; overflow: hidden;
+  background: linear-gradient(135deg, var(--pink), var(--green));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 6rem; box-shadow: 0 20px 60px rgba(200,130,140,0.25);
+  animation: float 6s ease-in-out infinite;
+}
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+
+/* USS Logo */
+.uss-logo {
+  width: 220px; height: auto; margin: 0 auto 20px;
+  background: var(--white);
+  padding: 14px 24px;
+  border-radius: 14px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+}
+
+/* Team Section */
+.hero-team {
+  margin-top: 28px; text-align: center;
+}
+.team-docente {
+  font-size: 1rem; margin-bottom: 10px; color: var(--text);
+}
+.team-label {
+  font-size: 0.9rem; color: var(--text-light); margin-bottom: 10px;
+}
+.team-names {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;
+  max-width: 700px; margin: 0 auto;
+}
+.team-names span {
+  background: var(--white); padding: 6px 16px; border-radius: 24px;
+  font-size: 0.82rem; font-weight: 500;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+  border: 1px solid rgba(0,0,0,0.04);
+}
+
+/* ========== CARDS ========== */
+.cards-grid {
+  display: grid; gap: 24px;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+.card {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 32px 28px;
+  box-shadow: var(--shadow);
+  transition: var(--transition);
+  border: 1px solid rgba(0,0,0,0.04);
+  position: relative; overflow: hidden;
+}
+.card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--pink-dark), var(--green-dark));
+  transform: scaleX(0); transform-origin: left;
+  transition: transform 0.5s ease;
+}
+.card:hover { transform: translateY(-6px); box-shadow: var(--shadow-hover); }
+.card:hover::before { transform: scaleX(1); }
+.card-icon {
+  width: 52px; height: 52px; border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.5rem; margin-bottom: 18px;
+}
+.card-icon.pink { background: var(--pink); }
+.card-icon.green { background: var(--green); }
+.card h3 { font-size: 1.1rem; margin-bottom: 10px; }
+.card p { font-size: 0.9rem; color: var(--text-light); line-height: 1.65; }
+
+/* ========== TIMELINE ========== */
+.timeline { position: relative; padding-left: 40px; }
+.timeline::before {
+  content: ''; position: absolute; left: 14px; top: 0; bottom: 0;
+  width: 3px; background: linear-gradient(180deg, var(--pink-dark), var(--green-dark));
+  border-radius: 3px;
+}
+.timeline-item { position: relative; margin-bottom: 36px; }
+.timeline-item::before {
+  content: ''; position: absolute; left: -32px; top: 6px;
+  width: 14px; height: 14px; border-radius: 50%;
+  background: var(--white); border: 3px solid var(--pink-dark);
+  box-shadow: 0 0 0 4px rgba(240,184,190,0.3);
+}
+.timeline-item:nth-child(even)::before { border-color: var(--green-dark); box-shadow: 0 0 0 4px rgba(143,212,199,0.3); }
+.timeline-item h4 { font-size: 1rem; margin-bottom: 6px; }
+.timeline-item p { font-size: 0.9rem; color: var(--text-light); }
+
+/* ========== STATS ROW ========== */
+.stats-row {
+  display: flex; flex-wrap: wrap; gap: 20px;
+  justify-content: center; margin: 30px 0;
+}
+.stat-card {
+  background: var(--white); border-radius: 16px;
+  padding: 24px 28px; text-align: center;
+  box-shadow: var(--shadow); min-width: 160px; flex: 1;
+}
+.stat-number {
+  font-family: 'Poppins', sans-serif; font-size: 2rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, #d4707e, #6bb8a8);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.stat-label { font-size: 0.82rem; color: var(--text-light); margin-top: 4px; }
+
+/* ========== TWO COLUMNS ========== */
+.two-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+
+/* ========== CASE STUDY ========== */
+.case-box {
+  background: linear-gradient(135deg, #fef7f8, #f0fbf8);
+  border-radius: var(--radius); padding: 36px;
+  border-left: 5px solid var(--pink-dark);
+  position: relative;
+}
+.case-box .quote-icon {
+  font-size: 3rem; opacity: 0.15; position: absolute;
+  top: 16px; right: 24px;
+}
+.case-box h4 { color: #c25a6a; margin-bottom: 12px; }
+.case-box p { font-size: 0.95rem; line-height: 1.8; }
+
+/* ========== FLOW STEPS ========== */
+.flow-steps {
+  display: flex; flex-wrap: wrap; gap: 20px;
+  justify-content: center; counter-reset: step;
+}
+.flow-step {
+  flex: 1; min-width: 180px; max-width: 220px;
+  text-align: center; position: relative;
+}
+.flow-step::before {
+  counter-increment: step;
+  content: counter(step);
+  display: flex; align-items: center; justify-content: center;
+  width: 48px; height: 48px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--pink-dark), var(--green-dark));
+  color: var(--white); font-family: 'Poppins', sans-serif;
+  font-weight: 700; font-size: 1.1rem;
+  margin: 0 auto 14px;
+}
+.flow-step h4 { font-size: 0.95rem; margin-bottom: 6px; }
+.flow-step p { font-size: 0.82rem; color: var(--text-light); }
+
+/* ========== ACCORDION ========== */
+.accordion-item {
+  background: var(--white); border-radius: 14px;
+  margin-bottom: 12px; box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+  overflow: hidden;
+}
+.accordion-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 18px 24px; cursor: pointer; font-weight: 600;
+  font-family: 'Poppins', sans-serif; font-size: 0.95rem;
+  transition: var(--transition);
+}
+.accordion-header:hover { background: rgba(250,218,221,0.2); }
+.accordion-header .icon { transition: transform 0.3s; font-size: 1.2rem; }
+.accordion-item.open .accordion-header .icon { transform: rotate(45deg); }
+.accordion-body {
+  max-height: 0; overflow: hidden;
+  transition: max-height 0.4s ease, padding 0.3s ease;
+}
+.accordion-item.open .accordion-body { max-height: 600px; }
+.accordion-body-inner { padding: 0 24px 20px; font-size: 0.9rem; color: var(--text-light); line-height: 1.7; }
+
+/* ========== BENEFIT COLUMNS ========== */
+.benefit-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.benefit-col { padding: 28px; border-radius: var(--radius); }
+.benefit-col.pink-bg { background: linear-gradient(180deg, #fef0f1, #fff8f8); border: 1px solid rgba(240,184,190,0.3); }
+.benefit-col.green-bg { background: linear-gradient(180deg, #edf9f6, #f5fdfb); border: 1px solid rgba(143,212,199,0.3); }
+.benefit-col.white-bg { background: var(--white); border: 1px solid rgba(0,0,0,0.06); box-shadow: var(--shadow); }
+.benefit-col h3 { font-size: 1.05rem; margin-bottom: 14px; }
+.benefit-col li { font-size: 0.88rem; color: var(--text-light); padding: 6px 0; padding-left: 20px; position: relative; }
+.benefit-col li::before { content: '✓'; position: absolute; left: 0; color: var(--green-dark); font-weight: 700; }
+
+/* ========== REFERENCES ========== */
+.ref-list li {
+  padding: 10px 0; border-bottom: 1px solid rgba(0,0,0,0.05);
+  font-size: 0.88rem; color: var(--text-light);
+}
+
+/* ========== REVEAL ANIMATION ========== */
+.reveal {
+  opacity: 0; transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+
+/* ========== CONTENT BLOCK ========== */
+.content-block { margin-bottom: 28px; }
+.content-block h3 { font-size: 1.15rem; margin-bottom: 10px; color: var(--text); }
+.content-block p { font-size: 0.93rem; color: var(--text-light); line-height: 1.75; margin-bottom: 10px; }
+
+/* ========== INDICATOR TABLE ========== */
+.indicator-table { width: 100%; border-collapse: separate; border-spacing: 0; border-radius: 14px; overflow: hidden; box-shadow: var(--shadow); }
+.indicator-table th {
+  background: linear-gradient(135deg, #e8909a, #7ec8bc);
+  color: var(--white); padding: 14px 18px;
+  font-family: 'Poppins', sans-serif; font-size: 0.85rem;
+  text-align: left;
+}
+.indicator-table td {
+  padding: 14px 18px; font-size: 0.88rem;
+  border-bottom: 1px solid rgba(0,0,0,0.05);
+}
+.indicator-table tr:nth-child(even) td { background: rgba(250,218,221,0.1); }
+.indicator-table tr:hover td { background: rgba(199,237,230,0.15); }
+
+/* ========== SCROLL PROGRESS ========== */
+.scroll-progress {
+  position: fixed; top: 0; left: 0; height: 3px;
+  background: linear-gradient(90deg, #e8909a, #7ec8bc);
+  z-index: 1001; width: 0; transition: width 0.1s;
+}
+
+/* ========== FOOTER ========== */
+.footer {
+  text-align: center; padding: 40px 24px;
+  background: linear-gradient(135deg, #fef0f1, #e8faf6);
+  font-size: 0.85rem; color: var(--text-light);
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 900px) {
+  .two-cols { grid-template-columns: 1fr; }
+  .benefit-cols { grid-template-columns: 1fr; }
+  .nav-links { display: none; }
+  .nav-links.open {
+    display: flex; flex-direction: column;
+    position: absolute; top: 100%; left: 0; right: 0;
+    background: rgba(255,255,255,0.97);
+    backdrop-filter: blur(16px);
+    padding: 16px; gap: 4px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+  }
+  .nav-toggle { display: block; }
+  .hero-illustration { width: 200px; height: 200px; font-size: 4rem; }
+}
+
+@media (max-width: 600px) {
+  .section { padding: 80px 16px 40px; }
+  .flow-steps { flex-direction: column; align-items: center; }
+  .stats-row { flex-direction: column; }
+}
+
+</style>
+</head>
+<body>
+<div class="scroll-progress"></div>
+
+<nav class="navbar">
+<div class="nav-inner">
+<a href="#portada" class="nav-logo">🤱 Lactancia Contigo</a>
+<button class="nav-toggle" aria-label="Menú">☰</button>
+<div class="nav-links">
+<a href="#portada">Inicio</a>
+<a href="#contexto">Contexto</a>
+<a href="#problema">Problema</a>
+<a href="#justificacion">Justificación</a>
+<a href="#solucion">Solución</a>
+<a href="#objetivos">Objetivos</a>
+<a href="#funcionalidades">Funciones</a>
+<a href="#matrona">Matrona</a>
+<a href="#esalud">E-Salud</a>
+<a href="#ontologia">Ontología</a>
+<a href="#etica">Ética</a>
+<a href="#calidad">Calidad</a>
+<a href="#brechas">Brechas</a>
+<a href="#caso">Caso</a>
+<a href="#innovacion">Innovación</a>
+<a href="#gestion">Gestión</a>
+<a href="#evaluacion">Evaluación</a>
+<a href="#conclusion">Conclusión</a>
+</div>
+</div>
+</nav>
+
+<!-- ===== 1. PORTADA ===== -->
+<section class="section hero" id="portada">
+<div class="section-inner">
+<div class="reveal">
+<img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyBpZD0iQ2FwYV8xIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZlcnNpb249IjEuMSIgdmlld0JveD0iMCAwIDEwMjMuMyAzNDQuMiI+CiAgPCEtLSBHZW5lcmF0b3I6IEFkb2JlIElsbHVzdHJhdG9yIDI5LjMuMCwgU1ZHIEV4cG9ydCBQbHVnLUluIC4gU1ZHIFZlcnNpb246IDIuMS4wIEJ1aWxkIDE0NikgIC0tPgogIDxkZWZzPgogICAgPHN0eWxlPgogICAgICAuc3QwIHsKICAgICAgICBmaWxsOiAjMTAyYjQyOwogICAgICB9CgogICAgICAuc3QxIHsKICAgICAgICBmaWxsOiAjZmZmOwogICAgICB9CgogICAgICAuc3QyIHsKICAgICAgICBmaWxsOiAjYzZiMjdlOwogICAgICB9CiAgICA8L3N0eWxlPgogIDwvZGVmcz4KICA8Zz4KICAgIDxyZWN0IGNsYXNzPSJzdDAiIHg9IjM0OC45IiB5PSIyMzEuOSIgd2lkdGg9IjYuNyIgaGVpZ2h0PSI1OS45Ii8+CiAgICA8cmVjdCBjbGFzcz0ic3QwIiB4PSIzNjUuNiIgeT0iMjQ3IiB3aWR0aD0iNi42IiBoZWlnaHQ9IjQ0LjgiLz4KICAgIDxwYXRoIGNsYXNzPSJzdDAiIGQ9Ik00MDUuNiwyNzQuOGMwLDctMy45LDExLjMtMTAuNSwxMS4zcy05LjEtMy40LTkuMS05Ljh2LTIwLjFoLTYuNnYyMC42YzAsOS43LDUuNywxNS41LDE1LjIsMTUuNXM4LjQtMS42LDExLjEtNC41djQuMWg2LjR2LTM1LjdoLTYuNnYxOC43WiIvPgogICAgPHBhdGggY2xhc3M9InN0MCIgZD0iTTQ2NC4yLDI1NS45Yy01LjYsMC0xMC40LDIuMi0xMy4yLDYuMS0yLjQtNC02LjYtNi4xLTEyLjEtNi4xcy04LjYsMS42LTExLjQsNC40di00LjJoLTYuNHYzNS43aDYuNnYtMTguN2MwLTcsMy44LTExLjIsMTAuMy0xMS4yczguNywzLjQsOC43LDkuOHYyMC4xaDYuNnYtMTguN2MwLTcsMy44LTExLjIsMTAuMy0xMS4yczguNywzLjQsOC43LDkuOHYyMC4xaDYuNnYtMjAuNmMwLTkuOC01LjMtMTUuNC0xNC42LTE1LjRaIi8+CiAgICA8cGF0aCBjbGFzcz0ic3QwIiBkPSJNNDkwLjcsMjQyLjNjLTIuNCwwLTQuMywxLjktNC4zLDQuMnMxLjksNC4zLDQuMyw0LjMsNC4zLTEuOSw0LjMtNC4zLTEuOS00LjEtNC4zLTQuMVoiLz4KICAgIDxyZWN0IGNsYXNzPSJzdDAiIHg9IjQ4Ny4zIiB5PSIyNTYuMSIgd2lkdGg9IjYuNiIgaGVpZ2h0PSIzNS43Ii8+CiAgICA8cGF0aCBjbGFzcz0ic3QwIiBkPSJNNTIyLjMsMjU1LjljLTQuOSwwLTksMS42LTExLjgsNC41di00LjNoLTYuNHYzNS43aDYuNnYtMTguN2MwLTcsNC0xMS4yLDEwLjgtMTEuMnM5LjEsMy40LDkuMSw5Ljh2MjAuMWg2LjZ2LTIwLjZjMC05LjctNS42LTE1LjQtMTQuOS0xNS40WiIvPgogICAgPHBhdGggY2xhc3M9InN0MCIgZD0iTTU1OS44LDI1NS45Yy01LjUsMC0xMC44LDEuNy0xNC40LDQuOGwtLjYuNiwzLjEsNS4yLjktLjhjMi42LTIuMyw2LjYtMy43LDEwLjYtMy43LDUuNywwLDguNiwyLjcsOC42LDcuOXYxLjFoLTkuN2MtMTIuMiwwLTE0LDYuNi0xNCwxMC42LDAsNi42LDUuMiwxMC44LDEzLjMsMTAuOHM4LjEtMS4zLDEwLjYtMy43djMuNGg2LjR2LTIxLjljMC05LjEtNS4yLTE0LjEtMTQuNy0xNC4xWk01NjcuOSwyNzYuMnY0LjNjLTEuNyw0LTUsNi4xLTkuNyw2LjFzLTcuNS0yLTcuNS01LjQuOC01LDcuNy01aDkuNloiLz4KICAgIDxwYXRoIGNsYXNzPSJzdDAiIGQ9Ik02MTcuMiwyNTUuOWMtMTAuMSwwLTE3LjUsNy42LTE3LjUsMTguMXM3LjcsMTguMiwxOC43LDE4LjIsMTAuNi0yLjEsMTMuOC01LjlsLjUtLjctMy45LTQuNS0uOC45Yy0yLjMsMi43LTUuNiw0LjEtOS42LDQuMS02LjUsMC0xMS4yLTMuOS0xMi4yLTkuN2gyOC4xdi0xYzAtLjMsMC0uNSwwLS43LDAtLjIsMC0uNSwwLS43LDAtMTAuNy03LjEtMTguMS0xNy40LTE4LjFaTTYxNy4yLDI2MS44YzUuNywwLDkuOSwzLjcsMTAuOSw5LjJoLTIxLjdjLjktNS42LDUuMi05LjIsMTAuOC05LjJaIi8+CiAgICA8cmVjdCBjbGFzcz0ic3QwIiB4PSI2NDAuMSIgeT0iMjQ4LjkiIHdpZHRoPSI2LjYiIGhlaWdodD0iNDIuOSIvPgogICAgPHBhdGggY2xhc3M9InN0MCIgZD0iTTY4Ny45LDI0Ny44YzEuNywwLDMuMy41LDQuNCwxLjRsMSwuOSwyLjQtNS4zLS42LS41Yy0xLjgtMS41LTQuNS0yLjQtNy40LTIuNC02LjksMC0xMS4yLDQuMi0xMS4yLDExdjMuMmgtNnY1LjhoNnYyOS45aDYuNnYtMjkuOWgxMC4zdi01LjhoLTEwLjR2LTNjMC0zLjYsMS42LTUuNCw1LTUuNFoiLz4KICAgIDxwYXRoIGNsYXNzPSJzdDAiIGQ9Ik03MjQuMSwyNzQuOGMwLDctMy45LDExLjMtMTAuNSwxMS4zcy05LjEtMy40LTkuMS05Ljh2LTIwLjFoLTYuNnYyMC42YzAsOS43LDUuNywxNS41LDE1LjIsMTUuNXM4LjQtMS42LDExLjEtNC41djQuMWg2LjR2LTM1LjdoLTYuNnYxOC43WiIvPgogICAgPHBhdGggY2xhc3M9InN0MCIgZD0iTTc1OC42LDI4NC44Yy0xLC45LTIuNiwxLjUtNC4zLDEuNS0zLjIsMC00LjgtMS43LTQuOC01LjJ2LTE5LjFoMTAuM3YtNS44aC0xMC4zdi03LjRoLTYuNnY3LjRoLTZ2NS44aDZ2MTkuNGMwLDYuOCw0LjEsMTAuOCwxMC45LDEwLjhzNS45LTEsNy44LTIuNmwuNi0uNS0yLjUtNS4xLTEsLjlaIi8+CiAgICA8cGF0aCBjbGFzcz0ic3QwIiBkPSJNNzkwLjksMjc0LjhjMCw3LTMuOSwxMS4zLTEwLjUsMTEuM3MtOS4xLTMuNC05LjEtOS44di0yMC4xaC02LjZ2MjAuNmMwLDkuNyw1LjcsMTUuNSwxNS4yLDE1LjVzOC40LTEuNiwxMS4xLTQuNXY0LjFoNi40di0zNS43aC02LjZ2MTguN1oiLz4KICAgIDxwYXRoIGNsYXNzPSJzdDAiIGQ9Ik04MjUuNSwyNjIuM3YtNi40aC0xYy01LjEsMC05LDEuNS0xMS42LDQuNXYtNC4yaC02LjR2MzUuN2g2LjZ2LTE4LjJjMC03LjMsMy44LTExLjQsMTAuNC0xMS40cy4zLDAsLjQsMGMuMiwwLC41LDAsLjcsMGgxWiIvPgogICAgPHBhdGggY2xhc3M9InN0MCIgZD0iTTg0Mi42LDI1NS45Yy0xMC41LDAtMTguMiw3LjYtMTguMiwxOC4xczcuNiwxOC4yLDE4LjIsMTguMiwxOC4xLTcuNywxOC4xLTE4LjItNy42LTE4LjEtMTguMS0xOC4xWk04NDIuNiwyODYuMWMtNi44LDAtMTEuNi01LTExLjYtMTIuMXM0LjgtMTIuMSwxMS42LTEyLjEsMTEuNSw1LDExLjUsMTIuMS00LjcsMTIuMS0xMS41LDEyLjFaIi8+CiAgPC9nPgogIDxnPgogICAgPGc+CiAgICAgIDxwYXRoIGNsYXNzPSJzdDAiIGQ9Ik0xNzYuNSwyMy4yQzk0LjMsMjMuMiwyNy42LDg5LjgsMjcuNiwxNzIuMXM2Ni43LDE0OC45LDE0OC45LDE0OC45LDE0OC45LTY2LjcsMTQ4LjktMTQ4LjlTMjU4LjgsMjMuMiwxNzYuNSwyMy4yWk0xNzYuNSwzMTMuOGMtNzguMywwLTE0MS44LTYzLjUtMTQxLjgtMTQxLjhTOTguMiwzMC4zLDE3Ni41LDMwLjNzMTQxLjgsNjMuNSwxNDEuOCwxNDEuOC02My41LDE0MS44LTE0MS44LDE0MS44WiIvPgogICAgICA8Y2lyY2xlIGNsYXNzPSJzdDIiIGN4PSIxNzYuNSIgY3k9IjE3Mi4xIiByPSIxNDEuOCIvPgogICAgICA8Zz4KICAgICAgICA8Zz4KICAgICAgICAgIDxnPgogICAgICAgICAgICA8cG9seWdvbiBjbGFzcz0ic3QwIiBwb2ludHM9IjE0My40IDIzNC4yIDE0OS43IDIzNC4yIDE0Ni41IDI0My45IDE0My40IDIzNC4yIi8+CiAgICAgICAgICAgIDxwb2x5Z29uIGNsYXNzPSJzdDAiIHBvaW50cz0iMTQ5LjcgMjUzLjYgMTQzLjQgMjUzLjYgMTQ2LjUgMjQzLjkgMTQ5LjcgMjUzLjYiLz4KICAgICAgICAgICAgPHBvbHlnb24gY2xhc3M9InN0MCIgcG9pbnRzPSIxMzYuOCAyNDcuMiAxMzYuOCAyNDAuOSAxNDYuNSAyNDQgMTM2LjggMjQ3LjIiLz4KICAgICAgICAgICAgPHBvbHlnb24gY2xhc3M9InN0MCIgcG9pbnRzPSIxNTYuMyAyNDAuOSAxNTYuMyAyNDcuMiAxNDYuNSAyNDQgMTU2LjMgMjQwLjkiLz4KICAgICAgICAgIDwvZz4KICAgICAgICAgIDxnPgogICAgICAgICAgICA8cG9seWdvbiBjbGFzcz0ic3QwIiBwb2ludHM9IjE3MS41IDIzMy44IDE3Ny43IDIzMy44IDE3NC42IDI0My42IDE3MS41IDIzMy44Ii8+CiAgICAgICAgICAgIDxwb2x5Z29uIGNsYXNzPSJzdDAiIHBvaW50cz0iMTc3LjcgMjUzLjMgMTcxLjUgMjUzLjMgMTc0LjYgMjQzLjYgMTc3LjcgMjUzLjMiLz4KICAgICAgICAgICAgPHBvbHlnb24gY2xhc3M9InN0MCIgcG9pbnRzPSIxNjQuOSAyNDYuOCAxNjQuOSAyNDAuNiAxNzQuNiAyNDMuNyAxNjQuOSAyNDYuOCIvPgogICAgICAgICAgICA8cG9seWdvbiBjbGFzcz0ic3QwIiBwb2ludHM9IjE4NC4zIDI0MC42IDE4NC4zIDI0Ni44IDE3NC42IDI0My43IDE4NC4zIDI0MC42Ii8+CiAgICAgICAgICA8L2c+CiAgICAgICAgICA8Zz4KICAgICAgICAgICAgPHBvbHlnb24gY2xhc3M9InN0MCIgcG9pbnRzPSIxOTkuMyAyMzQuMyAyMDUuNiAyMzQuMyAyMDIuNSAyNDQgMTk5LjMgMjM0LjMiLz4KICAgICAgICAgICAgPHBvbHlnb24gY2xhc3M9InN0MCIgcG9pbnRzPSIyMDUuNiAyNTMuOCAxOTkuMyAyNTMuOCAyMDIuNSAyNDQgMjA1LjYgMjUzLjgiLz4KICAgICAgICAgICAgPHBvbHlnb24gY2xhc3M9InN0MCIgcG9pbnRzPSIxOTIuNyAyNDcuMyAxOTIuNyAyNDEgMjAyLjUgMjQ0LjIgMTkyLjcgMjQ3LjMiLz4KICAgICAgICAgICAgPHBvbHlnb24gY2xhc3M9InN0MCIgcG9pbnRzPSIyMTIuMiAyNDEgMjEyLjIgMjQ3LjMgMjAyLjUgMjQ0LjIgMjEyLjIgMjQxIi8+CiAgICAgICAgICA8L2c+CiAgICAgICAgPC9nPgogICAgICAgIDxwYXRoIGNsYXNzPSJzdDAiIGQ9Ik0xODIuNSwxOTUuNGMwLC4xLDAsLjIsMCwuMy4xLDIuMy4yLDQuOS40LDcuMS4yLDEuOS40LDMuNi45LDUuMi43LDIsMS42LDMuOCwyLjksNS4zLDEuMywxLjUsMi44LDIuNyw0LjUsMy43bDE3LjgsMTJjLjIuNC0uMS42LS4xLjZoLTguNWMtLjcsMC0uOS0uMy0uOS0uMy0xLjQtLjgtNS41LTQuMi04LjMtNS44LDAsMC0xMS40LTguMi0xMS43LDYuMWgtOGMwLDAsMCwwLDAsMCwwLDAtLjYtMTQuNS0xMi45LTYuM2wtOSw1LjYtMS41LjloLTkuMnMtLjMtLjkuNS0xLjVjMCwwLDEzLjEtNi43LDE1LjctOC44LjYtLjUsNC45LTQsNS41LTQuNiwxLjEtMS4xLDIuMS0yLjQsMy0zLjguNC0uNy44LTEuNCwxLjItMi4yLjQtLjguOC0xLjUsMS4xLTIuMy44LTIuMSwxLjMtNC4zLDEuNS03LDAtLjUsMC0xLC4xLTEuNiwwLS41LDAtMS4zLDAtMS44LDAtLjQsMC0uOSwwLTEuM2gwYzAtMi4yLDAtNC4zLDAtNi40LDAtMS4xLDAtMi4xLDAtMi45LjEtMi4xLTIuNy0zLjktMi43LTMuOWwtNC4yLTIuOHMtNC43LDUuOC0xMC42LDguNGMuMi4yLjUuNC44LjUuNC4xLjguMiwxLjIuNC44LjQsMS40LDEuMiwxLjUsMi4xLDAsLjIsMCwuNCwwLC42LS4yLjctMS4xLDEuMS0xLjgsMSwwLDAsMCwwLDAsMC0xLjYtLjgtMS40LTEuOS0xLjYtMywwLS41LS4yLTEtLjYtMS4zLTEuNC41LTIuOC44LTQuMi45LS43LDAtMS40LDAtMiwwLDAsLjEsMCwuNCwwLC42LjMuOCwxLjMuNywyLjUsMS40LDEuMy44LDEsMS41LDIuMSwxLjguNy4yLDEuMSwwLDIsLjQuMy4xLjcuMywxLC43LjMuNC40LjkuMywxLjUsMCwuNi0uMywxLjMtLjgsMS42LS4zLjItLjcuMy0xLC4zLS44LDAtMS43LS4zLTIuMi0uOS0uNS0uNi0uNi0xLjYtLjMtMi4zLDAsMCwuMS0uMi4xLS4zLDAtLjIsMC0uNS0uMi0uNy0uOC0xLjItMi0yLjMtMy41LTIuNSwwLC40LDAsLjgsMCwxLjMsMCwuMSwwLC4zLjIuNC4yLjIuNC4zLjcuNC43LjMsMS4zLjgsMS40LDEuNS4yLjYsMCwxLjMtLjQsMS45LS4yLjMtLjMuNC0uNi41LS4yLDAtLjUuMi0uNy4yLS41LDAtLjksMC0xLjMtLjIsMCwwLS44LS4zLTEuMS0uOS0uNC0uOCwwLTEuNy4yLTEuOC40LS43LDEtMSwxLjItMS45LDAsMCwwLDAsMC0uMSwwLS45LDAtMS44LS40LTIuNiwwLS4xLS4xLS4yLS4xLS40LS42LDAtMS4xLDAtMS42LS4xLS4zLjUtLjguOS0xLjIsMS4xLS42LjQtMS4yLjctMS44LDEsLjIuOC0uMiwxLjgtLjksMi4ycy0xLjcuNC0yLjQsMGMtLjMtLjItLjYtLjYtLjgtMS0uMi0uNC0uMy0uOC0uMi0xLjIuMS0uNy44LTEuMiwxLjUtMS40LjctLjEsMS40LDAsMi4xLjQuMiwwLC4zLjEuNS4xLjEsMCwuMywwLC40LDAsLjYtLjIsMS4zLS40LDEuOC0uOC4yLS4xLjItLjMuMy0uNS0uNiwwLTEuMS0uMS0xLjUtLjItLjIsMC0uMywwLS41LDAtLjMsMC0uNi4yLS45LjMtLjcuMi0xLjQuMy0yLjEsMC0uNS0uMi0uOC0uNy0uOS0xLjItLjEtLjUsMC0xLC40LTEuNC40LS40LDEtLjUsMS41LS4zLjQuMS44LjQsMS4xLjcuMi4yLjQuNC42LjYsMCwwLC4xLjEuMi4xLjIuMS42LjEuOC4yLDAsMCwuMiwwLC4zLDAsLjUsMCwxLjEuMiwxLjguMi0uMS0uMy0uMi0uNi0uMy0uNywwLS4xLS4xLS4yLS4yLS4zLS4yLS4yLS41LDAtLjgsMC0uOC4xLTEuNywwLTIuMy0uNy0uNi0uNi0uOC0xLjUtLjUtMi4zLjMtLjcsMS4zLTEuMiwyLTEsLjQuMS43LjQsMSwuOC40LjUuNiwxLjEuNiwxLjcsMCwuMywwLC41LDAsLjguMi43LjYuOSwxLjIsMS43LDAsMCwwLDAsMCwwLDEuMywwLDIuOCwwLDQuNC0uMi0uMi0uNC0uMy0uOC0uNC0uOSwwLS4xLS4xLS4yLS4zLS4zLS4yLS4yLS41LDAtLjgsMC0uOC4xLTEuNywwLTIuMy0uNy0uNi0uNi0uOC0xLjUtLjUtMi4zLjMtLjgsMS4zLTEuMiwyLTEsLjQuMS43LjQsMSwuOC40LjUuNiwxLjEuNiwxLjcsMCwuMywwLC41LDAsLjhsMS4zLDEuN2MuMSwwLC4yLDAsLjQsMCwuMiwwLC4zLDAsLjUtLjEsMS40LS40LDIuNy0xLjIsMy44LTIuMSwwLS4yLDAtLjMsMC0uNCwwLS4xLS4zLS4yLS40LS4yLS41LDAtMS0uMS0xLjQtLjQtLjMtLjItLjYtLjQtLjgtLjYtLjctLjctMS4zLTEuNC0xLjktMi4yLS4zLjItLjcuMi0xLC4yLS4zLDAtLjctLjItMS0uNC0uNC0uMi0uNy0uNC0xLS43LS4zLS40LS40LS45LS4zLTEuNSwwLS42LjMtMS4zLjgtMS42LjMtLjIuNy0uMywxLS4zLjgsMCwxLjYuMywyLjIuOS41LjYuNiwxLjYuMywyLjMsMCwwLS4xLjItLjEuMywwLC4yLDAsLjUuMi43LjgsMS4yLDIsMi4zLDMuNSwyLjUsMC0uNCwwLS45LDAtMS4zLDAtLjIsMC0uMy0uMi0uNC0uMi0uMi0uNC0uMy0uNy0uNC0uNy0uMy0xLjMtLjgtMS40LTEuNS0uMi0uNiwwLTEuNC40LTEuOS43LS44LDEuOC0uNywyLjEtLjYuMiwwLDEuMS4yLDEuNS45LjMuNC4zLjguMywxLDAsMS40LTEuMiwyLjYtMS40LDIuNywwLDAtLjEsMC0uMi4yLDAsMCwwLDAsMCwuMSwwLC43LDAsMS40LjIsMi4xLDMtMi45LDQuNS03LDQuNS03LDAsMC0yLjUtMS41LTEyLjQtMy43LTkuOS0yLjItMTUuNC0xMC44LTE1LjQtMTAuOC0uNy0xLjEtMS42LTIuNC0yLjgtMy43LTIuOC0yLjktNS45LTQuNC03LjktNS4yLDAsLjYsMCwxLC4yLDEuMywwLDAsLjQsMS45LDIuNSwzLjcsMCwwLC4xLjEuMi4xLDAsMCwuMiwwLC4yLDAsLjYtLjIsMS4zLS4yLDEuOSwwLC45LjQsMS44LDEuOCwxLjUsMi44LS4xLjQtLjQuNy0uOC45LS42LjQtMS41LjUtMi4xLjEtMS4yLS43LTEuMS0yLTEuMS0zLjIsMCwwLDAtLjIsMC0uMiwwLDAsMCwwLS4xLDAtLjMtLjItMS0uOC0xLjMtLjgtLjQsMC0uNy42LS44LjktLjIuNS0uNCwxLjEtLjEsMS42LjEuMi4zLjMuNS41LjcuNywxLjEsMS42LDEuMiwyLjUsMCwuNy0uMSwxLjQtLjYsMS44LS4zLjMtLjguNC0xLjIuNC0uMywwLTEuNCwwLTIuMi0uOC0uNy0uNy0uOS0xLjktLjUtMi43LjUtLjgsMS41LS44LDEuNy0xLjcsMC0uMywwLS42LDAtLjgtMS4yLjMtMi41LjgtMy43LDEuMi0uMy4xLS43LjItLjkuNS0uNy44LDAsMi0uMywzLS4yLDEuMS0xLjUsMS44LTIuNiwxLjYtMS4xLS4yLTItMS4xLTIuNC0yLjEtLjMtLjctLjUtMS42LS4yLTIuMy40LS45LDEuMy0xLjMsMi4yLTEuNS43LS4xLDEuNC0uMSwyLC4yLDAsMCwuMiwwLC4yLjEsMCwwLC4xLDAsLjIsMCwuNy0uMiwxLjMtLjUsMi0uNywxLjEtLjMsMi4zLS42LDMuMy0xLC43LS4zLDEuMi0xLjQsMS4xLTIuMywwLS42LS4zLS44LS41LTEuOC0uMi0uNy0uMy0xLjItLjMtMS42LS43LDAtMS40LDAtMi4yLDAtLjUsMC0xLC4xLTEuNS4yLDAsMC0uNi43LS44LDEuMiwwLC4xLS4xLjMtLjEuNSwwLC4xLDAsLjIsMCwuNCwwLC4zLDAsLjcsMCwxLS4xLjctLjUsMS4zLS44LDEuOS0uMy40LS42LjgtMS4xLDEtLjkuNC0yLDAtMi40LS45LS41LTEtLjEtMi4xLjMtMi43LjUtLjYsMS4yLS44LDEuMy0uOCwxLjEtLjMsMiwuMiwyLjMtLjIsMCwwLDAtLjIuMi0uNSwwLS4yLjEtLjQuMi0uNi0uOCwwLTIuMi4yLTMuNy44LTEuMS41LTEuOCwxLTIuNCwxLjUsMCwwLS4xLjItLjIuMiwwLDAtLjEuMi0uMS4zLDAsLjEsMCwuMi4xLjMuMy42LDAsMS4yLS40LDEuOC0uNywxLjItMS45LDEuOC0zLjMsMS4yLS42LS4zLTEuMS0uOC0xLjMtMS41LS4yLS43LjMtMS41LjgtMS45LjUtLjMsMS4xLS41LDEuNi0uNy4zLDAsLjgtLjEsMS4xLS4zLjUtLjIsMS4xLS42LDEuNi0uOSwwLTEuOS0uNi0yLjYtMS4xLTIuOC0uNC0uMi0uNy0uMi0xLjMtLjYtLjMtLjItLjgtLjYtMS0xLjMtLjItLjcsMC0xLjUuNS0yLjEuNi0uNywxLjctMSwyLjYtLjcuOS40LDEuMSwxLjMsMS4yLDEuNSwwLC4xLjIsMS0uMiwxLjctLjMuNS0uNi41LS43LjgtLjEuMy0uMS45LjQsMS43LDEuMi0uOCwxLjgtMi4zLDIuMS0zLjcsMC0uMiwwLS41LDAtLjcsMCwwLS4yLS4xLS4yLS4yLS42LS41LS45LTEuNC0uNy0yLjIuMi0uOC44LTEuNCwxLjYtMS43LjMtLjEuNy0uMiwxLjEtLjEuNi4xLDEuMS42LDEuNCwxLjEuMy40LjQsMSwuMywxLjUsMCwuNS0uMy44LS42LDEuMS0uNy44LTEuMS43LTEuNywxLjIsMCwwLDAsMC0uOSwyLjMsMCwwLS42LDEuNS0xLjMsMiwwLDAsMCwwLDAsMC0uMy4yLS40LjMtLjQuNCwwLDAsMCwuMi4xLjQsMCwwLDAsMCwwLDAsLjIsMCwuNC0uMi41LS4yLDAsMCwwLDAsLjEsMCwwLDAsLjEsMCwuMiwwLDAsMCwuMSwwLC4yLDAsMi4xLS45LDQuOC0xLjcsNy43LTEuOSwwLS4xLjMtLjUuMS0xLjEtLjEtLjQtLjQtLjctLjYtLjgtLjItLjItLjQtLjItLjYtLjMtLjYtLjQtMS0uOS0xLjItMS42LS4yLS44LDAtMS44LjgtMi4yLjctLjUsMS43LS40LDIuMy4yLjMuMy40LjguNSwxLjIsMCwuNiwwLDEuMiwwLDEuOCwwLC4zLS4yLjUtLjMuOCwwLC4xLS4xLjItLjIuMywwLC4xLDAsLjIsMCwuNCwwLC41LjEsMSwuMiwxLjEuMSwwLC4yLDAsLjMsMCwyLjYsMCw1LjUsMSw4LjEsMi4zLDAsMCwwLTIuOC0xLjctNC42LS45LS4zLTEuNy0uNy0yLjQtMS4zLS44LS43LTEuNC0xLjctMS40LTIuOCwwLS43LjItMS40LDAtMi4xLDAtLjItLjItLjQtLjItLjYsMC0uNS41LS44LjctMS4zLjMtLjYuMi0xLjQuNC0yLC4zLS43LjktMS4xLDEuNC0xLjYuMy0uNC44LS44LDEuMi0uNy4zLDAsLjQuNC43LjUuNC4zLDEsLjIsMS40LjUuNC4zLjQuOS43LDEuMi4zLjQuOC41LDEsMSwuMS4zLDAsLjYuMS45LjEuNC41LjcuNiwxLjEuMS40LDAsLjgsMCwxLjIsMCwuNS40LDEsLjQsMS41LDAsLjYtLjcsMS4xLS45LDEuNywwLC4yLDAsLjQtLjEuNi0uMS40LS40LjgtLjcsMS4yaDBjMCwyLC4yLDYuMiwzLjEsMTAuOCw0LDYuNCwxNS4zLDEwLjIsMjIuNSwxMC41LDEuNS0zLjUsMS4zLTEwLjMtMi4xLTE2LS4zLjEtLjUuMy0uNy41LS43LjUtMSwxLjQtMS4zLDIuMi0uMy44LS4yLDEuNywwLDIuNSwwLDAsMCwuMiwwLC4zLDAsMCwuMi4xLjIuMS43LjMsMS4yLjksMS41LDEuNS40LDEuMSwwLDIuOS0xLDMuNS0uNC4yLS45LjItMS40LjEtLjgtLjItMS42LS44LTEuOC0xLjYtLjQtMS40LjctMi41LDEuNy0zLjQsMCwwLC4xLS4xLjEtLjIsMCwwLDAtLjEsMC0uMiwwLS40LS4yLTEuNC0uNC0xLjctLjMtLjMtMSwwLTEuNCwwLS42LjItMS4yLjYtMS40LDEuMiwwLC4zLDAsLjUsMCwuOCwwLDEuMS0uNCwyLjEtMSwzLS41LjYtMS4yLDEtMS45LDEtLjUsMC0uOS0uMy0xLjMtLjYtLjctLjYtMS4xLTEuNC0xLjItMi4zLDAtLjkuNC0xLjgsMS4yLTIuMywxLS42LDIuMi0uNCwzLjMtLjIuMi0uNS4xLS40LjMtLjktMS4yLS43LTIuNC0xLjMtMy42LTEuOS0uNC0uMi0uNy0uMy0xLjEtLjMtMS4yLDAtMS42LDEuNS0yLjYsMi4yLTEsLjctMi42LjMtMy4zLS43LS43LTEtLjgtMi40LS4zLTMuNi4zLS44LjgtMS42LDEuNi0yLDEtLjQsMiwwLDIuOS41LjYuNCwxLjIsMSwxLjQsMS43LDAsMCwwLC4yLjEuMywwLDAsLjEsMCwuMi4xLjcuNCwxLjQuNywyLjIsMSwxLjEuNiwyLjMsMS4zLDMuNSwxLjguOC4zLDEuOC4xLDIuNC0uNS4zLS40LDEuMS0xLjksMS40LTIuMy4yLS4zLjctLjYsMS4xLS44LS41LS43LTEtMS4zLTEuNS0xLjgtMS4zLS4yLTIsMC0yLjQuMy0uMy4yLS4zLjItLjcuNi0uNS41LTEuMi44LTEuOS45LS41LDAtMSwwLTEuNS0uMi0uOC0uNC0xLjItMS42LS44LTIuNS40LS45LDEuMy0xLjQsMi4zLTEuNCwxLDAsMS45LjYsMi40LDEuNC4xLjIuMy42LjcuNi4yLDAsLjQsMCwuNy0uMS4zLDAsLjUtLjIuNi0uMy00LjEtMy45LTkuMy01LjItMTAuMi01LjQtLjMsMC0uNiwwLS42LDAtLjQsMC0uNy4zLS45LjUsMCwwLS41LjQtMS40LjctMSwuMy0yLjQsMC0zLjItMS0uMi0uMy0uNi0uOC0uNy0xLjUtLjItLjgsMC0xLjcuNi0yLjQuNi0uNywxLjctLjgsMi41LS41LjYuMiwxLjMuNiwxLjgsMS4yLjIuMi42LjgsMS40LDEuMSwwLDAsMCwwLDAsMCwuNC4xLDEuOC42LDMuNywxLjUsMC0uOCwwLTEuNi0uMi0yLjMsMCwwLDAsMCwwLS4xLDAsMC0uMSwwLS4yLS4xLTEtLjQtMS43LTEuMy0xLjktMi4zLDAtLjIsMC0uNSwwLS44LjItLjksMS4zLTEuNywyLjMtMS43LjIsMCwuNywwLDEuMi40LjUuNC45LDEuMS45LDEuNywwLC43LS41LDEuNC0xLjEsMS44LS4yLjItLjUuMy0uNi42LDAsLjEsMCwuMywwLC40LDAsLjQuMS44LjMsMS4yLDEuNC0uNSwyLjMtMS45LDIuOC0zLjIsMC0uMi4yLS41LDAtLjcsMCwwLS4xLS4yLS4yLS4zLS41LS42LS42LTEuNi0uMi0yLjMuNC0uNywxLjEtMS4yLDEuOS0xLjMuNCwwLC44LDAsMS4xLjEuNi4yLDEsLjgsMS4yLDEuNC4yLjUuMiwxLDAsMS41LS4yLjUtLjUuNy0uOC45LS43LjUtMS41LjYtMS45LjYtLjQuOS0uOSwxLjUtMS40LDIuMy0uMi4zLS42LjctLjgsMS0uNC40LS42LjYtMS4yLjgtLjEsMC0uMy4xLS40LjMtLjEuMiwwLC40LjEuNywxLjQuNywzLDEuNyw0LjcsMi45LjIsMCwuNS0uMy43LS42LDAtLjEuMy0uMy40LS42LjEtLjQsMC0uOCwwLTEsMC0uMi0uNS0xLjgsMC0yLjcuNC0uOCwxLjQtMS40LDIuMy0xLjMuOSwwLDEuOC45LDEuOCwxLjksMCwuNS0uMiwxLS41LDEuNC0uNC42LTEsMS0xLjcsMS4zLS41LjItLjYuMi0uOC40LS40LjMtLjkuOC0xLjIsMiwxLjEuOCwyLjMsMS44LDMuNSwzLjEuNS42LDEsMS4xLDEuNSwxLjcsMC0uMS4yLS4zLjMtLjUsMC0uMi4xLS4zLDAtLjUsMC0uMy0uMy0uNi0uNC0uNy0uNS0uNS0xLTEuNi0uOS0yLjQuMS0uOS44LTEuNywxLjctMS45LjktLjIsMS45LjMsMi4yLDEuMi4yLjQuMS45LDAsMS40LS4yLjctLjYsMS4yLTEuMSwxLjctLjQuMy0uNC4zLS43LjYtLjMuNC0uNiwxLS41LDIuMS45LDEuNCwxLjksMy4yLDIuOCw1LjQuOCwyLjEsMS4zLDQsMS42LDUuNiwxLDAsMS44LS45LDEuOS0xLjkuMS0xLjMsMC0yLjYsMC0zLjksMC0uOCwwLTEuNiwwLTIuNCwwLDAsMC0uMiwwLS4yLDAsMC0uMS0uMi0uMi0uMi0uNS0uNS0uOC0xLjMtLjktMiwwLTEsMC0yLjEuOS0yLjguNy0uNiwxLjctLjcsMi41LS42LDEuMi4yLDIuNS44LDMsMiwuNiwxLjEuMiwyLjctLjksMy4zLTEsLjUtMi42LjMtMy4xLDEuMy0uMi4zLS4yLjgtLjIsMS4yLDAsMS4zLDAsMi43LDAsNCwuNSwwLC40LDAsLjkuMS4zLTEuMS43LTIuMywxLjctMi44LjgtLjUsMS44LS40LDIuNiwwLC44LjQsMS4zLDEuMiwxLjUsMi4xLjEuNS4xLDEsMCwxLjQtLjMuNy0xLDEuMS0xLjgsMS4yLTEsLjItMi4yLDAtMy4xLS40LS4yLS4xLS40LS4zLS43LS4zLS42LS4yLTEuMi4yLTEuNy43LS4zLjItLjguOC0uNywxLjIuMS40LDEsLjksMS4zLDEuMiwwLDAsMCwwLC4xLDAsMCwwLC4yLDAsLjIsMCwxLjItLjQsMi43LS45LDMuOC4xLjYuNi44LDEuNS42LDIuNC0uMS41LS40LjktLjgsMS4yLTEsLjctMi44LjItMy42LS43LS41LS41LS43LTEuMy0uNy0yLDAsMCwwLS4yLDAtLjMsMCwwLS4xLS4yLS4yLS4yLS43LS41LTEuNS0xLTIuMy0xLjJoMGMuMywxLjcuNSwzLjMuNyw0LjQsNS40LDEuMiwxMC4xLDMuNiwxMC4xLDMuNiwwLDAsMS45LTIzLjcsMS42LTI5LjYsMCwwLTQuMS01LjEtNi44LTYuOS0yLjYtMS45LTcuMS01LjMtNy4xLTUuMywwLDAtNi45LjYtMTMuMS0yLjYtLjEsMC0uMy4yLS40LjItLjEsMC0uMi4xLS4zLjItLjEsMC0uMi4yLS4yLjMsMCwwLDAsLjIsMCwuMywwLC4zLS4yLjUtLjMuNywwLC4xLS41LjktMS4yLDEuMi0uOS40LTIuNCwwLTIuNy0uOS0uMi0uNy40LTEuNiwxLTEuOS41LS4zLDEuMi0uMywxLjgtLjIuMiwwLC40LjEuNi4yLDAsMCwuNi4yLjYuMiwwLDAsLjEtLjIuMy0uMywwLS4xLjItLjMuMy0uNC0xLjUtLjktMi45LTEuOS00LjItMy4zLS4yLjItLjQuMy0uNi40LS4xLDAtLjMuMi0uNC4zLS4xLDAtLjIuMi0uMy40LDAsLjEsMCwuMi0uMS40LDAsLjMtLjIuNi0uNC45LS40LjYtLjksMS0xLjQsMS40LS40LjMtLjguNS0xLjMuNi0uOSwwLTEuOC0uNy0xLjktMS42LS4xLS45LjQtMS45LDEuMi0yLjMuNy0uNCwxLjQtLjQsMi4yLS4yLjIsMCwuNC4yLjcuMiwwLDAsLjcuMy43LjMsMCwwLC4yLS4yLjMtLjQuMi0uMy41LS43LjgtLjktMi41LTIuOS0zLjktNS4zLTQuNi03LjIsMCwwLS4xLDAtLjIuMSwwLC4xLDAsLjMsMCwuNCwwLC41LjEsMS4xLDAsMS41LDAsLjMtLjEuNS0uMy43LS40LjgtLjksMS42LTEuNCwyLjMuMy4yLjQuNS41LjgsMCwuNCwwLC44LDAsMSwwLC4yLS40LDEuNC0xLjUsMS44LS4xLDAtMSwuMy0xLjctLjItLjMtLjItLjUtLjUtLjYtLjgtLjMtLjctLjItMS41LjItMi4xLjQtLjYsMS4yLTEsMS45LS45LDAsMCwuMiwwLC4zLDAsLjIsMCwuNC0uMi41LS40LjgtMS4xLDEuNC0yLjQsMS4yLTMuOC0uNCwwLS44LjItMS4xLjQtLjEsMC0uMi4xLS4zLjMtLjIuMi0uMi41LS4yLjcsMCwuNy0uMywxLjMtLjksMS43LS41LjMtMS4yLjQtMS44LjItLjUtLjItLjgtLjYtLjktLjgtLjMtLjUtLjMtMS4xLS4zLTEuMywwLS41LjEtLjkuNS0xLjMuMi0uMi40LS4zLjctLjQuOS0uMywyLS4yLDIuOC40LDAsMCwuMSwwLC4yLDAsMCwwLDAsMCwuMSwwLC44LS4yLDEuNS0uNiwyLjEtMS0uMy0uOS0uNS0xLjctLjYtMi4zLS4yLS43LDAtMS4zLS4zLTItLjItLjQtLjQtLjgtLjYtMS4yLS4zLS42LS41LTEuMy0uNi0yLDAtLjguMy0xLjgsMS4xLTIuMi43LS4zLDEuNi0uMywyLjMsMCwuNS4zLjkuNiwxLjEsMSwuNywxLjIuMywyLjUuMiwyLjgsMCwuMi0uMi42LS43LDEuMS0uNC41LS43LjUtMSwuOC0uNS41LS40LDEuMy0uMiwyLjMuNSwyLjUsMiw1LjYsMi41LDYuNC4xLS4yLjMtLjUuNC0uNy4xLS4yLjItLjMuMi0uNCwwLDAtLjQtLjUtLjUtLjUtLjEtLjItLjMtLjMtLjUtLjUtLjQtLjYtLjctMS4yLS42LTEuOSwwLS45LjctMS43LDEuNS0xLjkuOC0uMiwxLjguMiwyLjEsMSwuMi40LjEuOSwwLDEuMy0uMi42LS40LDEuMi0uNywxLjctLjIuMy0uNC41LS42LjctLjEsMC0uMi4xLS4zLjItLjEuMi0uMi4zLS4yLjQtLjMuOS0uMy44LS4zLjksMCwuMSwwLC41LjgsMS40LjQuNCwxLC45LDEuOCwxLjQuNy0uNSwxLjMtMS4xLDEuNy0xLjUsMS40LTEuNCwxLjUtMi4xLDEuNS0yLjQsMC0xLjEtLjYtMS4zLTEuNC0yLjgtLjMtLjYtLjUtMS4yLS44LTEuNywwLDAsMC0uMS0uMS0uMiwwLDAtLjEsMC0uMi0uMS0uNi0uMi0xLS42LTEuNC0xLjItLjQtLjctLjctMS42LS40LTIuNC4zLS42LDEtMS4xLDEuNi0xLjMsMS0uMywyLjEtLjMsMi45LjMuOC42LDEuMSwxLjkuNSwyLjctLjUuOC0xLjgsMS4xLTEuOCwyLDAsLjMuMS42LjIuOS41LDEsMSwyLDEuNSwyLjkuNC0uMS4zLS4xLjctLjMtLjItLjktLjMtMS45LjItMi43LjQtLjYsMS4xLTEsMS44LS45LjcsMCwxLjQuNCwxLjksMSwuMy4zLjQuNy41LDEuMSwwLC42LS40LDEuMi0uOCwxLjUtLjcuNS0xLjUuOC0yLjQuOC0uMiwwLS40LDAtLjYsMC0uNS4xLS44LjYtMSwxLjEtLjEuMy0uMy45LDAsMS4xLjIuMiwxLC4zLDEuMy40LDAsMCwwLDAsLjEsMCwwLDAsLjEsMCwuMi0uMS43LS44LDEuNi0xLjcsMi44LTEuMy43LjIsMS4xLjgsMS4zLDEuNSwwLC40LDAsLjgtLjEsMS4xLS41LjgtMiwxLjEtMi44LjgtLjUtLjItMS0uNy0xLjItMS4yLDAsMCwwLS4xLS4xLS4yLDAsMC0uMiwwLS4yLDAtMi0uMi0yLjkuMy0yLjkuMy0uOC41LTEuMywxLjItMS41LDEuNS41LjMsMSwuNiwxLjYuOSw1LjMsMi43LDguNiwyLjUsMTAuMywyLDAsMC00LjItNi40LTEuOS0xMi4xLDAsMCwuNy0xLjYsMS0uMi4zLDEuNC0uMyw0LjEuMSw1LjUuNCwxLjQsMS41LDQuOSw1LDcuMSwzLjUsMi4zLDQuMywzLjcsOS44LDYuMywwLDAsMCwwLC4xLDAsLjMtMSwuOS0zLjktMS03LjUsMCwwLS4xLS4yLS4zLS42LS42LTEuMS0uNy0xLjItMS0xLjMtLjIsMC0uNCwwLS42LjMsMCwwLS40LjMtLjUuNiwwLDAsMCwwLDAsMCwwLDAsMCwwLDAsMCwwLC4yLS4xLjQtLjIuNi0uMi40LS42LjctLjkuOS0uMi4yLS41LjMtLjkuNC0uNiwwLTEuMi0uNS0xLjItMS4xLDAtLjYuMy0xLjIuOC0xLjUuNC0uMi45LS4zLDEuNC0uMiwwLDAsLjIuMS40LjIuMiwwLC40LDAsLjQsMCwuMiwwLC4yLS4xLjQtLjMuMS0uMS4yLS4zLjQtLjUtLjgtLjctMS41LTEuMS0yLjEtMS40LDAsMC0uMi0uMS0uNS0uMi0uOS0uNC0xLjctLjYtMi4zLS44LDAsMCwwLDAsMCwwLS4zLjItLjcuNS0xLjEuNS0uMywwLS42LS4xLS44LS4zLS4zLS4yLS43LS40LS44LS44LS4yLS4zLS4yLS44LDAtMS4xLDAtLjIuMi0uMy40LS40LjUtLjMsMS4xLS4yLDEuNiwwLC4yLjEuNy42LDEsMSwuMywwLC42LjIsMSwuMywwLDAsMCwwLDAsMCwuMS0uNSwwLS45LDAtMS4xLS4yLTEuMS0uNC0xLjctLjUtMS45LS41LS43LTEuMS0uNC0xLjUtMS0uMy0uNS0uMy0xLjMuMS0xLjkuNC0uNiwxLjEtLjYsMS4zLS42LjIsMCwuOCwwLDEuMy40LjQuNC42LjkuNiwxLjQsMCwuOC0uNi44LS44LDEuNi0uMS42LjEuNi4yLDEuOCwwLC40LDAsMS4zLS4xLDEuNywwLDAsLjEsMCwuMiwwLC41LjIsMSwuNCwxLjUuNy4xLS4yLjMtLjQuNC0uNy4xLS40LjMtMSwuMi0xLjYtLjEtLjktLjYtLjktLjYtMS42LDAtLjUuMy0xLjIuOC0xLjQuNC0uMi45LDAsMSwwLC4yLDAsLjguMiwxLjEuOS4yLjQuMi45LDAsMS4zLS40LjYtLjkuNC0xLjQuOS0uMy40LS4xLjYtLjUsMS41LDAsMC0uMy42LS41LDEsMCwwLC4xLDAsLjIsMCwuNC4yLjguNSwxLjIuOC4xLDAsLjMuMi40LjN0MCwwYzAsMCwuMSwwLC4yLDAsMCwwLC4yLS4xLjMtLjMsMC0uMS4xLS4yLjItLjMsMCwwLDAtLjEsMC0uMiwwLS4yLjEtLjQuMi0uNi4yLS40LjUtLjcuOS0xLC4yLS4yLjUtLjQuOC0uNC42LDAsMS4yLjQsMS4zLDEsLjEuNi0uMiwxLjItLjcsMS41LS40LjMtLjkuMy0xLjQuMi0uMiwwLS4zLDAtLjQtLjEsMCwwLS40LS4xLS40LDAsMCwwLS4yLjItLjMuNCwwLC4xLS4yLjItLjIuMy43LjUsMS4zLDEuMiwxLjksMS45LDAsMCwuMS4yLjIuMy4yLjMuNC41LjYuOCwyLDMsMi40LDYuNCwyLjMsOC44LjQuMi43LjUsMSwuNywwLDAsMS4yLTIyLjcsMS4yLTI0LjEsMC0xLjQuNC00LDAtNC45LS4zLS42LTEuMy0zLTMuOS01LjEtLjEuMy0uMi40LS4zLjctLjYsMS4zLDAsMywuOCw0LjEsMCwwLC4xLjEuMi4yLDAsMCwuMSwwLC4yLDAsLjYsMCwxLjIuMiwxLjYuNS43LjYsMS4xLDIuMS42LDIuOS0uMi4zLS42LjUtMSwuNi0uNy4yLTEuNCwwLTEuOS0uNS0uOC0uOS0uNS0yLjEsMC0zLjEsMCwwLDAtLjEsMC0uMiwwLDAsMCwwLDAtLjEtLjItLjItLjYtLjktLjktMS0uMywwLS44LjQtMSwuNi0uMy40LS42LjktLjUsMS40LDAsLjIuMi40LjMuNi40LjguNSwxLjcuNCwyLjUtLjEuNi0uNSwxLjItMSwxLjQtLjQuMi0uOC4xLTEuMiwwLS43LS4yLTEuNC0uNi0xLjctMS4yLS4zLS42LS40LTEuNSwwLTIuMS41LS44LDEuNC0xLjEsMi4zLTEuNCwwLS40LDAtLjMsMC0uNy0xLjEsMC0yLjIsMC0zLjMsMC0uMywwLS43LDAtLjkuMi0uOC41LS42LDEuNy0xLDIuNS0uNS45LTEuNywxLjItMi42LjctLjktLjUtMS40LTEuNC0xLjYtMi40LDAtLjcsMC0xLjUuNC0yLC42LS43LDEuNC0uOCwyLjMtLjcuNiwwLDEuMi4zLDEuNi43LDAsMCwuMS4xLjIuMiwwLDAsLjEsMCwuMiwwLC42LDAsMS4zLDAsMS45LDAsMSwwLDIuMSwwLDMuMiwwLC43LDAsMS40LS45LDEuNi0xLjcuMS0uNSwwLS44LDAtMS45LDAtLjYuMS0xLjEuMi0xLjQtLjYtLjQtMS4yLS43LTEuOS0xLjEtLjktLjQtMS43LS43LTIuNC0xLS4yLjUtLjksMS0xLDEuMi0uMS4xLTEuMy45LTEuNSwxLjEsMCwwLC42LDEuOCwwLDIuNS0uMy41LTEsLjctMS41LjYtLjYsMC0xLjEtLjMtMS42LS43LS4yLS4xLS4zLS4zLS40LS41LS4xLS4yLS4xLS41LDAtLjcsMC0uNy41LTEuNCwxLjEtMS43LjYtLjMsMS40LS4zLDIsMCwuMSwwLDEuNS0xLjEsMS43LTEuMiwwLDAsMCwwLDAsMCwuMi0uMi40LS40LjYtLjctMi43LS44LTUuMi0uNy02LjYtLjYtLjQuNS0uOCwxLjEtMS40LDEuMy0uNS4yLTEsLjItMS40LjEtLjYsMC0xLjMtLjMtMS43LS43LS41LS40LS44LTEtLjctMS43LDAtLjMuMi0uNi40LS44LjYtLjcsMS42LTEsMi41LS44LjUsMCwyLjEuNywyLjYsMS41LjUsMCwxLS4xLDEuNy0uMS0uMi0uNC0uMy0xLS4zLTEuMiwwLS4xLDAtMS4yLDAtMS41LDAsMCwwLDAsMCwwLS40LDAtMS4zLS42LTEuNS0xLjMtLjEtLjUsMC0xLC40LTEuNC4zLS40LjgtLjYsMS4zLS43LjIsMCwuNCwwLC41LDAsLjIsMCwuNC4yLjUuMy40LjQuNywxLjEuNSwxLjctLjEuNi0uNSwxLjEtMS4xLDEuNC0uMSwwLDAsMS42LDAsMS44LDAsMCwwLDAsMCwwLDAsLjQuMS43LjMsMSwxLjIsMCwyLjYuMiw0LjIuNywwLS43LS4xLTEuNC0uMy0yLDAsMCwwLDAsMC0uMSwwLDAtLjEsMC0uMiwwLS45LS4zLTEuNi0xLTEuOC0xLjksMC0uMiwwLS41LDAtLjcsMC0uNC4zLS44LjctMSwuMy0uMi44LS40LDEuMi0uNS4xLDAsLjMsMCwuNCwwLC4zLDAsLjUuMi43LjMuNC40LjguOS44LDEuNCwwLC42LS4zLDEuMi0uOCwxLjYtLjIuMi0uNC4zLS41LjUsMCwuMSwwLC4zLDAsLjQsMCwuNC4yLjcuMywxLDEuMS0uNSwxLjgtMS43LDIuMi0yLjksMC0uMi4xLS40LDAtLjYsMCwwLS4xLS4xLS4yLS4yLS41LS41LS42LTEuMy0uMy0xLjkuMy0uNi45LTEuMSwxLjUtMS4zLjMsMCwuNiwwLC45LDAsLjUuMi45LjYsMS4xLDEuMS4yLjQuMi45LDAsMS4zLS4xLjMtLjQuNi0uNi44LS4yLjItLjQuNC0uNy41LS4zLjEtLjYuMi0uOSwwLS4zLjgtLjcsMS41LTEsMi4zLS4xLjItLjQuNy0uNi44LS4zLjMtLjYuNC0xLC42LS4xLDAtLjIuMS0uMy4yLDAsLjIsMCwuMy4xLjUuOC4zLDEuNi42LDIuNSwxLDEuMi41LDIuNCwxLjIsMy41LDIsLjctLjQsMS40LTEuNi42LTUuMiwwLDAsMCwwLDAsMCwwLDAsMC0uMiwwLS4zLDAtLjgsMC0xLjYuNi0yLjEuMy0uNC44LS42LDEtMS4xLDAtLjEsMC0uMy4yLS40LjItLjMuNy0uMiwxLS4zLjUtLjEuNy0uNiwxLjItLjguNS0uMiwxLDAsMS41LDAsLjQsMCwuOCwwLDEsLjMuMS4yLDAsLjQuMS42LDAsLjQuNS42LjUsMSwwLC4zLS4yLjYtLjIsMSwwLC4zLjIuNywwLDEsMCwuMi0uMy4zLS40LjUtLjEuMywwLC42LS4yLjktLjEuMy0uNC40LS41LjctLjIuMy0uMi43LS41LDEtLjMuMi0uNi4yLTEsLjMsMCwwLS4yLDAtLjMuMS0uMSwwLS4yLjItLjQuMi0uMSwwLS4zLjEtLjUuMi0uOS41LTIuMSwxLjUtMi45LDMuMiwyLjIsMS41LDQuMiwzLDUuNywzLjEsMS41LDAsMi42LS40LDMuOC0xLjguNi0uOCwxLjMtMS41LDEuOS0yLjEtLjItLjItLjQtLjMtLjUtLjUtLjMuMy0uNy41LTEuMS42LS40LDAtLjksMC0xLjItLjMtLjMtLjItLjYtLjQtLjgtLjctLjQtLjYtLjUtMS41LS4xLTIuMS40LS42LDEuMS0xLjEsMS44LTEuMS41LDAsMS4xLjEsMS40LjUuNC42LjIsMS40LjQsMi4xLjEuMy41LjcuNywxLDEuOS0yLDMuOC0zLjQsNi4xLTQuNCwwLS4yLjEtLjMsMC0uNSwwLS4xLS4yLS4yLS4zLS4yLS41LS4yLS43LS4zLTEuMS0uNy0uNS0uNC0uNy0uOC0uOC0uOC0xLjEtMS40LS45LTEuNy0xLjQtMS45LS41LS4zLS44LDAtMS40LS4zLS4xLDAtLjUtLjMtLjctLjctLjItLjQtLjItLjksMC0xLjMuMS0uNS4zLS45LjgtMS4yLjMtLjEuNy0uMywxLjEtLjIuNywwLDEuNC41LDEuNywxLjEuMy42LjMsMS40LDAsMiwwLDAtLjEuMS0uMi4yLDAsLjIsMCwuNCwwLC42LjUsMS4xLDEuNCwyLjIsMi42LDIuNi4xLS4zLjItLjcuMi0xLjEsMC0uMSwwLS4zLDAtLjQtLjEtLjItLjMtLjMtLjUtLjUtLjUtLjMtMS0uOS0xLTEuNSwwLS42LjMtMS4xLjYtMS41LjItLjIuMy0uMy42LS4zLjEsMCwuNCwwLC42LDAsLjQsMCwuNy4xLDEuMS4zLjQuMi43LjUuOC45LDAsLjIsMCwuNSwwLC43LS4xLjktLjcsMS43LTEuNSwyLjEsMCwwLS4xLDAtLjIuMSwwLDAsMCwwLDAsLjEtLjEuNy0uMiwxLjMsMCwyLDEuMi0uNSwyLjUtLjgsNC0xLjEuMi0uNC4zLS44LjMtMS4yLDAsMCwwLDAsMCwwLDAtLjYtLjEtMS40LS40LTEuOS0uNC0uNi0uOC0uMy0xLjEtLjgtLjMtLjYtLjItMS41LjMtMiwuNC0uMy44LS40LDEtLjQuMiwwLC45LDAsMS40LjUuNC40LjQsMS4xLjMsMS41LS4zLjctLjguNi0xLjEsMS4yLS4yLjUuMS44LjIsMS43LDAsLjYtLjEsMS4xLS4yLDEuNC41LDAsMS4zLjEsMi0uMiwxLjEtLjUsMS4xLTEuNCwyLjEtMS44LjctLjMsMS45LS4zLDIuNi41LjYuNy41LDEuOCwwLDIuNS0uNS44LTEuNS45LTEuNi45LTEuMi4xLTEuNi0uNi0zLjEtMS0xLjEtLjMtMiwwLTMsMC0xLjUuMy0yLjcuOC0zLjQsMS4zLjIuMi40LjQuNi42LDAsMCwwLDAsMCwwLC4yLjEsMS43LDEuMSwxLjgsMSwuNi0uNCwxLjMtLjUsMi0uMy43LjIsMS4yLjgsMS4zLDEuNSwwLC4yLDAsLjUsMCwuNywwLC4yLS4yLjQtLjQuNS0uNC40LS45LjgtMS41LjktLjYuMS0xLjIsMC0xLjYtLjQtLjYtLjYtLjMtMS43LDAtMi40LDAsLjItMS43LS44LTEuOS0uOS0uMi0uMS0uNy0uNi0xLTEuMS0uMy4xLS41LjItLjguNC0uNy40LTEuMy43LTEuNywxLS41LjMtMS4xLjctMS43LDEuMy4xLjIuMy42LjQsMS4xLjMsMS4xLDAsMS41LjMsMi4yLjMuOCwxLjEsMS41LDEuOCwxLjUsMSwwLDIuMS0uMywzLjEtLjQuNiwwLDEuMy0uMSwxLjktLjIsMCwwLC4xLDAsLjIsMCwwLDAsLjEtLjEuMi0uMi40LS41LjktLjgsMS41LS45LjgtLjIsMS43LS4yLDIuNC40LjUuNS43LDEuMy43LDIsMCwxLS40LDIuMS0xLjMsMi42LS44LjYtMi4xLjUtMi43LS40LS41LS44LS41LTItMS4zLTIuNC0uMy0uMS0uNiwwLTEsMC0xLjEuMS0yLjIuMy0zLjMuNCwwLC40LDAsLjMsMCwuOC45LjIsMS45LjMsMi41LDEuMS41LjYuNSwxLjQuMywyLjEtLjMuNy0uOSwxLjItMS41LDEuNC0uNC4xLS44LjItMS4yLDAtLjYtLjItMS0uNy0xLjItMS4zLS4zLS44LS4zLTEuNywwLTIuNSwwLS4yLjItLjQuMi0uNiwwLS41LS4zLTEtLjctMS4zLS4yLS4yLS43LS42LTEtLjUtLjMuMS0uNi45LS44LDEuMSwwLDAsMCwwLDAsLjEsMCwwLDAsLjEsMCwuMi41LjksMSwyLjEuMywzLS40LjUtMS4xLjgtMS44LjctLjQsMC0uOC0uMi0xLS41LS42LS43LS40LTIuMi4yLTIuOS40LS40LDEtLjcsMS41LS43LDAsMCwuMiwwLC4yLDAsMCwwLC4xLS4xLjItLjIsMS4yLTIuNi41LTMuOS41LTMuOS0uMS0uMi0uMi0uNi0uNi0uOS0yLDItMy41LDQuNS0zLjYsNi42LDAsMCwuMiwxMi4zLjQsMTUuMy4yLDMsLjksMTUuNC45LDE1LjQsMCwwLC41LS4zLDEuMy0uOC0uMi0yLjQsMC02LjQsMi4zLTkuOC4yLS4zLjQtLjYuNi0uOCwwLDAsLjEtLjIuMi0uMy42LS43LDEuMi0xLjMsMS45LTEuOCwwLDAsMC0uMiwwLS4yLDAsMC0uMS0uMy0uMy0uNC0uMSwwLS4yLDAtLjUuMS0uMiwwLS4zLjEtLjQuMS0uNSwwLTEsMC0xLjQtLjItLjUtLjMtLjgtMS0uNy0xLjUuMS0uNi43LTEuMSwxLjMtMSwuMywwLC42LjIuOC40LjMuMy43LjYuOSwxLC4xLjIuMi40LjIuNiwwLDAsMCwuMiwwLC4yLDAsMCwwLC4yLjIuMywwLDAsLjEuMS4zLjIsMCwwLC4yLDAsLjIsMCwwLDAsMCwwLDAsMGwuNC0uM2MuNC0uMy44LS41LDEuMi0uOC4yLDAsLjMtLjIuNS0uMywwLDAsMCwwLDAsMC0uMi0uMy0uMy0uNi0uNC0uOCwwLS4xLS40LTEuMy0uMy0xLjYsMCwwLS4yLDAtLjUsMC0uNCwwLS45LS4yLTEuMi0uOC0uMi0uNC0uMi0xLDAtMS40LjEtLjIuMy0uNS44LS45LjMtLjIuNS0uMS43LS4yLjIsMCwuNSwwLC42LjIuNS4zLjguOS44LDEuNCwwLC42LS4zLDEuMi0uNywxLjUsMCwwLC4zLDEuNS4zLDEuNywwLDAsMCwwLDAsMCwwLC4yLjEuNC4yLjUuNC0uMi43LS4zLDEuMS0uNS4xLDAsLjMtLjEuNC0uMi41LS4yLjktLjMsMS4zLS40LjMtLjQuOC0uOSwxLTEsLjUtLjMsMS4xLS4zLDEuNiwwLC4yLDAsLjMuMi40LjQuMi4zLjIuOCwwLDEuMS0uMi4zLS41LjYtLjguOC0uMy4xLS41LjMtLjguMi0uNCwwLS44LS4yLTEuMS0uNSwwLDAsMCwwLDAsMC0uNi4xLTEuNS40LTIuMy44LjIuMi40LjMuNy40LDAsMCwwLDAsMCwwLC4yLDAsMS43LjYsMS43LjUuNC0uNC44LS43LDEuNC0uNi42LDAsMS4xLjUsMS4zLDEsMCwuMi4xLjQuMS41LDAsLjItLjEuMy0uMi41LS4yLjQtLjYuOC0xLDEtLjQuMi0xLC4yLTEuMywwLS42LS40LS44LTEuMy0uNS0xLjksMCwwLTEuNC0uMy0xLjUtLjQtLjQtLjEtMS0uNS0xLjMtLjgtLjcuNC0xLjUuOS0yLjIsMS41LjEuMi4zLjUuOC42LjEsMCwuMy4xLjYsMCwuMiwwLC4zLS4xLjQtLjIuNS0uMSwxLDAsMS40LjIuNS4zLjkuOS44LDEuNSwwLC42LS42LDEuMS0xLjIsMS4xLS4zLDAtLjYtLjItLjktLjQtLjMtLjMtLjctLjYtLjktLjksMCwwLDAsMC0uMi0uNiwwLS4yLS4xLS4zLS4yLS41LS4xLS4yLS4yLS4yLS4zLS4zLS4xLDAtLjMtLjItLjUtLjMtLjMuMy0uNy43LTEuMSwxLjMsMCwwLS4yLjMtLjMuNi0yLjEsNC0xLDcuNC0uNyw4LjEsMy41LTIuMyw4LTUuMyw5LjMtNywyLjEtMi44LDUuNy01LjUsNS4yLTExLjEtLjYsMC0xLjEuMS0xLjcsMC0uOC0uMS0xLjUtLjUtMi0xLjItLjMtLjQtLjQtMS0uOC0xLjMtLjEtLjEtLjMtLjItLjMtLjMtLjItLjMsMC0uNywwLTEuMSwwLS41LS40LS45LS41LTEuNCwwLS41LjItMSwuNC0xLjYuMS0uNC4yLS44LjYtLjkuMiwwLC40LDAsLjYsMCwuNCwwLC43LS4zLDEuMS0uMy40LDAsLjYuNC45LjUuMy4xLjcsMCwxLC4yLjIuMS4yLjQuNC42LjIuMi42LjIuOC40LjIuMi4zLjUuNS43LjIuMy43LjUuOC44LjIuNCwwLC45LDAsMS40LDAsLjIsMCwuMy4xLjQsMCwuMywwLC43LDAsMSwwLC40LS4zLjgtLjYsMS4yLjQsMi4zLjYsNi42LTEuOCwxMC44LDAsMCw2LjguMywxMi43LTQtLjctLjYtMS4zLTEtMS43LTEuMiwwLDAtMS4zLS42LTMuMy0uNSwwLDAtLjEsMC0uMiwwLDAsMCwwLC4xLS4xLjItLjIuNS0uNywxLTEuMiwxLjItLjguMy0yLjMsMC0yLjgtLjgtLjItLjMtLjItLjgtLjEtMS4xLjItLjcuNi0xLjMsMS4zLTEuNSwxLjItLjQsMi4xLjUsMi44LDEuMywwLDAsMCwuMS4yLjEsMCwwLDAsMCwuMSwwLC4zLDAsMS4xLS4xLDEuMy0uNC4yLS4yLDAtLjgsMC0xLjEtLjItLjUtLjUtMS0xLTEuMS0uMiwwLS40LDAtLjYsMC0uOSwwLTEuNy0uMy0yLjQtLjgtLjUtLjQtLjgtLjktLjgtMS41LDAtLjQuMi0uOC41LTEuMS41LS41LDEuMi0uOSwxLjktLjkuNywwLDEuNS4zLDEuOCwxLC41LjguMywxLjguMiwyLjcuNC4yLjMuMS43LjMuNS0uOSwxLjEtMS45LDEuNS0yLjkuMS0uMy4zLS42LjMtLjksMC0uOS0xLjItMS4zLTEuOC0yLjEtLjYtLjgtLjItMi4xLjYtMi43LjgtLjYsMS45LS42LDIuOS0uMy43LjIsMS4zLjcsMS42LDEuMy40LjgsMCwxLjYtLjQsMi40LS4zLjUtLjgsMS0xLjQsMS4xLDAsMC0uMiwwLS4yLDAsMCwwLDAsLjEtLjEuMi0uMy42LS41LDEuMi0uOCwxLjctLjgsMS41LTEuNCwxLjctMS40LDIuOCwwLDEsLjcsMS44LDEuMiwyLjIsMSwxLDIuMSwxLjMsMi44LDEuNSwwLDAsLjItLjEuMy0uMi43LS42LDEuMi0xLjEsMS43LTEuNywwLS4yLDAtLjQtLjEtLjUsMCwwLS4xLS41LS4zLTEsMC0uMS0uMS0uMi0uMi0uNCwwLS4xLS4yLS4xLS4zLS4yLS4yLS4yLS40LS40LS42LS43LS4zLS41LS41LTEuMS0uNy0xLjgtLjEtLjQtLjEtLjksMC0xLjMuMy0uOCwxLjMtMS4yLDIuMS0xLC44LjIsMS40LDEuMSwxLjUsMS45LDAsLjctLjIsMS40LS42LDEuOS0uMS4yLS4zLjMtLjUuNSwwLDAtLjUuNS0uNS41LDAsMCwuMS4yLjIuNC4xLjIuMy42LjQuOS40LS42LDItMy40LDIuNi01LjguMy0xLjEuMy0xLjgsMC0yLjQtLjItLjQtLjUtLjktLjctMS4yLS41LS43LS42LS43LS45LTEuMS0uNS0uNy0uNy0xLjksMC0yLjkuNC0uNiwxLS45LDEuMS0xLC43LS40LDEuNi0uNCwyLjMsMCwuOC40LDEuMSwxLjQsMS4xLDIuMiwwLC43LS4zLDEuMy0uNiwyLS4yLjQtLjQuOC0uNiwxLjItLjMuNy0uMywxLjItLjUsMS45LDAsMCwwLDAsMCwwLDAsLjQtLjIuOS0uMywxLjQsMCwuMy0uMS43LS4yLjkuNi41LDEuMy45LDIuMSwxLjEsMCwwLDAsMCwuMSwwLDAsMCwuMSwwLC4yLDAsLjgtLjYsMS45LS43LDIuOC0uNC4yLDAsLjUuMi43LjQuMy4zLjUuOC41LDEuMywwLC41LS4xLjktLjMsMS4zLDAsLjEtLjEuMy0uMi40LS4yLjItLjUuMy0uNy40LS42LjEtMS4zLjEtMS44LS4yLS42LS40LS44LTEtLjktMS43LDAtLjMsMC0uNS0uMi0uNywwLS4xLS4yLS4yLS4zLS4zLS4zLS4yLS43LS4zLTEuMS0uNC0uMiwxLjMuMywyLjcsMS4xLDMuOC4xLjIuMy40LjUuNCwwLDAsLjIsMCwuMywwLC43LS4xLDEuNS4zLDEuOS45LjQuNi40LDEuNS4xLDIuMS0uMS4zLS4zLjYtLjYuOC0uNS4zLTEuMS40LTEuNy4yLS41LS4xLS45LS4zLTEuMi0uNy0uMi0uMy0uMy0uNy0uMy0xLDAtLjMsMC0uNiwwLTFzLjItLjYuNS0uOGMtLjUtLjgtLjktMS41LTEuMy0yLjQtLjEtLjMtLjItLjctLjItMSwwLS41LDAtLjgsMC0xLjIsMC0uMSwwLS4zLDAtLjQsMC0uMS0uMi0uMS0uMy0uMi0uNywxLjktMS44LDQuMi0zLjYsNi40LS4zLjMtLjUuNi0uOC45LDAsLjEuMi41LjUuNy40LjIuOC4yLDEsLjEuMywwLC41LS4yLjctLjIuNy0uMiwxLjUtLjEsMi4yLjMuOC41LDEuMywxLjQsMS4yLDIuMy0uMS45LTEsMS43LTEuOSwxLjYtLjYsMC0xLS40LTEuMy0uNi0uNy0uNi0uNy0xLTEuNi0yLjQtLjEtLjItLjQtLjYtLjktLjktLjItLjEtLjMtLjItLjQtLjMtMS4zLDEuMy0yLjcsMi40LTQuMiwzLjQsMCwwLDAsMCwwLC4xLDAsLjEuMi4yLjMuMi4xLDAsLjMsMCwuNiwwLC4zLS4xLjUtLjIuNi0uMi42LS4xLDEuMiwwLDEuOC4yLjcuNCwxLjEsMS4yLDEsMS45LS4xLjgtLjksMS4zLTEuNiwxLjMtMSwwLTItLjgtMi4yLTEuNy0uMS0uNC0uMS0uOS0uNi0xLjMtLjEtLjEtLjItLjItLjMtLjItNC41LDIuOS05LjcsNC41LTEyLjksMy45LDAsMC03LjUsNS4yLTkuNSw3LjQtMS45LDIuMi01LjgsNy40LTUuOCw3LjQsMCwwLC43LDI1LjksMS4zLDI2LjIuNi4zLDYuMy0zLjIsMTEuNi0zLjguMiwwLC40LDAsLjYsMCwwLTEuNC4yLTMuMi42LTUuMiwwLDAtLjEsMC0uMiwwLS45LjEtMS42LjctMi4zLDEuMiwwLDAtLjIuMS0uMi4yLDAsMCwwLC4yLDAsLjMsMCwuNy0uMiwxLjUtLjcsMi0uNy44LTIuNiwxLjQtMy42LjctLjQtLjMtLjYtLjctLjgtMS4yLS4yLS44LDAtMS44LjYtMi4zLDEuMS0xLjEsMi42LS42LDMuOC0uMSwwLDAsLjIsMCwuMiwwLDAsMCwwLDAsLjEsMCwuMy0uMywxLjItLjgsMS4zLTEuMi4xLS40LS41LS45LS43LTEuMi0uNS0uNC0xLjEtLjgtMS43LS43LS4zLDAtLjUuMi0uNy4zLS45LjUtMi4xLjctMy4xLjQtLjctLjItMS41LS42LTEuOC0xLjItLjItLjQtLjItMSwwLTEuNC4yLS45LjgtMS43LDEuNS0yLjEuOC0uNCwxLjgtLjUsMi42LDAsMSwuNiwxLjQsMS44LDEuNywyLjguMywwLC41LDAsLjgsMCwuMi0xLjguMi0zLjIuMi00LjIsMC0uNSwwLS44LS4yLTEuMi0uNi0xLTIuMS0uNy0zLjEtMS4zLTEuMS0uNi0xLjQtMi4yLS45LTMuMy42LTEuMSwxLjgtMS44LDMtMiwuOC0uMSwxLjgsMCwyLjUuNi44LjcsMSwxLjguOSwyLjgsMCwuOC0uMywxLjUtLjksMiwwLDAtLjIuMS0uMi4yLDAsMCwwLC4yLDAsLjIsMCwuOCwwLDEuNiwwLDIuNCwwLDEuMywwLDIuNiwwLDMuOSwwLDEsMSwxLjksMiwxLjkuOS00LDIuNy04LjksNi40LTEzLjUsMCwwLDAtLjEuMS0uMi0uMy0uNS0uNS0xLjEtMS0xLjMtLjMtLjItLjUtLjItLjgtLjMtLjctLjItMS4yLS42LTEuNy0xLjEtLjMtLjQtLjUtLjgtLjYtMS4zLDAtLjkuNy0xLjgsMS42LTEuOS45LS4yLDEuOC4zLDIuMywxLjEuNS44LjUsMS44LjEsMi42LS4xLjMtLjMuNi0uMi44LDAsLjEuMi4yLjMuMywwLDAsLjMuMi41LjQsMS41LTEuOCwzLTMuMiw0LjUtNC4zLDAtLjQuMy0uOS4yLTEuMSwwLS4xLS4yLS4yLS40LS4zLS41LS4yLS45LS4zLTEuMy0uNy0uMSwwLS4zLS4yLS43LS44LTEuMS0xLjYtLjgtMi4zLTEuNS0yLjctLjYtLjQtMS4xLDAtMS44LS41LS4xLDAtLjUtLjQtLjgtLjktLjItLjUtLjItMSwwLTEuNS4yLS42LjYtMS4yLDEuMi0xLjQuMy0uMS43LS4yLDEuMS0uMSwwLDAsMS41LjIsMS45LDEuMy4zLjgsMCwxLjctLjIsMi4xLDAsMC0uMi4yLS4yLjQsMCwwLDAsLjMsMCwuNy42LDEuNCwxLjUsMi43LDIuOCwzLjIuMi0uNC4zLS44LjMtMS4yLDAtLjIsMC0uMywwLS40LS4xLS4zLS40LS40LS42LS42LS42LS40LTEuMS0xLjEtMS4xLTEuOCwwLS43LjQtMS4zLjktMS43LjItLjIuNS0uNC44LS41LjIsMCwuNiwwLC44LDAsLjUuMS43LjMsMS4xLjYuNC4zLjguNy45LDEuMSwwLC4zLDAsLjYsMCwuOC0uMiwxLTEsMi0xLjksMi4zLDAsMC0uMSwwLS4yLjEsMCwwLDAsMCwwLC4xLS4yLjgtLjMsMS43LS4yLDIuNSwxLjktMS4zLDMuOC0yLjIsNS40LTIuOC4yLS41LjYtMS4xLjctMS4zLDAtLjIuMS0uMywwLS41LDAtLjQtLjQtLjYtLjctLjgtLjgtLjctMS40LTEuOC0xLjMtMi45LDAtMS4xLjgtMi4yLDEuOS0yLjUsMS4xLS4zLDIuMy4yLDIuOCwxLjMuMi41LjIsMS4yLDAsMS43LS4yLjgtLjYsMS42LTEuMiwyLjEtLjMuMi0uNi41LS44LjgtLjMuNS0uMywxLjMtLjMsMS45LjItLjEuNS0uMi44LS4zLjIsMCwuNS0uMi43LS4zLjUtLjIuNi0uMiwxLjEtLjMuMiwwLC40LS4xLjYtLjMuNS0uMy44LS43LDEtMSwuNi0uNSwxLjItLjksMS44LTEuMi44LS4zLDEuOS0uMiwyLjUuNS41LjYuOCwxLjUuNiwyLjQtLjEuNi0uNCwxLjEtLjcsMS41LTEsMS4xLTIuNSwxLTIuOCwxLS41LDAtMS4zLS4xLTEuOC0uNy0uMi0uMi0uMy0uNC0uNS0uNS0uNC0uMi0uOCwwLTEsMC0xLjguNi0xLjQuMi0zLjUsMS0uMy4xLS44LjMtMS40LjYtMSwuNS0yLjcsMS4zLTQuOCwyLjguMy4zLjYuNS43LjYuMSwwLC4zLjIuNC4yLjMsMCwuNi0uMi44LS40LjgtLjUsMS44LS44LDIuNy0uNS45LjMsMS42LDEuMiwxLjcsMi4xLDAsMS0uNywxLjktMS42LDItLjUsMC0xLDAtMS40LS4zLS42LS4zLTEuMi0uOS0xLjUtMS41LS4xLS4zLS4zLS42LS41LS44LS41LS41LTEuMy0uNS0yLS45LS45LjktMS45LDEuOC0yLjcsMi45LjQuMiwxLC42LDEuNiwxLjMuOSwxLDEsMS42LDEuNywyLjEuOS42LDEuOS40LDIuMi40LDEuNS0uMiwxLjYtLjgsMy41LTEuOC43LS40LDEuNC0uNywyLjItMSwwLDAsLjEsMCwuMi0uMSwwLDAsMC0uMi4xLS4zLjItLjcuOC0xLjMsMS40LTEuNy45LS42LDEuOS0xLDIuOS0uNS44LjMsMS40LDEuMiwxLjYsMiwuNCwxLjIuNCwyLjYtLjMsMy42LS43LDEtMi4zLDEuNS0zLjMuNy0uOS0uNy0xLjQtMi4xLTIuNi0yLjItLjQsMC0uOC4yLTEuMS4zLTEuMi42LTIuNCwxLjItMy42LDEuOS4yLjUuMS40LjMuOSwxLjEtLjIsMi4zLS40LDMuMy4yLjguNSwxLjIsMS40LDEuMiwyLjMsMCwuOS0uNSwxLjgtMS4yLDIuMy0uNC4zLS44LjYtMS4zLjYtLjcsMC0xLjQtLjQtMS45LTEtLjctLjgtMS4xLTEuOS0xLTMsMC0uMywwLS41LDAtLjgtLjEtLjYtLjgtMS0xLjQtMS4yLS4zLS4xLTEuMS0uNC0xLjQsMC0uMy4zLS40LDEuMy0uNCwxLjcsMCwwLDAsLjEsMCwuMiwwLDAsMCwuMS4xLjIsMSwuOSwyLjEsMiwxLjcsMy40LS4yLjgtMSwxLjQtMS44LDEuNi0uNS4xLTEsLjEtMS40LS4xLTEuMS0uNi0xLjQtMi40LTEtMy41LjMtLjcuOC0xLjIsMS41LTEuNSwwLDAsLjIsMCwuMi0uMSwwLDAsMC0uMiwwLS4zLjEtLjguMi0xLjcsMC0yLjUtLjItLjYtLjQtMS41LTEuMy0yLjItLjYtLjUtMS4yLS43LTEuNi0uNy0uMi4zLS40LjYtLjYsMS00LDYuNS0yLjksMTMuNi0xLjksMTcuNSw0LjktLjcsMTAuMy0xLjgsMTMuNy00LjIsNS4yLTMuNSw4LjctNS44LDEwLjgtMTQuMiwyLjEtOC40LDEuMiwyLjUsMS4yLDIuNSwwLDAsNS4yLTMuMSwxMC45LTIuNCwwLS4xLjItLjQuMy0uNiwwLDAsMC0uMSwwLS4yLDAtLjEuMS0uMy4xLS40LDAsMCwwLS4zLDAtLjQsMC0uMSwwLS4yLS4xLS4zLS4xLS4zLS4yLS41LS4zLS44LDAtLjYsMC0xLjIsMC0xLjgsMC0uNC4zLS45LjYtMS4yLjYtLjYsMS43LS42LDIuMywwLC42LjUuOCwxLjUuNiwyLjMtLjIuNy0uNywxLjEtMS4zLDEuNS0uMSwwLS4zLDAtLjYuMi0uMSwwLS40LjMtLjYuNi0uMy42LDAsMS4zLDAsMS40LDAsMCwwLDAsLjEsMCwzLjUuNyw2LjUsMiw4LjQsMywuMS0uMi4yLS4zLjItLjQsMC0uNi0xLS44LTEuNS0xLjcsMCwwLS4xLS4yLS4yLS42LS4yLTEtLjQtMS45LS41LTIuOS0uNCwwLS43LS4xLTEtLjMtLjMtLjItLjUtLjUtLjctLjgtLjItLjMtLjQtLjctLjUtMS4xLDAtLjUuMi0xLC41LTEuNC40LS41LjktLjksMS41LTEsLjQsMCwuNywwLDEuMS4yLjcuNCwxLjMsMS4xLDEuNCwxLjkuMS44LS4yLDEuNy0uOSwyLjEsMCwwLS4yLjEtLjMuMi0uMi4yLS4yLjUtLjIuNy4xLDEuNS42LDMsMS43LDMuOS4zLS4zLjUtLjcuNy0xLjEsMC0uMSwwLS4zLDAtLjQsMC0uMy0uMi0uNS0uNC0uNy0uNC0uNi0uNy0xLjMtLjUtMiwuMi0uNi43LTEuMSwxLjMtMS40LjMtLjEuNi0uMi45LS4yLjIsMCwuNCwwLC41LjEuNC4zLjkuNSwxLjIuOS4zLjQuNS45LjUsMS40LDAsLjMtLjEuNS0uMy44LS41LjktMS41LDEuNi0yLjYsMS42LDAsMC0uMSwwLS4yLDAsMCwwLDAsMCwwLC4xLS41LjgtLjgsMS42LTEsMi41LjUuMywxLjEuNywxLjYuOS40LjEuOC4yLDEuMS4zLjYuMiwxLjEuNCwxLjYuNy42LjQsMSwxLjIuOCwxLjktLjIuNy0uNywxLjItMS4zLDEuNS0xLjMuNi0yLjYsMC0zLjMtMS4yLS41LS45LS40LTEuOC0uNC0xLjgsMC0uMiwwLS40LDAtLjYtLjItLjUtLjgtLjctMS0uOC0xLS42LTIuNy0xLjUtNS40LTIuNywwLC4yLDAsLjYuMiwxLDAsLjEuMi4zLjQuNS41LjMuOSwwLDEuNi4yLjkuMiwxLjQsMSwxLjUsMS4xLjQuNi43LDEuNywwLDIuNy0uNS44LTEuNywxLjEtMi41LjctLjQtLjItLjgtLjctMS0xLjEtLjMtLjYtLjYtMS4zLS43LTIsMC0uMywwLS43LDAtMSwwLS4yLDAtLjIsMC0uMywwLS4zLS4xLS42LS40LTEsMC0uMS0uMS0uMi0uMi0uM2wtLjYtLjljLS4zLDAtLjYtLjEtLjktLjItLjctLjEtMS40LS4yLTIuMS0uMiwwLC40LS4zLDEuMS0uNywxLjgtLjUuOS0uOCwxLTEsMS42LS4yLjkuMiwyLC45LDIuNCwxLC41LDIuMS45LDMuMiwxLjMuNy4zLDEuMy42LDEuOS45LDAsMCwuMSwwLC4yLDAsMCwwLC4yLDAsLjMsMCwuNi0uMywxLjMtLjIsMiwwLC45LjMsMS43LjgsMiwxLjcuMi43LDAsMS42LS40LDIuMi0uNiwxLTEuNSwxLjctMi42LDEuOC0xLjEsMC0yLjMtLjctMi40LTEuOCwwLTEsLjctMi4yLDAtMy0uMi0uMy0uNS0uNC0uOS0uNi0xLjEtLjUtMi4yLS45LTMuMy0xLjMtLjIuNC0uMi4zLS40LjcuOC42LDEuNiwxLjQsMS44LDIuMy4xLjgtLjIsMS42LS45LDIuMS0uNi41LTEuNS43LTIuMy41LS40LDAtLjktLjItMS4yLS41LS41LS41LS41LTEuMi0uNC0xLjkuMi0uOS43LTEuOCwxLjQtMi40LjItLjEuNC0uMy41LS41LjMtLjUuMi0xLjEsMC0xLjYtLjEtLjMtLjQtMS0uNy0xLS40LDAtMS4xLjUtMS40LjcsMCwwLDAsMC0uMSwwLDAsMCwwLC4xLDAsLjIsMCwxLjItLjIsMi41LTEuNCwzLjEtLjcuMy0xLjUuMS0yLjEtLjMtLjMtLjItLjYtLjYtLjctMS0uMi0xLjEuOC0yLjQsMS44LTIuNy42LS4yLDEuMy0uMiwxLjkuMSwwLDAsLjIsMCwuMiwwLC4xLDAsLjIsMCwuMiwwLDIuMy0xLjcsMi44LTMuNSwyLjgtMy41LDAtLjMuMi0uNy4yLTEuMy0xLjIsMC0zLC40LTQuOSwxLjItMi45LDEuMy00LjUsMy4yLTYuOCw1LjktMS41LDEuNy0zLjMsNC4yLTUuMSw3LjUsMS0uMiwyLjEtLjcsMy42LTEuMywwLDAsMCwwLDAsMCwuMSwwLC4yLS4xLjQtLjIsMS0uNCwyLjItLjQsMy4xLDAsLjkuNS44LjYsMS44LDEsLjMuMS43LjIsMSwuNS4zLjMuMi41LjQuOS4zLjguOS42LDEuNSwxLjQuNC42LjUsMS40LjcsMi4xLjEuNS4zLDEuMSwwLDEuNS0uMi4yLS41LjItLjguNC0uNS4yLS43LjktMS4xLDEuMS0uNS4yLTEsMC0xLjQsMC0uNSwwLS45LjUtMS4zLjUtLjMsMC0uNi0uMy0uOS0uNC0uNCwwLS44LjEtMS4zLDAtLjQsMC0uNy0uNC0xLjEtLjUtLjUtLjItMS4xLDAtMS41LS40LS40LS4zLS42LS44LS44LTEuMywwLDAtLjEtLjItLjMtLjQtLjEtLjItLjMtLjMtLjUtLjQtLjItLjItLjMtLjQtLjQtLjYtLjgtLjgtMS45LTEuNi0zLjQtMi4zLTQuOCwyLjgtMTAuNiw0LjEtMTcuOSw1LjYtMS4yLjMtMi41LjYtMy43LDEuMS40LDIsMS43LDYuNiw2LjgsOS41LjItLjguMS0xLjYsMC0yLjUsMCwwLDAsMCwwLS4xLDAsMC0uMSwwLS4yLS4xLTEtLjUtMS42LTEuNC0xLjgtMi41LDAtLjMsMC0uNiwwLS44LjItLjUuNS0uOCwxLTEuMS40LS4yLjctLjQsMS4yLS41LjIsMCwuNSwwLC43LDAsLjMsMCwuNS4zLjcuNS40LjUuOCwxLjEuNywxLjgsMCwuNy0uNiwxLjMtMS4yLDEuNy0uMi4yLS41LjMtLjYuNSwwLC4xLDAsLjMsMCwuNCwwLC40LDAsLjkuMiwxLjMsMS40LS40LDIuNC0xLjcsMy4xLTMsLjEtLjIuMi0uNS4xLS43LDAsMC0uMS0uMi0uMi0uMy0uNS0uNy0uNS0xLjYsMC0yLjMuNC0uNywxLjItMS4xLDItMS4yLjQsMCwuOCwwLDEuMS4yLjYuMy45LjksMS4xLDEuNS4xLjUuMSwxLS4xLDEuNS0uMy41LS42LjctLjguOS0uMiwwLS4zLjEtLjUuMi0uOC4xLTEsMC0xLjQsMC0uNy4yLS43LDEuMi0xLjksMi43LS4yLjMtLjQuNS0uNy43LS40LjMtLjkuNS0uOS41LS40LjItLjUuMS0uNi4zLS4xLjIsMCwuNiwwLC43LjIuMS40LjIuNi4zLDEuNS42LDIuOS45LDQuMiwxLjEuNy0uNy45LTEuNC45LTEuOCwwLS4zLDAtLjMsMC0uOSwwLS45LDAtMS4zLjMtMS44LjItLjQuNS0uNy45LS45LjctLjQsMS43LDAsMi4yLjYuNC43LjQsMS43LS4xLDIuMy0uNS43LTEuMywxLTIuMiwxLS4yLDAtLjUsMC0uOC4yLDAsMC0uMS4yLS4zLjYsMCwuMy0uMS42LS4yLjgsMS42LDAsMy0uMSw0LjMtLjQuNy0uOC45LTEuNS45LTIsMC0uMiwwLS4zLDAtLjgsMC0uOS4xLTEuNC4zLTEuOC4yLS40LjUtLjcuOS0uOS43LS40LDEuNywwLDIuMi42LjQuNy40LDEuNy0uMSwyLjMtLjUuNy0xLjMsMS0yLjEsMS0uMiwwLS41LDAtLjguMi0uMS4xLS4yLjItLjIuNSwwLC4zLS4xLjUtLjIuNy40LDAsMSwwLDEuNy0uMy44LS4zLDEuMi0uOCwxLjMtLjkuMi0uMy4yLS4zLjUtLjcuMy0uMy42LS42LDEtLjkuNS0uMywxLjEtLjMsMS42LDAsLjQuMy42LjkuNiwxLjQsMCwuNS0uMywxLS43LDEuMy0uNi40LTEuMy40LTIsLjMtLjQsMC0uNC0uMS0uNy0uMS0uOCwwLTEuNC4zLTIsLjcsMCwwLC4xLjEuMi4yLjUuNCwxLjIuNSwxLjkuNi4xLDAsLjMsMCwuNCwwLC4yLDAsLjMtLjEuNS0uMi42LS40LDEuMy0uNywyLS43LjcsMCwxLjUuNCwxLjcsMS4xLjEuNCwwLC44LDAsMS4yLS4xLjQtLjMuOC0uNiwxLjEtLjYuNi0xLjYuOC0yLjQuNC0uOC0uNC0xLjMtMS4yLTEuMi0yLjEtLjctLjItMS4zLS40LTEuOS0uNy0uNC0uMi0uOC0uNC0xLjItLjctLjQsMC0xLC4yLTEuOC4zLDAsMCwwLC4xLDAsLjItLjIuOS0uMiwxLjgsMCwyLjcsMCwwLDAsMCwwLC4xLDAsMCwuMSwwLC4yLjEsMSwuNSwxLjYsMS40LDEuOCwyLjUsMCwuMiwwLC41LDAsLjgtLjMuOS0xLjQsMS41LTIuNCwxLjUtLjIsMC0uNywwLTEuMi0uNS0uNS0uNC0uOC0xLjEtLjctMS44LDAtLjcuNi0xLjMsMS4yLTEuNy4yLS4yLjUtLjMuNi0uNSwwLS4xLDAtLjMsMC0uNCwwLS40LDAtLjktLjItMS4zLTEuNC40LTIuNCwxLjctMy4xLDMtLjEuMi0uMi41LS4xLjcsMCwwLC4xLjIuMi4zLjUuNy41LDEuNiwwLDIuMy0uNC43LTEuMiwxLjEtMiwxLjItLjQsMC0uOCwwLTEuMS0uMi0uNi0uMy0uOS0uOS0xLjEtMS41LS4xLS41LS4xLTEsLjEtMS41LjItLjQuNi0uNy44LS45LjYtLjQsMS4xLS40LDEuNi0uNiwxLjItLjQuOS0xLjIsMi4yLTIuMiwxLjEtLjgsMi4xLS45LDIuMi0xLjcsMC0uMiwwLS40LDAtLjYtMS43LjItNCwuMi02LjMtLjItLjMuNC0uNSwxLjEtLjUsMS41LDAsMSwuMiwxLjQtLjEsMi4xLDAsLjItLjQuOS0xLjEsMS4yLS43LjItMS42LDAtMS45LS43LS4xLS4yLS4xLS40LS4xLS42LDAtLjkuNC0xLjgsMS4yLTIuMy40LS4yLjgtLjMsMS4xLS41LjMtLjIuNi0uNC43LS44LTEuNS0uMy0zLS44LTQuNC0xLjYtNC4zLTIuNC03LjUtNi4xLTkuMi04LjItNC40LDIuNi03LjYsNi4yLTcuNyw4LjgsMCwxLjIuMiw1LjIuMSw1LjIsMCwxLjIuMSwyLjYuMiw0Ii8+CiAgICAgIDwvZz4KICAgICAgPHBhdGggY2xhc3M9InN0MCIgZD0iTTE3Ni41LDM3Yy03NC42LDAtMTM1LjEsNjAuNS0xMzUuMSwxMzUuMXM2MC41LDEzNS4xLDEzNS4xLDEzNS4xLDEzNS4xLTYwLjUsMTM1LjEtMTM1LjFTMjUxLjIsMzcsMTc2LjUsMzdaTTI1OS43LDg2YzMuNCwwLDYuMSwyLjcsNi4xLDYuMXMtMi43LDYuMS02LjEsNi4xLTYuMS0yLjctNi4xLTYuMSwyLjctNi4xLDYuMS02LjFaTTkyLjcsODcuN2MzLjQsMCw2LjEsMi43LDYuMSw2LjFzLTIuNyw2LjEtNi4xLDYuMS02LjEtMi43LTYuMS02LjEsMi43LTYuMSw2LjEtNi4xWk0xNzguNSwyNjUuNWMtNTEuNiwwLTkzLjQtNDEuOC05My40LTkzLjRzNDEuOC05My40LDkzLjQtOTMuNCw5My40LDQxLjgsOTMuNCw5My40LTQxLjgsOTMuNC05My40LDkzLjRaIi8+CiAgICAgIDxnPgogICAgICAgIDxwYXRoIGNsYXNzPSJzdDEiIGQ9Ik0xNDIuMywyNzVsLjksMS45LjctLjNjLjMtLjEuNi0uMy45LS40LjMtLjEuNi0uMy44LS40LDAsMCwwLDAsLjEsMCwwLC4yLDAsLjQsMCwuOHYxNS4zYzAsLjYsMCwxLjEsMCwxLjQsMCwuMiwwLC40LS4yLjQsMCwwLS4yLjEtLjQuMi0uMywwLS44LjEtMS40LjFoLS44djIuMmg3LjF2LTI0LjJoLTEuNWwtNi4yLDMuMVoiLz4KICAgICAgICA8cGF0aCBjbGFzcz0ic3QxIiBkPSJNMTY5LjcsMjc1LjRjLS42LTEtMS41LTEuOC0yLjQtMi40LTEtLjctMi4yLTEtMy42LTFzLTIuMy4zLTMuMi44Yy0uOS41LTEuNywxLjItMi40LDItLjcuOC0xLjIsMS43LTEuNSwyLjgtLjQsMS0uNSwyLjEtLjUsMy4xcy4xLDEuOC40LDIuN2MuMy45LjcsMS43LDEuMiwyLjQuNS43LDEuMiwxLjMsMiwxLjdoMGMxLC41LDIuMS44LDMuNC42LDIuMy0uNywzLjEtMy43LDMuMS0zLjdoMGMtLjQuMi0uOC40LTEuMi42LTEsLjQtMS45LjItMi42LS4zLS41LS40LS45LS45LTEuMi0xLjUtLjMtLjYtLjYtMS4zLS43LTItLjItLjctLjItMS40LS4yLTJzMC0xLjIuMi0xLjhjLjEtLjYuNC0xLjEuNy0xLjYuMy0uNS42LS44LDEuMS0xLjEuNC0uMy45LS40LDEuNS0uNHMuNywwLDEsLjNjLjMuMi42LjUuOC45LjMuNC41LjguNiwxLjMuMi41LjMsMS4xLjQsMS42LjEuNS4yLDEuMS4yLDEuNiwwLC41LDAsMSwwLDEuNCwwLC43LDAsMS4zLDAsMS43LDAsLjQsMCwuOC0uMiwxLjIsMCwuMy0uOCwzLS44LDMtLjEuMy0uMi42LS40LjktLjYsMS4yLTEuMywyLjMtMi4xLDMuMy0uOCwxLTEuOCwxLjgtMi44LDIuNC0xLC42LTIuMS45LTMuMywxaC0uOHYyLjJoMS41YzEuOSwwLDMuNi0uNCw1LjMtMS4zLDEuNi0uOCwzLjEtMS45LDQuMy0zLjMsMS4yLTEuNCwyLjItMi45LDIuOS00LjcuNy0xLjcsMS4xLTMuNiwxLjEtNS41cy0uMS0yLjItLjQtMy4zYy0uMy0xLjItLjgtMi4yLTEuNC0zLjJaIi8+CiAgICAgICAgPHBhdGggY2xhc3M9InN0MSIgZD0iTTIwOC45LDI3NS40Yy0uNi0xLTEuNS0xLjgtMi40LTIuNC0xLS43LTIuMi0xLTMuNi0xcy0yLjMuMy0zLjIuOGMtLjkuNS0xLjcsMS4yLTIuNCwyLS43LjgtMS4yLDEuNy0xLjUsMi44LS40LDEtLjUsMi4xLS41LDMuMXMuMSwxLjguNCwyLjdjLjMuOS43LDEuNywxLjIsMi40LjUuNywxLjIsMS4zLDIsMS43aDBjMSwuNSwyLjEuOCwzLjQuNiwyLjMtLjcsMy4xLTMuNywzLjEtMy43aDBjLS40LjItLjguNC0xLjIuNi0xLC40LTEuOS4yLTIuNi0uMy0uNS0uNC0uOS0uOS0xLjItMS41LS4zLS42LS42LTEuMy0uNy0yLS4yLS43LS4yLTEuNC0uMi0yczAtMS4yLjItMS44Yy4xLS42LjQtMS4xLjctMS42LjMtLjUuNi0uOCwxLjEtMS4xLjQtLjMuOS0uNCwxLjUtLjRzLjcsMCwxLC4zYy4zLjIuNi41LjguOS4zLjQuNS44LjYsMS4zLjIuNS4zLDEuMS40LDEuNi4xLjUuMiwxLjEuMiwxLjYsMCwuNSwwLDEsMCwxLjQsMCwuNywwLDEuMywwLDEuNywwLC40LDAsLjgtLjIsMS4yLDAsLjMtLjgsMy0uOCwzLS4xLjMtLjIuNi0uNC45LS42LDEuMi0xLjMsMi4zLTIuMSwzLjMtLjgsMS0xLjgsMS44LTIuOCwyLjQtMSwuNi0yLjEuOS0zLjMsMWgtLjh2Mi4yaDEuNWMxLjksMCwzLjYtLjQsNS4zLTEuMywxLjYtLjgsMy4xLTEuOSw0LjMtMy4zLDEuMi0xLjQsMi4yLTIuOSwyLjktNC43LjctMS43LDEuMS0zLjYsMS4xLTUuNXMtLjEtMi4yLS40LTMuM2MtLjMtMS4yLS44LTIuMi0xLjQtMy4yWiIvPgogICAgICAgIDxwYXRoIGNsYXNzPSJzdDEiIGQ9Ik0xODcuMywyODUuMmMtLjYtLjctMS4zLTEuMy0yLTEuOC0uNC0uNC0uOS0uNy0xLjMtMWwtLjUtLjRzMCwwLDAsMGMtLjQtLjQtLjktLjctMS40LTEuMS0uNS0uNC0uOS0uOC0xLjMtMS4yLS40LS40LS43LS44LS45LTEuMy0uMi0uNC0uMy0uOS0uMy0xLjRzMC0uNy4yLTFjLjItLjQuNC0uNy43LS45LjMtLjMuNi0uNS45LS42LjMtLjIuNy0uMiwxLS4ycy45LDAsMS4zLjNjLjQuMi44LjUsMS4yLjguMy4zLjYuNy44LDEuMi4yLjQuMy45LjMsMS4zczAsLjgtLjEsMS4xYzAsLjMtLjIuNS0uMy43bC0uOSwyLjFzMS42LjMsMy4xLS43YzAsMCwuMSwwLC4yLS4xLjQtLjQuNy0uOC45LTEuMy4yLS41LjQtMS4xLjQtMS43cy0uMi0xLjQtLjUtMi4xYy0uMy0uNy0uOC0xLjMtMS40LTEuOC0uNi0uNS0xLjMtLjktMi4xLTEuMy0xLjUtLjYtMy41LS43LTUuMywwLS44LjMtMS41LjYtMi4xLDEuMi0uNi41LTEuMiwxLjEtMS41LDEuOS0uNC44LS42LDEuNi0uNiwyLjZzLjEsMS42LjQsMi4zYy4zLjYuNiwxLjMsMS4xLDEuOC40LjUuOSwxLDEuNCwxLjUuMy4yLjUuNS44LjctLjMuMi0uNS40LS44LjctLjYuNS0xLjEsMS0xLjUsMS41LS41LjYtLjksMS4yLTEuMSwxLjgtLjMuNy0uNSwxLjQtLjUsMi4ycy4xLDEsLjMsMS43Yy4yLjcuNiwxLjQsMS4xLDIuMS41LjcsMS4zLDEuMiwyLjIsMS43LjkuNSwyLjEuNywzLjUuN3MxLjgtLjEsMi43LS40Yy45LS4zLDEuNi0uNywyLjMtMS4zLjctLjYsMS4yLTEuMywxLjYtMi4xLjQtLjguNi0xLjcuNi0yLjhzLS4yLTEuOC0uNy0yLjdjLS40LS44LTEtMS41LTEuNi0yLjJaTTE4NS41LDI5Mi42Yy0uMi40LS41LjctLjgsMS0uMy4zLS43LjUtMS4xLjctLjkuNC0xLjkuMy0yLjYtLjEtLjQtLjMtLjgtLjYtMS4xLTEtLjMtLjQtLjYtLjktLjctMS40LS4yLS41LS4zLTEuMS0uMy0xLjYsMC0uOS4zLTEuNy44LTIuNmgwYy41LS43LDEtMS4zLDEuNS0xLjguOC42LDEuNCwxLjIsMiwxLjcuNi42LDEuMiwxLjEsMS41LDEuNi40LjUuNi45LjgsMS4zLjEuNC4yLjcuMiwxLjFzMCwuOC0uMywxLjFaIi8+CiAgICAgICAgPHBhdGggY2xhc3M9InN0MSIgZD0iTTY3LjMsMjExLjFsNy40LTEwLjEtMS45LTUuOS0xLjguNi4yLjZjLjEuNi4yLDEuMS4yLDEuNSwwLC40LS4xLjktLjMsMS4yLS4xLjQtLjQuOC0uNiwxLjItLjMuNC0uNi45LTEsMS4zbC0zLjEsNC4zYy0uMi0uMy0uNC0uNS0uNi0uNy0uNS0uNS0xLS45LTEuNi0xLjItLjYtLjMtMS4yLS41LTEuOS0uNi0uNywwLTEuNCwwLTIuMi4yLS41LjItMSwuNC0xLjUuOC0uNi40LTEuMSwxLTEuNSwxLjctLjQuNy0uNiwxLjYtLjcsMi42LDAsMSwuMSwyLjIuNiwzLjdsMi44LDguNSwxLjktLjYtLjItLjdjLS4yLS43LS4zLTEuMS0uMy0xLjMsMC0uMywwLS40LDAtLjQuMS0uMS4zLS4zLjUtLjQuNC0uMS44LS4zLDEuNC0uNWwxNS4yLTUtMS4zLTMuOS05LjcsMy4yWk02MS44LDIxMi45Yy0uNi4yLTEsLjItMS4yLjItLjMsMC0uNS0uMS0uNi0uMi0uMS0uMS0uMi0uMi0uMy0uNCwwLS4yLS4yLS40LS4yLS42LS4xLS40LS4yLS45LS4yLTEuMywwLS40LjEtLjguMy0xLjEuMi0uMy40LS43LjgtLjkuMy0uMy43LS41LDEuMi0uNi41LS4yLjktLjIsMS4zLS4ycy4zLDAsLjQsMGMuNSwwLC45LjIsMS4zLjUuNC4zLjcuNi45LDEsLjMuNS41LDEsLjcsMS41bC4yLjctNC42LDEuNVoiLz4KICAgICAgICA8cGF0aCBjbGFzcz0ic3QxIiBkPSJNNzEuOCwxODcuMWwtMS45LjJ2LjdjMCwuMiwwLC41LDAsLjcsMCwuMiwwLC40LDAsLjUsMCwuMSwwLC4yLS4xLjMsMCwwLDAsMC0uMSwwLS4xLDAtLjMsMC0uNy0uMS0uNC0uMS0uNy0uMi0xLS4zbC0yLjMtLjctLjctNi4zLDYtMy4zLS41LTQtMTkuNywxMC42LjIsMS41LDIxLjcsNi43LS44LTYuNVpNNTcuNywxODYuMmw0LjgtMi43LjUsNC4zLTUuMy0xLjZaIi8+CiAgICAgICAgPHBhdGggY2xhc3M9InN0MSIgZD0iTTU2LjYsMTcwLjZsLS42LS4yYy0xLjMtLjMtMS45LS43LTIuMS0xLS42LS42LS45LTEuNy0uOC0zLjFsLjQtNS43LDE1LjUsMTIuOWgxLjVjMCwuMSwxLjItMTYuNiwxLjItMTYuNmwtNi40LTEuNnYxLjljLS4xLDAsLjMuMi4zLjIuNi4zLDEuMi42LDEuNi44LjQuMi42LjYuOSwxLC4yLjUuNCwxLjEuNSwxLjgsMCwuOCwwLDEuOSwwLDMuM2wtLjIsMy4zLTE2LjktMTMuNy0xLjMsMTcuNSw2LjMsMS4yLjItMi4yWiIvPgogICAgICAgIDxwYXRoIGNsYXNzPSJzdDEiIGQ9Ik01NC45LDE0OS41Yy43LDEuMSwxLjYsMiwyLjcsMi44LDEuMS44LDIuNCwxLjQsMy45LDEuOCwxLC4yLDEuOS40LDIuOC40czEsMCwxLjQsMGMxLjQtLjIsMi42LS42LDMuNy0xLjIsMS4xLS42LDIuMS0xLjUsMi45LTIuNS44LTEsMS40LTIuMywxLjctMy42aDBjLjMtMS4zLjQtMi43LjItNC0uMi0xLjMtLjctMi41LTEuNC0zLjYtLjctMS4xLTEuNi0yLTIuNy0yLjgtMS4xLS44LTIuNC0xLjQtMy45LTEuOC0xLjUtLjQtMi45LS41LTQuMy0uMy0xLjQuMi0yLjYuNi0zLjcsMS4yLTEuMS42LTIuMSwxLjUtMi45LDIuNS0uOCwxLTEuNCwyLjMtMS43LDMuNi0uMywxLjMtLjQsMi43LS4yLDQsLjIsMS4zLjcsMi41LDEuNCwzLjZaTTU2LjEsMTQyLjVoMGMuMi0uOC42LTEuNSwxLjEtMi4xLjUtLjYsMS4xLTEuMSwxLjktMS41LjgtLjQsMS43LS42LDIuOC0uNy4yLDAsLjQsMCwuNiwwLC45LDAsMS45LjEsMywuNCwxLjMuMywyLjQuOCwzLjMsMS4zLjkuNSwxLjYsMS4yLDIuMSwxLjkuNS43LjksMS40LDEsMi4yLjIuOC4xLDEuNiwwLDIuNC0uMi44LS42LDEuNS0xLjEsMi4xLS41LjYtMS4xLDEuMS0xLjksMS41LS44LjQtMS43LjYtMi44LjctMS4xLDAtMi4zLDAtMy41LS40LTEuMy0uMy0yLjQtLjgtMy4zLTEuMy0uOS0uNS0xLjYtMS4yLTIuMS0xLjktLjUtLjctLjktMS40LTEtMi4yLS4yLS44LS4xLTEuNiwwLTIuNFoiLz4KICAgICAgICA8cGF0aCBjbGFzcz0ic3QxIiBkPSJNMTI5LjgsNTUuM2wuOCwxNC45LTExLTEwLjItNS4xLDIuNC44LDEuNy42LS4yYy4zLS4xLjYtLjIuOC0uMS4zLDAsLjUuMS44LjIuMy4xLjUuMy44LjUuMy4yLjYuNS45LjdsMTMuMSwxMS45LDEuMy0uNi0xLTIyLjUtMi43LDEuMloiLz4KICAgICAgICA8cGF0aCBjbGFzcz0ic3QxIiBkPSJNMTUzLDYzLjF2LjVjMCwuNiwwLDEuMi0uMSwxLjcsMCwuNC0uMi44LS40LDEuMS0uMi4zLS40LjUtLjcuNy0uMy4yLS43LjQtMS4zLjVsLTIuMS42Yy0uOC4yLTEuMy4yLTEuNi4yLS40LDAtLjYtLjItLjgtLjQtLjItLjItLjMtLjQtLjQtLjctLjEtLjMtLjItLjYtLjMtLjlsLTEuMS00LjIsNC40LTEuMmMuMywwLC42LS4xLjgtLjEuMSwwLC4yLDAsLjIsMCwwLDAsLjIuMi4zLjdsLjIuNywxLjktLjUtMS40LTUuMi0xLjkuNS4yLjdjMCwuMywwLC40LDAsLjQsMCwwLDAsMC0uMi4xLS4yLjEtLjUuMi0uOC4zbC00LjQsMS4yLTEuNi01LjgsNC0xLjFjLjYtLjIsMS4xLS4zLDEuNS0uMy4zLDAsLjYsMCwuOSwwLC4yLDAsLjQuMi42LjUuMi4zLjUuOC44LDEuNGwuMy41LDEuOS0uNS0xLjgtNS4zLTE1LjQsNC4xLjUsMS45LjctLjJjLjctLjIsMS4xLS4yLDEuMy0uMi4zLDAsLjQsMCwuNC4xLjEuMS4yLjMuMy41LjEuNC4zLjguNCwxLjRsNC4xLDE1LjUsMTIuOS0zLjQtLjMtNi4zLTIuMi42WiIvPgogICAgICAgIDxwYXRoIGNsYXNzPSJzdDEiIGQ9Ik0xNTYuNyw1MWMwLC40LjEuOS4yLDEuNGwxLjYsMTYsNC4xLS40LTEtMTAuMSw4LjIsOS40LDYuMS0uNi0uMi0xLjloLS43Yy0uNiwwLTEuMSwwLTEuNS0uMi0uNC0uMS0uOC0uMy0xLjItLjUtLjQtLjItLjctLjUtMS0uOS0uNC0uNC0uNy0uOC0xLjEtMS4ybC0zLjUtNGMuMy0uMS42LS4zLjktLjQuNi0uMywxLjEtLjgsMS42LTEuMy40LS41LjgtMS4xLDEtMS43LjItLjcuMy0xLjQuMi0yLjIsMC0uNS0uMi0xLS40LTEuNi0uMy0uNi0uNy0xLjItMS4zLTEuOC0uNi0uNS0xLjQtMS0yLjQtMS4zLTEtLjMtMi4yLS40LTMuNy0uMmwtOC45LjkuMiwyaC43Yy43LS4xLDEuMi0uMSwxLjQsMCwuMywwLC40LjIuNC4yLjEuMS4yLjMuMi42Wk0xNjEsNTAuOGMuMS0uMy4yLS40LjMtLjUuMS0uMS4zLS4yLjQtLjIuMiwwLC40LDAsLjYtLjEuMSwwLC4zLDAsLjQsMCwuMywwLC42LDAsLjkuMS40LjEuNy4zLDEsLjYuMy4zLjUuNi43LDEsLjIuNC4zLjguNCwxLjMsMCwuNywwLDEuMi0uMiwxLjctLjIuNS0uNC44LS44LDEuMS0uMy4zLS43LjUtMS4yLjctLjUuMi0xLC4zLTEuNi4zaC0uN2MwLDAtLjUtNC44LS41LTQuOCwwLS43LDAtMSwwLTEuMloiLz4KICAgICAgICA8cGF0aCBjbGFzcz0ic3QxIiBkPSJNMTk3LDU4LjRjMC0uOCwwLTEuNiwwLTIuNCwwLS44LS4zLTEuNi0uNS0yLjQtLjMtLjgtLjYtMS41LTEuMS0yLjItLjUtLjctMS0xLjMtMS43LTEuOC0uNi0uNS0xLjItLjgtMS45LTEuMS0uNy0uMy0xLjQtLjUtMi4xLS43LS43LS4yLTEuNC0uMy0yLjEtLjQtLjcsMC0xLjQtLjItMi0uMmwtOC0uOC0uMiwyaC43Yy43LjEsMS4xLjIsMS4zLjMuMy4xLjMuMi40LjMsMCwuMS4xLjQuMS42LDAsLjQsMCwuOSwwLDEuNGwtMS41LDE2LDYuOC43Yy41LDAsMS4xLDAsMS42LDAsMS4yLDAsMi4zLS4xLDMuMy0uNCwxLjQtLjQsMi42LTEsMy43LTEuOSwxLS45LDEuOC0xLjksMi40LTMuMS42LTEuMi45LTIuNSwxLTMuOFpNMTkyLjQsNThjLS4xLDEuMS0uNCwyLjEtLjcsMy0uNC45LS45LDEuNy0xLjUsMi4zLS42LjYtMS40LDEuMS0yLjIsMS40LS45LjMtMS45LjQtMywuMy0uNSwwLS45LS4xLTEuNC0uMi0uMywwLS42LS4xLS44LS4ybDEuMS0xMS45YzAtLjkuMy0xLjUuNS0xLjkuMy0uNC42LS43LjgtLjguMy0uMS43LS4yLDEuMS0uMywxLjEuMSwyLjEuNCwyLjkuOS44LjUsMS41LDEuMSwyLDEuOC41LjcuOSwxLjYsMS4xLDIuNi4yLDEsLjMsMiwuMiwzLjFaIi8+CiAgICAgICAgPHBhdGggY2xhc3M9InN0MSIgZD0iTTIwOC43LDUwLjdsLTE0LjMsMTcuNyw2LjMsMS43LjUtMS45LS42LS4yYy0uMiwwLS41LS4yLS43LS4zLS4yLDAtLjMtLjItLjUtLjMsMCwwLS4yLS4xLS4yLS4yLDAsMCwwLDAsMC0uMiwwLDAsLjEtLjMuNC0uNi4zLS4zLjUtLjYuNi0uOGwxLjUtMS45LDYuMiwxLjcuOCw2LjgsMy45LDEuMS0yLjUtMjIuMi0xLjQtLjRaTTIwMy41LDYxLjdsMy40LTQuMy43LDUuNC00LjItMS4xWiIvPgogICAgICAgIDxwYXRoIGNsYXNzPSJzdDEiIGQ9Ik0yMzQuNiw2My4xYy0uNC0uNi0uOC0xLjItMS40LTEuNy0uNS0uNS0xLjEtMS0xLjctMS40LS42LS40LTEuMi0uOC0xLjktMS4xLS42LS4zLTEuMi0uNi0xLjgtLjlsLTcuMy0zLjUtLjgsMS44LjcuM2MuNy4zLDEsLjYsMS4yLjcuMS4xLjIuMy4zLjQsMCwuMiwwLC40LS4xLjYtLjEuNC0uMy44LS42LDEuM2wtNi45LDE0LjUsNi4yLDNjMS42LjgsMy4yLDEuMiw0LjYsMS4zLjMsMCwuNSwwLC44LDAsMS4yLDAsMi4zLS4yLDMuMy0uNiwxLjItLjUsMi40LTEuMiwzLjMtMi4xLjktLjksMS43LTIsMi4zLTMuMi4zLS43LjYtMS41LjgtMi4zLjItLjguMy0xLjYuMy0yLjQsMC0uOCwwLTEuNi0uMy0yLjQtLjItLjgtLjUtMS42LS45LTIuM1pNMjMxLjQsNjcuNmMtLjEsMS0uNSwyLS45LDMtLjUsMS0xLDEuOC0xLjcsMi41LS43LjctMS40LDEuMy0yLjIsMS42LS44LjQtMS43LjYtMi42LjZoMGMtLjksMC0xLjktLjItMi45LS43LS40LS4yLS44LS40LTEuMi0uNy0uMi0uMi0uNS0uMy0uNy0uNWw1LjItMTAuOGMuNC0uOC44LTEuMywxLjItMS42LjQtLjMuOC0uNSwxLjEtLjUuMywwLC43LDAsMS4xLjEsMSwuNSwxLjgsMS4xLDIuNCwxLjguNi43LDEsMS41LDEuMiwyLjQuMi45LjMsMS44LjEsMi44WiIvPgogICAgICAgIDxwYXRoIGNsYXNzPSJzdDEiIGQ9Ik0yOTMuNiwxMjguMWwtMTQuOS41LDEwLjQtMTAuOS0yLjMtNS4yLTEuNy44LjIuNmMuMS4zLjEuNi4xLjgsMCwuMy0uMS41LS4yLjgtLjEuMy0uMy41LS41LjgtLjIuMy0uNS42LS44LjhsLTEyLjEsMTIuOS42LDEuNCwyMi41LS42LTEuMi0yLjdaIi8+CiAgICAgICAgPHJlY3QgY2xhc3M9InN0MSIgeD0iMjc1LjkiIHk9IjEzNi4zIiB3aWR0aD0iMjAuNCIgaGVpZ2h0PSI0LjEiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC0yOCA5MCkgcm90YXRlKC0xNy4xKSIvPgogICAgICAgIDxwYXRoIGNsYXNzPSJzdDEiIGQ9Ik0yOTUuNywxNDAuOGMuMS43LjEsMS4xLjEsMS40LDAsLjIsMCwuMy0uMi40LS4xLjEtLjMuMi0uNi4zLS40LDAtLjguMi0xLjQuM2wtMTUuOCwyLjkuNyw0LjEsMTAtMS44LTguNyw5LDEuMSw2LjEsMS45LS4zdi0uN2MtLjEtLjYsMC0xLjEsMC0xLjUsMC0uNC4yLS44LjQtMS4yLjItLjQuNS0uNy44LTEuMS4zLS40LjctLjgsMS4xLTEuMmwzLjctMy44Yy4yLjMuMy42LjUuOC40LjYuOSwxLjEsMS40LDEuNS41LjQsMS4xLjcsMS44LjkuNy4yLDEuNC4yLDIuMiwwLC41LDAsMS0uMywxLjYtLjYuNi0uMywxLjItLjgsMS43LTEuNC41LS42LjgtMS41LDEtMi41LjItMSwuMi0yLjIsMC0zLjdsLTEuNi04LjgtMS45LjR2LjdaTTI5Ni40LDE0Ny45YzAsLjIuMS40LjIuNiwwLC41LDAsLjksMCwxLjMsMCwuNC0uMy44LS41LDEuMS0uMi4zLS41LjYtLjkuOC0uNC4yLS44LjQtMS4zLjUtLjcuMS0xLjIuMS0xLjcsMC0uNS0uMS0uOS0uNC0xLjItLjctLjMtLjMtLjYtLjctLjgtMS4xLS4yLS41LS40LTEtLjUtMS41di0uN2MtLjEsMCw0LjYtLjksNC42LS45LjctLjEsMSwwLDEuMiwwLC4zLDAsLjUuMi41LjMuMS4xLjIuMy4yLjRaIi8+CiAgICAgICAgPHBhdGggY2xhc3M9InN0MSIgZD0iTTI5NC45LDE2Mi45aC42YzEuOS41LDIuNC45LDIuNiwxLjEuMi4zLjYsMSwuNiwyLjh2LjlzLTE3LjcuNC0xNy43LjR2NC4zYzAsMCwxNy44LS40LDE3LjgtLjR2LjhjMCwyLS4zLDIuNi0uNCwyLjgtLjEuMi0uNy42LTIuNSwxLjFoLS42YzAsLjEsMCwyLjIsMCwyLjJsNi4zLS4zLS40LTE3LjVoLTYuM2MwLDAsMCwxLjksMCwxLjlaIi8+CiAgICAgICAgPHBhdGggY2xhc3M9InN0MSIgZD0iTTI5OS4zLDE4Mi4xYy0uMS43LS4yLDEuMS0uMywxLjMsMCwuMi0uMi4zLS4zLjMtLjIsMC0uNC4xLS42LDAtLjQsMC0uOSwwLTEuNC0uMmwtOC40LTEuM2MtMS0uMS0xLjktLjItMi45LS4xLTEsMC0xLjkuNC0yLjguOS0uOC41LTEuNiwxLjItMi4yLDIuMi0uNiwxLTEsMi4zLTEuMywzLjktLjIsMS42LS4yLDIuOS4xLDQsLjMsMS4xLjgsMiwxLjUsMi44LjcuNywxLjUsMS4zLDIuNCwxLjYuOS4zLDEuOC42LDIuNy43bDEyLjYsMS45LjUtMi42LTExLjMtMS43Yy0uNCwwLS44LS4xLTEuMi0uMi0uNCwwLS45LS4yLTEuMy0uMy0uNC0uMS0uOC0uMy0xLjItLjQtLjMtLjItLjYtLjQtLjktLjYtLjYtLjYtMS0xLjMtMS4yLTIuMS0uMi0uOS0uMi0xLjctLjEtMi42LDAtLjQuMi0uOC4zLTEuMi4xLS40LjMtLjcuNi0xLC4yLS4zLjUtLjUuOC0uOC4zLS4yLjctLjMsMS4xLS40LjIsMCwuNSwwLC44LDAsLjQsMCwuNywwLDEuMSwwLC40LDAsLjgsMCwxLjEuMS40LDAsLjcsMCwxLC4xbDExLjgsMS44LDEtNi44LTEuOS0uM3YuN1oiLz4KICAgICAgICA8cGF0aCBjbGFzcz0ic3QxIiBkPSJNMjk1LjgsMjAzLjVjLS4yLjctLjQsMS4xLS42LDEuMi0uMi4yLS4zLjMtLjMuMy0uMiwwLS40LDAtLjYsMC0uNC0uMS0uOC0uMi0xLjQtLjRsLTE1LjEtNS4zLTIuMiw2LjVjLS42LDEuNy0uOSwzLjMtLjgsNC44LDAsMS41LjQsMi44LDEsNCwuNiwxLjIsMS40LDIuMiwyLjQsMy4xLDEsLjgsMi4yLDEuNSwzLjUsMS45LjguMywxLjYuNSwyLjQuNi41LDAsLjksMCwxLjQsMHMuNywwLDEsMGMuOCwwLDEuNi0uMywyLjQtLjUuOC0uMywxLjUtLjcsMi4yLTEuMi42LS40LDEuMS0xLDEuNi0xLjYuNC0uNi44LTEuMiwxLjItMS45LjMtLjYuNi0xLjMuOS0yLC4zLS43LjUtMS4zLjctMS45bDIuNi03LjYtMS45LS42LS4yLjdaTTI5Mi42LDIxMS4xYy0uNCwxLjEtLjksMi0xLjUsMi42LS42LjctMS40LDEuMi0yLjIsMS41LS44LjMtMS44LjUtMi43LjQtMSwwLTItLjItMy4xLS42LTEtLjQtMS45LS44LTIuNy0xLjQtLjgtLjYtMS40LTEuMy0xLjktMi0uNS0uOC0uOC0xLjYtLjktMi41LS4xLS45LDAtMS45LjQtMywuMS0uNC4zLS45LjUtMS4zLjEtLjMuMy0uNS40LS44bDExLjMsMy45Yy44LjMsMS40LjYsMS44LDEsLjMuNC41LjcuNiwxLDAsLjMsMCwuNywwLDEuMVoiLz4KICAgICAgICA8cGF0aCBjbGFzcz0ic3QxIiBkPSJNNjYuNCwxMTMuOGwuNC0xLjEuMi0uNC0xLjUtLjYtMS4yLDIuNy0xLDIuMSwxMS4yLDQuOS0xNSw0LjJoLS4yYzAsMCwwLC4yLDAsLjJoMHMtMS4xLDIuNC0xLjEsMi40bDE4LjcsOC4yLDEuMy0yLjktOS4xLTQtMi44LTEuMiwxNi40LTQuNmguMmMwLDAsLjctMS43LjctMS43bC0xNi44LTcuNHMtLjctLjItLjUtLjhaIi8+CiAgICAgIDwvZz4KICAgIDwvZz4KICAgIDxnPgogICAgICA8cmVjdCBjbGFzcz0ic3QwIiB4PSIzNDcuMiIgeT0iMjE5LjIiIHdpZHRoPSI2NDguNSIgaGVpZ2h0PSIyLjYiLz4KICAgICAgPGc+CiAgICAgICAgPHBhdGggY2xhc3M9InN0MCIgZD0iTTM4Ni45LDEwOC4yYzAsMi4xLS4yLDQuMi0uNyw2LjMtLjUsMi4xLTEuNCw0LTIuNyw1LjctMS4zLDEuNy0zLjEsMy4xLTUuNCw0LjEtMi4zLDEuMS01LjMsMS42LTguOSwxLjZzLTYuNy0uNS05LjEtMS41Yy0yLjMtMS00LjItMi4zLTUuNS0zLjktMS4zLTEuNi0yLjItMy41LTIuNy01LjYtLjUtMi4xLS43LTQuMy0uNy02LjZ2LTIwLjhjMC0xLjQsMC0yLjYtLjEtMy42LDAtMS0uMy0xLjgtLjctMi40LS40LS42LTEuMS0xLTEuOS0xLjMtLjktLjItMi4xLS40LTMuOC0uNHYtMS4zaDEzLjF2MjcuMmMwLC43LDAsMS41LDAsMi40LDAsLjksMCwxLjguMSwyLjgsMCwxLC4yLDEuOS4zLDIuOC4xLjkuMywxLjYuNSwyLjIuNCwxLjIsMSwyLjIsMS43LDMsLjguOCwxLjYsMS41LDIuNSwyLjEsMSwuNiwyLDEsMy4xLDEuMiwxLjEuMiwyLjMuNCwzLjQuNCwyLjMsMCw0LjUtLjUsNi44LTEuNCwyLjMtLjksNC4xLTIuMyw1LjQtNC4zLjYtLjgsMS0xLjgsMS4zLTIuOS4zLTEuMS41LTIuMS43LTMuMy4xLTEuMS4yLTIuMi4yLTMuMywwLTEuMSwwLTIuMiwwLTMuMXYtMjZoM3YyOS40WiIvPgogICAgICAgIDxwYXRoIGNsYXNzPSJzdDAiIGQ9Ik00NDcuNiw3OC44aDYuNXY0Ni4xaC02LjV2LTQ2LjFaIi8+CiAgICAgICAgPHBhdGggY2xhc3M9InN0MCIgZD0iTTQ4Ny40LDEyNmgtMS4zbC0xNi40LTM4LjVjLS40LS45LS44LTEuOC0xLjItMi42LS40LS45LS45LTEuNi0xLjQtMi4zLS41LS43LTEuMi0xLjMtMS45LTEuNy0uNy0uNS0xLjctLjctMi43LS44di0xLjNoMTAuOGwxNS4zLDM2LjcsMTQuNy0zNi43aDMuM2wtMTkuMiw0Ny4yWiIvPgogICAgICAgIDxwYXRoIGNsYXNzPSJzdDAiIGQ9Ik01MjIuMyw5OS42aDEyLjhjMSwwLDEuOSwwLDIuNS0uMi43LS4yLDEuMi0uNSwxLjUtLjkuMy0uNC41LTEuMS41LTEuOWgxLjJ2OS42aC0xLjJjMC0xLjEtLjItMi0uNS0yLjYtLjMtLjYtLjgtMS0xLjUtMS4yLS43LS4yLTEuNS0uMy0yLjUtLjNoLTEyLjl2MTIuM2MwLC43LDAsMS41LjEsMi41LDAsLjkuMywxLjguOCwyLjYuNS44LDEuMywxLjUsMi40LDIuMSwxLjEuNiwyLjYuOCw0LjYuOGg1LjNjMS41LDAsMi44LS4yLDMuOS0uNSwxLjEtLjMsMS45LS45LDIuNy0xLjYuNy0uNywxLjQtMS43LDEuOS0yLjguNS0xLjEsMS0yLjUsMS41LTQuMmgybC0yLjQsMTEuNmgtMjkuMnYtMzcuM2MwLTEuNCwwLTIuNi0uMS0zLjYsMC0xLS4zLTEuOC0uNy0yLjQtLjQtLjYtMS4xLTEtMS45LTEuMy0uOS0uMi0yLjEtLjQtMy44LS40di0xLjNoMzUuNGwuNiwxMC4xaC0xLjRjLS4zLTEuOC0uNy0zLjEtMS4yLTQuMS0uNC0xLTEtMS44LTEuOC0yLjMtLjctLjUtMS43LS44LTIuNy0xLTEuMS0uMi0yLjUtLjItNC4xLS4yaC0xMS44djE4LjNaIi8+CiAgICAgICAgPHBhdGggY2xhc3M9InN0MCIgZD0iTTU1Ny4yLDg3LjdjMC0xLjQsMC0yLjYtLjEtMy42LDAtMS0uMy0xLjgtLjctMi40LS40LS42LTEuMS0xLTEuOS0xLjMtLjktLjItMi4xLS40LTMuOC0uNHYtMS4zaDIwYzMuNCwwLDYuMS40LDguMiwxLjMsMi4xLjksMy43LDEuOSw0LjksMy4yLDEuMiwxLjMsMS45LDIuNiwyLjMsMy45LjQsMS40LjYsMi42LjYsMy42LDAsMS43LS4zLDMuMi0uOSw0LjUtLjYsMS4zLTEuNSwyLjQtMi41LDMuNC0xLjEsMS0yLjIsMS44LTMuNiwyLjQtMS40LjYtMi44LDEuMS00LjQsMS40bDksMTIuNWMuOCwxLjIsMS42LDIuMywyLjQsMy4zLjgsMSwxLjcsMS45LDIuNiwyLjYuOS43LDIsMS40LDMuMSwxLjgsMS4yLjUsMi41LjgsNC4xLjl2MS4zaC0xMi4zbC0xNi45LTIzLjdjMS40LDAsMi45LS4yLDQuMy0uNSwxLjQtLjMsMi43LS45LDMuNy0xLjcsMS4xLS44LDEuOS0xLjgsMi42LTMuMS43LTEuMywxLTIuOSwxLTQuOXMtLjItMi43LS43LTMuOWMtLjQtMS4yLTEuMS0yLjItMS45LTMuMS0uOC0uOS0xLjgtMS41LTMtMi0xLjItLjUtMi40LS43LTMuOC0uN3MtMS4xLDAtMS43LjFjLS42LDAtMS4zLjMtMS45LjctLjYuNC0xLjEsMS0xLjUsMS45LS40LjktLjYsMi4xLS42LDMuN3YzNy4zaC02LjV2LTM3LjNaIi8+CiAgICAgICAgPHBhdGggY2xhc3M9InN0MCIgZD0iTTYwMC42LDExMC4yYy4zLDIuOC45LDUsMiw2LjgsMS4xLDEuNywyLjMsMywzLjYsNCwxLjQuOSwyLjgsMS42LDQuMywxLjksMS41LjMsMi43LjUsMy43LjVzMi4zLS4yLDMuNC0uNWMxLjEtLjMsMi4xLS44LDMtMS40LjgtLjYsMS41LTEuNCwyLjEtMi40LjUtMSwuOC0yLjEuOC0zLjNzLS42LTMuMy0xLjgtNC42Yy0xLjItMS4zLTIuNy0yLjYtNC41LTMuNy0xLjgtMS4xLTMuOC0yLjMtNS44LTMuMy0yLjEtMS4xLTQtMi4zLTUuOC0zLjYtMS44LTEuMy0zLjMtMi44LTQuNS00LjUtMS4yLTEuNy0xLjgtMy43LTEuOC02cy4zLTMuNCwxLTQuOWMuNy0xLjUsMS43LTIuOCwyLjktMy45LDEuMi0xLjEsMi43LTEuOSw0LjMtMi42LDEuNi0uNiwzLjMtLjksNS4xLS45czIuNC4xLDMuNS40YzEsLjMsMiwuNiwyLjguOS40LjIuOS41LDEuNS45LjYuNCwxLjIuOCwxLjgsMS4yLjcuMywxLjQuNiwyLjEuNy44LjEsMS41LS4xLDIuNC0uN2wtLjIsMTIuNmgtMS4zYy0uMS0xLjgtLjUtMy41LTEuMi01LjItLjYtMS42LTEuNS0zLTIuNi00LjItMS4xLTEuMi0yLjUtMi4xLTQtMi44LTEuNS0uNy0zLjMtMS4xLTUuMi0xLjFzLTEuOS4yLTIuOS41Yy0xLC4zLTEuOC44LTIuNiwxLjUtLjcuNi0xLjMsMS40LTEuOCwyLjMtLjUuOS0uNywxLjgtLjcsMi45LDAsMS42LjYsMy4xLDEuOSw0LjMsMS4zLDEuMiwyLjksMi40LDQuNywzLjUsMS45LDEuMSwzLjksMi4yLDYuMiwzLjIsMi4yLDEuMSw0LjMsMi4zLDYuMiwzLjYsMS45LDEuMywzLjUsMi44LDQuNyw0LjUsMS4zLDEuNywxLjksMy42LDEuOSw1LjlzLS40LDMuNS0xLjEsNS4xYy0uNywxLjYtMS43LDMtMy4xLDQuMy0xLjMsMS4yLTIuOSwyLjItNC44LDIuOS0xLjguNy0zLjksMS4xLTYuMSwxLjFzLTMtLjEtNC4yLS40Yy0xLjItLjMtMi4yLS42LTMuMS0uOS0uNS0uMi0uOS0uNC0xLjMtLjctLjQtLjMtLjktLjYtMS41LS45LS42LS4zLTEuMy0uNS0yLjItLjctLjktLjItMi0uMy0zLjMtLjN2LTExLjhoMS4zWiIvPgogICAgICAgIDxwYXRoIGNsYXNzPSJzdDAiIGQ9Ik02NDAuNyw3OC44aDYuNXY0Ni4xaC02LjV2LTQ2LjFaIi8+CiAgICAgICAgPHBhdGggY2xhc3M9InN0MCIgZD0iTTY2My41LDg3LjdjMC0xLjQsMC0yLjYtLjEtMy42LDAtMS0uMy0xLjgtLjctMi40LS40LS42LTEuMS0xLTEuOS0xLjMtLjktLjItMi4xLS40LTMuOC0uNHYtMS4zaDE3LjhjMS42LDAsMy4yLDAsNC45LDAsMS43LDAsMy40LjIsNS4xLjUsMS43LjIsMy4zLjYsNC45LDEuMiwxLjYuNSwzLjEsMS4yLDQuNCwyLjEsMS42LDEuMSwyLjksMi4zLDQuMSwzLjcsMS4yLDEuNCwyLjEsMi45LDIuOSw0LjYuOCwxLjcsMS4zLDMuNCwxLjcsNS4yLjQsMS44LjYsMy42LjYsNS41LDAsMy4xLS41LDYuMS0xLjUsOC45LTEsMi44LTIuNiw1LjMtNC43LDcuNC0yLjEsMi4xLTQuNywzLjgtNy44LDUtMy4xLDEuMi02LjgsMS44LTEwLjksMS44aC0xNC45di0zNy4zWk02NzAsMTIxLjVjMS4yLjMsMi40LjUsMy42LjcsMS4yLjIsMi40LjIsMy42LjIsMywwLDUuNi0uNiw3LjktMS42LDIuMy0xLjEsNC4yLTIuNiw1LjctNC40LDEuNS0xLjksMi43LTQuMSwzLjUtNi42LjgtMi41LDEuMi01LjEsMS4yLTcuOXMtLjQtNS41LTEuMi04Yy0uOC0yLjUtMi00LjctMy41LTYuNS0xLjYtMS45LTMuNS0zLjMtNS44LTQuNC0yLjMtMS4xLTUtMS42LTgtMS42LTEuNC4yLTIuNi42LTMuNSwxLjItLjkuNi0xLjcsMS41LTIuNCwyLjktLjcsMS4zLTEuMSwzLjItMS4xLDUuN3YzMC41WiIvPgogICAgICAgIDxwYXRoIGNsYXNzPSJzdDAiIGQ9Ik03NTMuNCw4Ny43YzAtMS40LDAtMi42LDAtMy42LDAtMS0uMy0xLjgtLjctMi40LS40LS42LTEuMS0xLTEuOS0xLjMtLjktLjItMi4xLS40LTMuOC0uNHYtMS4zaDE3LjhjMS42LDAsMy4yLDAsNC45LDAsMS43LDAsMy40LjIsNS4xLjUsMS43LjIsMy4zLjYsNC45LDEuMiwxLjYuNSwzLjEsMS4yLDQuNCwyLjEsMS42LDEuMSwzLDIuMyw0LjEsMy43LDEuMiwxLjQsMi4xLDIuOSwyLjksNC42LjgsMS43LDEuMywzLjQsMS43LDUuMi40LDEuOC42LDMuNi42LDUuNSwwLDMuMS0uNSw2LjEtMS41LDguOS0xLDIuOC0yLjYsNS4zLTQuNyw3LjQtMi4xLDIuMS00LjcsMy44LTcuOCw1LTMuMSwxLjItNi44LDEuOC0xMC45LDEuOGgtMTQuOXYtMzcuM1pNNzYwLDEyMS41YzEuMi4zLDIuNC41LDMuNi43LDEuMi4yLDIuNC4yLDMuNi4yLDMsMCw1LjYtLjYsNy45LTEuNiwyLjMtMS4xLDQuMi0yLjYsNS43LTQuNCwxLjUtMS45LDIuNy00LjEsMy41LTYuNi44LTIuNSwxLjItNS4xLDEuMi03LjlzLS40LTUuNS0xLjItOGMtLjgtMi41LTItNC43LTMuNS02LjUtMS42LTEuOS0zLjUtMy4zLTUuOC00LjQtMi4zLTEuMS01LTEuNi04LTEuNi0xLjQuMi0yLjYuNi0zLjUsMS4yLS45LjYtMS43LDEuNS0yLjQsMi45LS43LDEuMy0xLjEsMy4yLTEuMSw1Ljd2MzAuNVoiLz4KICAgICAgICA8cGF0aCBjbGFzcz0ic3QwIiBkPSJNNDMxLjksNzguN2gwcy0zLDAtMywwdjM0LjZoLS4xbC0uMy0uNGgwcy0yNy44LTM0LjItMjcuOC0zNC4yaDBzLTMuNCwwLTMuNCwwdjQ2LjJoMi42cy41LDAsLjUsMHYtMzUuNWgwdi0uOWguMmwzMC4zLDM3LjFoLjhzMS4zLDAsMS4zLDB2LTM5LjFjMC0xLjMsMC0yLjQsMC0zLjIsMC0uOS4zLTEuNi43LTIuMS40LS41LjktLjksMS43LTEuMS44LS4yLDEuNC0uMywyLjgtLjN2LTEuMWgtNi4yWiIvPgogICAgICAgIDxwYXRoIGNsYXNzPSJzdDAiIGQ9Ik03MjgsNzcuOGgtMS4zbC0yMC44LDQ3LjJoMTEuNXYtMS4zYy0uNiwwLTEuMy0uMS0xLjktLjItLjYtLjEtMS4yLS4zLTEuNy0uNS0uNS0uMi0uOS0uNS0xLjMtLjktLjMtLjQtLjUtLjktLjUtMS41cy4yLTEuNC42LTIuNGMuMy0uNy41LTEuMy43LTEuOGgwbC4zLS42LDIuNy02LjNoMTcuOWw2LjIsMTUuNWg2LjFsLTE4LjYtNDcuMlpNNzE3LjQsMTA2LjlsOC0xOC42LDcuOSwxOC42aC0xNS45WiIvPgogICAgICA8L2c+CiAgICAgIDxnPgogICAgICAgIDxwYXRoIGNsYXNzPSJzdDAiIGQ9Ik01MzYuOCwxODNjLjQsMy42LDEuMiw2LjYsMi42LDguOCwxLjQsMi4yLDMsNCw0LjgsNS4yLDEuOCwxLjIsMy42LDIsNS41LDIuNSwxLjkuNCwzLjUuNiw0LjkuNnMzLS4yLDQuNC0uNmMxLjUtLjQsMi43LTEsMy45LTEuOCwxLjEtLjgsMi0xLjksMi43LTMuMS43LTEuMiwxLTIuNywxLTQuMywwLTIuMy0uOC00LjMtMi4zLTYtMS41LTEuNy0zLjUtMy4zLTUuOS00LjgtMi40LTEuNS00LjktMi45LTcuNi00LjQtMi43LTEuNC01LjItMy03LjYtNC43LTIuNC0xLjctNC4zLTMuNy01LjktNS44LTEuNS0yLjItMi4zLTQuOC0yLjMtNy44cy41LTQuNCwxLjQtNi40Yy45LTEuOSwyLjItMy42LDMuOC01LDEuNi0xLjQsMy40LTIuNSw1LjUtMy4zLDIuMS0uOCw0LjMtMS4yLDYuNy0xLjJzMy4xLjIsNC41LjVjMS40LjQsMi42LjgsMy43LDEuMi42LjIsMS4yLjcsMS45LDEuMi43LjUsMS41LDEsMi40LDEuNS45LjUsMS44LjgsMi44LjksMSwuMSwyLS4yLDMuMS0uOWwtLjMsMTYuNGgtMS42Yy0uMi0yLjQtLjctNC42LTEuNS02LjctLjgtMi4xLTEuOS00LTMuNC01LjUtMS41LTEuNS0zLjItMi44LTUuMi0zLjctMi0uOS00LjItMS40LTYuNy0xLjRzLTIuNS4yLTMuOC43Yy0xLjMuNS0yLjQsMS4xLTMuNCwxLjktMSwuOS0xLjcsMS45LTIuNCwzLS42LDEuMi0uOSwyLjQtLjksMy43LDAsMi4xLjgsNCwyLjUsNS42LDEuNywxLjYsMy43LDMuMSw2LjIsNC41LDIuNSwxLjQsNS4xLDIuOCw4LDQuMiwyLjksMS40LDUuNiwyLjksOCw0LjcsMi41LDEuNyw0LjUsMy43LDYuMiw1LjksMS43LDIuMiwyLjUsNC44LDIuNSw3LjdzLS41LDQuNi0xLjQsNi43Yy0uOSwyLjEtMi4zLDMuOS00LDUuNi0xLjcsMS42LTMuOCwyLjgtNi4yLDMuOC0yLjQuOS01LDEuNC03LjksMS40cy0zLjktLjItNS40LS41Yy0xLjUtLjQtMi45LS44LTQuMS0xLjItLjYtLjItMS4yLS41LTEuNy0uOS0uNS0uNC0xLjItLjgtMS45LTEuMi0uOC0uNC0xLjctLjctMi44LTEtMS4xLS4zLTIuNi0uNC00LjMtLjR2LTE1LjVoMS42WiIvPgogICAgICAgIDxwYXRoIGNsYXNzPSJzdDAiIGQ9Ik01OTcsMTY5LjJoMTYuN2MxLjMsMCwyLjQsMCwzLjMtLjMuOS0uMiwxLjUtLjYsMS45LTEuMi40LS42LjYtMS40LjYtMi41aDEuNnYxMi41aC0xLjZjMC0xLjQtLjItMi42LS42LTMuMy0uNC0uOC0xLTEuMy0xLjktMS42LS45LS4zLTItLjQtMy4zLS40aC0xNi44djE2LjFjMCwuOSwwLDIsLjEsMy4yLDAsMS4yLjUsMi40LDEuMSwzLjUuNiwxLjEsMS43LDIsMy4xLDIuNywxLjQuNywzLjQsMS4xLDYsMS4xaDYuOWMyLDAsMy43LS4yLDUtLjYsMS40LS40LDIuNS0xLjEsMy41LTIuMSwxLTEsMS44LTIuMiwyLjQtMy43LjctMS41LDEuMy0zLjMsMS45LTUuNGgyLjZsLTMuMiwxNS4xaC0zOC4xdi00OC42YzAtMS45LDAtMy41LS4xLTQuNywwLTEuMy0uNC0yLjMtMS0zLjEtLjYtLjgtMS40LTEuMy0yLjUtMS42LTEuMi0uMy0yLjgtLjQtNC45LS40di0xLjdoNDYuMmwuOCwxMy4yaC0xLjhjLS40LTIuMy0uOS00LjEtMS41LTUuNC0uNi0xLjMtMS4zLTIuMy0yLjMtMi45LTEtLjctMi4yLTEuMS0zLjYtMS4zLTEuNC0uMi0zLjItLjMtNS4zLS4zaC0xNS40djIzLjhaIi8+CiAgICAgICAgPHBhdGggY2xhc3M9InN0MCIgZD0iTTY0NCwxNTMuNmMwLTEuOSwwLTMuNS0uMS00LjcsMC0xLjMtLjQtMi4zLTEtMy4xLS42LS44LTEuNC0xLjMtMi42LTEuNi0xLjEtLjMtMi44LS40LTQuOS0uNHYtMS43aDI3LjhjNC4yLDAsNy45LjQsMTAuOCwxLjMsMywuOSw1LjQsMi4xLDcuMiwzLjYsMS44LDEuNSwzLjIsMy4yLDQsNS4yLjksMS45LDEuMywzLjksMS4zLDYuMSwwLDMuMy0xLDYuMS0zLjEsOC40LTIuMSwyLjMtNC42LDMuOS03LjUsNC43di4yYzEuOC4zLDMuNC44LDUsMS41LDEuNi43LDMsMS43LDQuMywyLjksMS4zLDEuMiwyLjMsMi42LDMsNC4yLjcsMS42LDEuMSwzLjQsMS4xLDUuM3MtLjMsMi45LS44LDQuOGMtLjUsMS45LTEuNiwzLjctMy4yLDUuNS0xLjYsMS43LTQsMy4yLTcuMSw0LjUtMywxLjItNy4xLDEuOS0xMi4xLDEuOWgtMjIuM3YtNDguNlpNNjUyLjUsMTk3LjhjMy4xLjgsNi42LDEuMiwxMC4zLDEuMnMzLjktLjIsNS44LS43YzEuOS0uNSwzLjctMS4yLDUuMy0yLjIsMS42LTEsMi45LTIuMywzLjktMy45LDEtMS42LDEuNS0zLjUsMS41LTUuN3MtLjYtNC45LTEuNy02LjdjLTEuMS0xLjgtMi42LTMuMi00LjQtNC4zLTEuOC0xLjEtMy45LTEuOC02LjEtMi4yLTIuMy0uNC00LjUtLjYtNi44LS41bC03LjcuM3YyNC43Wk02NzAuMywxNjguNWMxLjktLjksMy40LTIsNC41LTMuMiwxLTEuMywxLjctMi42LDItMy45LjMtMS40LjQtMi41LjQtMy40LDAtMi40LS41LTQuMy0xLjUtNi0xLTEuNi0yLjMtMi45LTQtNC0xLjYtMS0zLjUtMS44LTUuNS0yLjItMi0uNS00LS43LTYtLjctMS42LDAtMi45LjUtMy45LDEuMy0xLC44LTEuOSwyLjEtMi43LDQtLjgsMS45LTEuMiw0LjctMS4yLDguNXYxMC44aDEwYzMuMywwLDUuOS0uNCw3LjgtMS4yWiIvPgogICAgICAgIDxwYXRoIGNsYXNzPSJzdDAiIGQ9Ik03NTIuOCwxODNjLjQsMy42LDEuMiw2LjYsMi42LDguOCwxLjQsMi4yLDMsNCw0LjgsNS4yLDEuOCwxLjIsMy42LDIsNS41LDIuNSwxLjkuNCwzLjUuNiw0LjkuNnMzLS4yLDQuNC0uNmMxLjUtLjQsMi43LTEsMy45LTEuOCwxLjEtLjgsMi0xLjksMi43LTMuMS43LTEuMiwxLTIuNywxLTQuMywwLTIuMy0uOC00LjMtMi4zLTYtMS41LTEuNy0zLjUtMy4zLTUuOS00LjgtMi40LTEuNS00LjktMi45LTcuNi00LjQtMi43LTEuNC01LjItMy03LjYtNC43LTIuNC0xLjctNC4zLTMuNy01LjgtNS44LTEuNS0yLjItMi4zLTQuOC0yLjMtNy44cy41LTQuNCwxLjQtNi40Yy45LTEuOSwyLjItMy42LDMuOC01LDEuNi0xLjQsMy40LTIuNSw1LjUtMy4zLDIuMS0uOCw0LjMtMS4yLDYuNy0xLjJzMy4xLjIsNC41LjVjMS40LjQsMi42LjgsMy43LDEuMi41LjIsMS4yLjcsMS45LDEuMi43LjUsMS41LDEsMi40LDEuNS45LjUsMS44LjgsMi44LjksMSwuMSwyLS4yLDMuMS0uOWwtLjMsMTYuNGgtMS42Yy0uMi0yLjQtLjctNC42LTEuNS02LjctLjgtMi4xLTEuOS00LTMuNC01LjUtMS41LTEuNS0zLjItMi44LTUuMi0zLjctMi0uOS00LjItMS40LTYuNy0xLjRzLTIuNS4yLTMuOC43Yy0xLjMuNS0yLjQsMS4xLTMuNCwxLjktMSwuOS0xLjgsMS45LTIuNCwzLS42LDEuMi0uOSwyLjQtLjksMy43LDAsMi4xLjgsNCwyLjUsNS42LDEuNywxLjYsMy43LDMuMSw2LjIsNC41LDIuNSwxLjQsNS4xLDIuOCw4LDQuMiwyLjksMS40LDUuNiwyLjksOCw0LjcsMi41LDEuNyw0LjUsMy43LDYuMiw1LjksMS43LDIuMiwyLjUsNC44LDIuNSw3LjdzLS41LDQuNi0xLjQsNi43Yy0uOSwyLjEtMi4zLDMuOS00LDUuNi0xLjcsMS42LTMuOCwyLjgtNi4yLDMuOC0yLjQuOS01LDEuNC04LDEuNHMtMy45LS4yLTUuNC0uNWMtMS41LS40LTIuOS0uOC00LjEtMS4yLS42LS4yLTEuMi0uNS0xLjctLjktLjUtLjQtMS4yLS44LTEuOS0xLjItLjgtLjQtMS43LS43LTIuOC0xLTEuMS0uMy0yLjUtLjQtNC4zLS40di0xNS41aDEuNloiLz4KICAgICAgICA8cGF0aCBjbGFzcz0ic3QwIiBkPSJNODE3LjEsMTQ1LjloLTUuMWMtNSwwLTguNC43LTEwLjMsMi4yLTEuNywxLjMtMyw0LjQtNC4xLDkuNGgtMi4ybC41LTE1LjVoNTEuM2wuNSwxNS41aC0yLjJjLTEuMS01LTIuNS04LjEtNC4xLTkuNC0xLjYtMS41LTUuMS0yLjItMTAuNC0yLjJoLTV2NTYuM2gtOS4xdi01Ni4zWiIvPgogICAgICAgIDxwYXRoIGNsYXNzPSJzdDAiIGQ9Ik04NTkuNSwxNDIuMWg4LjV2NjAuMmgtOC41di02MC4yWiIvPgogICAgICAgIDxwYXRoIGNsYXNzPSJzdDAiIGQ9Ik05ODYuNiwxNDIuMWgwcy0zLjksMC0zLjksMHY0NWgtLjJsLS40LS41aDBzLTM2LjItNDQuNS0zNi4yLTQ0LjVoMGMwLDAtNC41LDAtNC41LDB2NjAuMmg0di00Ny4zaC4xbDM5LjQsNDguM2gyLjh2LTUwLjljMC0xLjcsMC0zLjEuMS00LjIsMC0xLjEuNC0yLjEuOS0yLjcuNS0uNywxLjItMS4yLDIuMi0xLjUsMS0uMywxLjgtLjQsMy43LS40di0xLjRoLTguMVoiLz4KICAgICAgICA8cGF0aCBjbGFzcz0ic3QwIiBkPSJNNDE2LjUsMTQwLjhoLTEuNmwtMjcuMSw2MS41aDE1di0xLjZjLS44LDAtMS43LS4xLTIuNS0uMy0uOC0uMS0xLjYtLjMtMi4yLS42LS43LS4zLTEuMi0uNi0xLjctMS4xLS40LS41LS42LTEuMS0uNi0ycy4zLTEuOS44LTMuMWMuNC0uOS43LTEuNywxLTIuNGgwcy4zLS44LjMtLjhsMy41LTguM2gyMy40bDguMSwyMC4yaDhsLTI0LjMtNjEuNVpNNDAyLjgsMTc4LjhsMTAuNS0yNC4zLDEwLjMsMjQuM2gtMjAuOFoiLz4KICAgICAgICA8cGF0aCBjbGFzcz0ic3QwIiBkPSJNNDk2LjUsMTQyLjFoMHMtMy45LDAtMy45LDB2NDVoLS4ybC0uNC0uNWgwcy0zNi4yLTQ0LjUtMzYuMi00NC41aDBzLTQuNSwwLTQuNSwwdjYwLjJoMy45di00Ni4yaDB2LTEuMmguMmwzOS40LDQ4LjNoMi44di01MC45YzAtMS43LDAtMy4xLjEtNC4yLDAtMS4xLjQtMi4xLjktMi43LjUtLjcsMS4yLTEuMiwyLjMtMS41LDEtLjMsMS44LS40LDMuNy0uNHYtMS41aC04LjFaIi8+CiAgICAgICAgPHBhdGggY2xhc3M9InN0MCIgZD0iTTcyMi45LDE0MC42aC0xLjZsLTI3LjEsNjEuNWgxNXYtMS42Yy0uOSwwLTEuNy0uMi0yLjUtLjMtLjgtLjEtMS42LS4zLTIuMi0uNi0uNy0uMy0xLjItLjYtMS42LTEuMS0uNC0uNS0uNi0xLjItLjYtMnMuMy0xLjkuOC0zLjFjLjQtLjkuNy0xLjcsMS0yLjRoMGwuMy0uOCwzLjUtOC4zaDIzLjNsOC4xLDIwLjJoOGwtMjQuMi02MS41Wk03MDkuMiwxNzguN2wxMC41LTI0LjMsMTAuMiwyNC4zaC0yMC43WiIvPgogICAgICAgIDxwYXRoIGNsYXNzPSJzdDAiIGQ9Ik0zNDYuMywxODNjLjQsMy42LDEuMiw2LjYsMi42LDguOCwxLjQsMi4yLDMsNCw0LjgsNS4yLDEuOCwxLjIsMy43LDIsNS42LDIuNSwxLjkuNCwzLjUuNiw0LjkuNnMzLS4yLDQuNC0uNmMxLjUtLjQsMi43LTEsMy45LTEuOCwxLjEtLjgsMi0xLjksMi43LTMuMS43LTEuMiwxLTIuNywxLTQuMywwLTIuMy0uOC00LjMtMi4zLTYtMS41LTEuNy0zLjUtMy4zLTUuOS00LjgtMi40LTEuNS00LjktMi45LTcuNi00LjQtMi43LTEuNC01LjItMy03LjYtNC43LTIuNC0xLjctNC4zLTMuNy01LjktNS44LTEuNS0yLjItMi4zLTQuOC0yLjMtNy44cy41LTQuNCwxLjQtNi40Yy45LTEuOSwyLjItMy42LDMuOC01LDEuNi0xLjQsMy40LTIuNSw1LjUtMy4zLDIuMS0uOCw0LjMtMS4yLDYuNy0xLjJzMy4xLjIsNC41LjVjMS40LjQsMi42LjgsMy43LDEuMi42LjIsMS4yLjYsMS45LDEuMi43LjUsMS41LDEsMi40LDEuNS45LjUsMS44LjgsMi44LjksMSwuMSwyLS4yLDMuMS0uOWwtLjMsMTYuNGgtMS42Yy0uMi0yLjQtLjctNC42LTEuNS02LjctLjgtMi4xLTItNC0zLjQtNS41LTEuNC0xLjYtMy4yLTIuOC01LjItMy43LTItLjktNC4yLTEuNC02LjctMS40cy0yLjYuMi0zLjguN2MtMS4zLjUtMi40LDEuMS0zLjQsMS45LTEsLjktMS44LDEuOS0yLjQsMy0uNiwxLjItLjksMi40LS45LDMuNywwLDIuMS44LDQsMi41LDUuNiwxLjcsMS42LDMuNywzLjEsNi4yLDQuNSwyLjQsMS40LDUuMSwyLjgsOCw0LjIsMi45LDEuNCw1LjYsMi45LDgsNC43LDIuNSwxLjcsNC41LDMuNyw2LjIsNS45LDEuNywyLjIsMi41LDQuOCwyLjUsNy43cy0uNSw0LjYtMS40LDYuN2MtMSwyLjEtMi4zLDMuOS00LDUuNS0xLjcsMS42LTMuOCwyLjgtNi4yLDMuOC0yLjQuOS01LDEuNC03LjksMS40cy00LS4yLTUuNS0uNWMtMS41LS40LTIuOS0uOC00LjEtMS4yLS42LS4yLTEuMi0uNS0xLjctLjktLjUtLjQtMS4yLS44LTEuOS0xLjItLjgtLjQtMS43LS43LTIuOC0xLTEuMS0uMy0yLjYtLjQtNC4zLS40di0xNS41aDEuNloiLz4KICAgICAgICA8cGF0aCBjbGFzcz0ic3QwIiBkPSJNOTE1LjcsMTgyaC0yMy40bC0zLjUsOC41Yy0uMy44LS43LDEuOC0xLjIsMy0uNSwxLjItLjgsMi4yLS44LDMuMXMuMiwxLjUuNiwyYy40LjUsMSwuOSwxLjYsMS4xLjcuMywxLjQuNSwyLjIuNi44LjEsMS43LjIsMi41LjN2MS42aC0xNWwyNy4xLTYxLjZoMS42bDI0LjMsNjEuNmgtOGwtOC4xLTIwLjJaTTkwNC4yLDE1NC40bC0xMC41LDI0LjNoMjAuN2wtMTAuMy0yNC4zWiIvPgogICAgICA8L2c+CiAgICA8L2c+CiAgPC9nPgo8L3N2Zz4=" alt="Logo Universidad San Sebastián" class="uss-logo">
+</div>
+<div class="reveal">
+<div class="hero-badge"><span class="dot"></span> Proyecto Salud Digital 2026</div>
+</div>
+<h1 class="reveal reveal-delay-1">Lactancia Contigo</h1>
+<p class="hero-sub reveal reveal-delay-2">Plataforma digital de acompañamiento en lactancia materna postparto en Chile: conectando a madres con matronas a través de la tecnología para una lactancia exitosa.</p>
+<div class="hero-meta reveal reveal-delay-3">
+<span>🎓 Universidad San Sebastián</span>
+<span>👩‍⚕️ Obstetricia y Puericultura</span>
+<span>📅 2026</span>
+</div>
+<div class="hero-team reveal reveal-delay-3">
+<p class="team-docente">👨‍🏫 Docente: <strong>Cristhofer Zurita</strong></p>
+<p class="team-label">👥 Integrantes:</p>
+<div class="team-names">
+<span>María José Chávez</span>
+<span>Constanza Díaz</span>
+<span>Analía Méndez</span>
+<span>Brenda Millaneri</span>
+<span>Valentina Peran</span>
+<span>Natalia Revolledo</span>
+<span>Belén Uribe</span>
+<span>Kasandra Velásquez</span>
+<span>Marianne Yunge</span>
+</div>
+</div>
+<div class="hero-illustration reveal reveal-delay-4">🤱</div>
+</div>
+</section>
+
+<!-- ===== 2. CONTEXTO ===== -->
+<section class="section" id="contexto">
+<div class="section-inner">
+<span class="section-tag reveal">Contexto</span>
+<h2 class="section-title reveal">Contexto en Salud Pública en Chile</h2>
+<p class="section-subtitle reveal">La lactancia materna constituye una de las intervenciones más costo-efectivas para la reducción de morbimortalidad infantil y materna a nivel global.</p>
+
+<div class="stats-row reveal">
+<div class="stat-card"><div class="stat-number" data-target="820" data-suffix="k">0</div><div class="stat-label">Muertes infantiles prevenibles/año con LM (OMS)</div></div>
+<div class="stat-card"><div class="stat-number" data-target="57" data-suffix="%">0</div><div class="stat-label">Lactancia exclusiva al 6° mes en Chile (2023)</div></div>
+<div class="stat-card"><div class="stat-number" data-target="20" data-suffix="k">0</div><div class="stat-label">Muertes maternas evitables/año (Lancet)</div></div>
+</div>
+
+<div class="two-cols reveal">
+<div class="content-block">
+<h3>🏛️ Importancia Clínica de la Lactancia Materna</h3>
+<p>La Organización Mundial de la Salud (OMS) y UNICEF recomiendan la lactancia materna exclusiva (LME) durante los primeros seis meses de vida, seguida de alimentación complementaria adecuada hasta los dos años o más. La leche materna proporciona todos los nutrientes necesarios, anticuerpos protectores (IgA secretora), factores de crecimiento y prebióticos que fortalecen el microbioma intestinal del lactante.</p>
+<p>La evidencia científica demuestra que la LME reduce en un 13% la mortalidad infantil por causas prevenibles, disminuye la incidencia de infecciones respiratorias agudas en un 72%, de diarreas en un 50%, y de otitis media en un 23%. Además, se asocia a menor riesgo de obesidad infantil, diabetes tipo 2 y leucemia.</p>
+<p>Para la madre, la lactancia disminuye el riesgo de cáncer de mama premenopáusico en un 20%, cáncer de ovario, diabetes tipo 2 y depresión postparto. Favorece la involución uterina y fortalece el vínculo afectivo madre-hijo.</p>
+</div>
+<div class="content-block">
+<h3>🇨🇱 Políticas Públicas en Chile</h3>
+<p>La <strong>Estrategia Nacional de Salud 2021-2030</strong> del Ministerio de Salud establece metas específicas para el aumento de la lactancia materna exclusiva al sexto mes. Chile cuenta con una trayectoria importante en promoción de LM a través del programa <strong>Chile Crece Contigo</strong>, la Iniciativa Hospital Amigo del Niño (IHAN) y las normativas de protección a la maternidad.</p>
+<p>Desde la Atención Primaria de Salud (APS), los CESFAM constituyen el principal punto de contacto para el seguimiento de la diada madre-hijo. Sin embargo, la cobertura de controles postparto es insuficiente durante las primeras semanas, período crítico donde se producen la mayoría de los abandonos de lactancia.</p>
+<p>El <strong>Programa Nacional de Salud Digital</strong> (2018-2022 y su actualización) promueve la incorporación de tecnologías para mejorar el acceso y continuidad del cuidado, alineándose con la estrategia de transformación digital del sistema público.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ===== 3. PROBLEMA ===== -->
+<section class="section" id="problema">
+<div class="section-inner">
+<span class="section-tag reveal">Problema</span>
+<h2 class="section-title reveal">Identificación del Problema</h2>
+<p class="section-subtitle reveal">Existe una brecha crítica entre el alta hospitalaria y el primer control en APS, dejando a las madres sin acompañamiento profesional durante el período más vulnerable de la lactancia.</p>
+
+<div class="cards-grid reveal">
+<div class="card">
+<div class="card-icon pink">🚪</div>
+<h3>Falta de Acompañamiento Postparto</h3>
+<p>Tras el alta hospitalaria (24-48 horas postcesárea, 12-24 horas posparto vaginal), las madres enfrentan el establecimiento de la lactancia sin apoyo profesional continuo. El primer control en CESFAM suele realizarse entre 7 y 10 días después, dejando un vacío asistencial crítico durante las primeras horas y días donde se consolida o abandona la lactancia.</p>
+</div>
+<div class="card">
+<div class="card-icon green">📚</div>
+<h3>Déficit en Educación Prenatal y Postnatal</h3>
+<p>Los talleres prenatales tienen baja cobertura y asistencia. Muchas madres llegan al puerperio sin conocimientos sobre técnicas de acople, posiciones de amamantamiento, signos de transferencia efectiva de leche y manejo de complicaciones frecuentes como grietas del pezón, ingurgitación mamaria o mastitis.</p>
+</div>
+<div class="card">
+<div class="card-icon pink">🏥</div>
+<h3>Barreras de Acceso a Profesionales</h3>
+<p>La distribución inequitativa de matronas, las largas listas de espera en APS, la distancia geográfica en zonas rurales y la falta de horarios compatibles con el puerperio inmediato dificultan el acceso oportuno a consejería profesional cuando más se necesita.</p>
+</div>
+<div class="card">
+<div class="card-icon green">💭</div>
+<h3>Mitos Culturales Persistentes</h3>
+<p>Creencias como "mi leche no es suficiente", "el calostro no alimenta", "hay que complementar con fórmula desde el inicio" o "la lactancia no debe doler nunca" generan inseguridad materna y decisiones de abandono precoz basadas en información errónea transmitida intergeneracionalmente.</p>
+</div>
+</div>
+
+<div class="case-box reveal" style="margin-top:32px;">
+<span class="quote-icon">⚠️</span>
+<h4>Consecuencias Clínicas y Sociales</h4>
+<p>El abandono precoz de la lactancia incrementa la incidencia de infecciones gastrointestinales y respiratorias en lactantes, contribuye a la malnutrición, aumenta los costos sanitarios por hospitalizaciones evitables, y afecta el desarrollo cognitivo y emocional. A nivel materno, se asocia a mayor riesgo de depresión postparto, dificultades en el vínculo y sentimientos de culpa e inadecuación.</p>
+</div>
+</div>
+</section>
+
+<!-- ===== 4. JUSTIFICACIÓN ===== -->
+<section class="section" id="justificacion">
+<div class="section-inner">
+<span class="section-tag reveal">Justificación</span>
+<h2 class="section-title reveal">¿Por qué una Solución Digital?</h2>
+
+<div class="two-cols reveal">
+<div class="content-block">
+<h3>🔗 La Brecha en Continuidad del Cuidado</h3>
+<p>El modelo actual de atención en Chile presenta una fragmentación significativa entre el nivel hospitalario (donde ocurre el parto) y la APS (donde se realiza el seguimiento). Esta desconexión genera un "período ciego" donde las madres carecen de acompañamiento profesional justo cuando enfrentan los mayores desafíos de la lactancia: la bajada de leche, el acople correcto y la interpretación de señales del recién nacido.</p>
+<p>La salud digital, entendida como el uso de tecnologías de información y comunicación (TIC) aplicadas al cuidado de la salud, permite crear un puente virtual que asegura la continuidad asistencial. Las intervenciones basadas en mHealth han demostrado aumentar las tasas de LME entre un 10% y 25% según revisiones sistemáticas publicadas en el Journal of Medical Internet Research (JMIR).</p>
+</div>
+<div class="content-block">
+<h3>📱 Telesalud en Chile: Contexto Favorable</h3>
+<p>Chile presenta condiciones óptimas para la implementación de soluciones digitales en salud: un 92% de penetración de internet, más del 85% de la población con acceso a smartphones, y un marco regulatorio en desarrollo a través de la <strong>Estrategia de Salud Digital</strong> del MINSAL.</p>
+<p>La pandemia de COVID-19 aceleró la adopción de teleconsultas en el sistema público, demostrando que tanto los profesionales como las usuarias pueden adaptarse a modalidades de atención remota. Esta experiencia constituye una base cultural y tecnológica sobre la cual construir soluciones más sofisticadas y específicas como la plataforma propuesta.</p>
+<p>El <strong>Programa Nacional de Telesalud</strong> promueve activamente la incorporación de herramientas digitales en la APS, generando un entorno institucional favorable para la implementación de proyectos como Lactancia Contigo.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ===== 5-6. SOLUCIÓN ===== -->
+<section class="section" id="solucion">
+<div class="section-inner">
+<span class="section-tag reveal">Solución</span>
+<h2 class="section-title reveal">Lactancia Contigo: La Plataforma</h2>
+<p class="section-subtitle reveal">Una plataforma digital integral de acompañamiento en lactancia materna, diseñada para operar dentro del ecosistema de la Atención Primaria de Salud chilena.</p>
+
+<div class="two-cols reveal">
+<div class="content-block">
+<h3>💡 ¿Qué es?</h3>
+<p>Lactancia Contigo es una aplicación web y móvil que conecta a madres con lactantes de 0 a 6 meses con matronas de su CESFAM, ofreciendo acompañamiento continuo, educación basada en evidencia y seguimiento personalizado del proceso de lactancia. La plataforma funciona como extensión digital del cuidado presencial, no como sustituto, fortaleciendo el modelo de APS.</p>
+<h3 style="margin-top:20px;">🏥 Contexto de Implementación</h3>
+<p>Se implementa en los Centros de Salud Familiar (CESFAM) del sistema público, integrándose al flujo de atención existente. Cada madre es vinculada a su matrona de sector, quien supervisa su proceso a través de la plataforma. Se incorpora desde el control prenatal del tercer trimestre y se mantiene activa hasta los 6 meses postparto.</p>
+</div>
+<div class="content-block">
+<h3>👥 Público Objetivo e Innovación</h3>
+<p><strong>Primario:</strong> Madres con lactantes de 0 a 6 meses atendidas en el sistema público de salud (FONASA), con especial foco en primigestas y madres en situación de vulnerabilidad social.</p>
+<p><strong>Secundario:</strong> Matronas/es de APS que requieren herramientas para optimizar el seguimiento remoto y la educación en lactancia.</p>
+<p style="margin-top:12px;"><strong>Innovación:</strong> A diferencia de apps genéricas de maternidad, Lactancia Contigo se integra al sistema de salud público chileno, vincula a cada madre con su profesional tratante y utiliza inteligencia artificial para personalizar las recomendaciones según el perfil clínico y social de cada diada madre-hijo.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ===== 7. OBJETIVOS ===== -->
+<section class="section" id="objetivos">
+<div class="section-inner">
+<span class="section-tag reveal">Objetivos</span>
+<h2 class="section-title reveal">Objetivos del Proyecto</h2>
+
+<div class="case-box reveal" style="margin-bottom:30px;">
+<h4>🎯 Objetivo General</h4>
+<p>Desarrollar e implementar una plataforma digital de acompañamiento en lactancia materna que, integrada al modelo de Atención Primaria de Salud, permita mejorar las tasas de lactancia materna exclusiva al sexto mes en población usuaria de CESFAM, mediante el fortalecimiento de la continuidad del cuidado entre el nivel hospitalario y la atención primaria en Chile.</p>
+</div>
+
+<div class="cards-grid reveal">
+<div class="card">
+<div class="card-icon pink">1</div>
+<h3>OE1 — Continuidad Asistencial</h3>
+<p>Reducir en un 40% la brecha de contacto profesional entre el alta hospitalaria y el primer control postparto en APS, mediante la habilitación de canales digitales de comunicación matrona-madre durante las primeras 72 horas posparto.</p>
+</div>
+<div class="card">
+<div class="card-icon green">2</div>
+<h3>OE2 — Educación Basada en Evidencia</h3>
+<p>Proporcionar contenido educativo multimedia validado por profesionales de obstetricia, logrando que al menos el 80% de las usuarias complete los módulos sobre técnica de lactancia, signos de alarma y manejo de complicaciones frecuentes durante los primeros 30 días.</p>
+</div>
+<div class="card">
+<div class="card-icon pink">3</div>
+<h3>OE3 — Detección Precoz</h3>
+<p>Implementar un sistema de seguimiento digital con alertas automatizadas que permita identificar precozmente al menos el 70% de los casos con riesgo de abandono de lactancia, facilitando la intervención oportuna de la matrona.</p>
+</div>
+<div class="card">
+<div class="card-icon green">4</div>
+<h3>OE4 — Satisfacción Usuaria</h3>
+<p>Alcanzar un índice de satisfacción superior al 85% entre las madres usuarias de la plataforma, evaluado mediante encuesta estandarizada al tercer y sexto mes de uso, considerando variables de accesibilidad, utilidad y experiencia de usuario.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ===== 8. FUNCIONALIDADES ===== -->
+<section class="section" id="funcionalidades">
+<div class="section-inner">
+<span class="section-tag reveal">Funcionalidades</span>
+<h2 class="section-title reveal">Funcionalidades de la Plataforma</h2>
+<p class="section-subtitle reveal">Cada módulo ha sido diseñado para responder a necesidades reales identificadas en el proceso de lactancia materna.</p>
+
+<div class="cards-grid reveal">
+<div class="card">
+<div class="card-icon pink">💬</div>
+<h3>Chat con Matrona</h3>
+<p>Canal de mensajería asíncrona y sincrónica que conecta a cada madre con su matrona de sector. Permite enviar texto, imágenes (para evaluar acople o lesiones del pezón) y audios. La matrona puede responder con orientaciones personalizadas, derivar a control presencial si lo requiere, o escalar a especialista. Disponible en horario extendido con respuesta garantizada en menos de 4 horas hábiles.</p>
+</div>
+<div class="card">
+<div class="card-icon green">📊</div>
+<h3>Seguimiento Digital Continuo</h3>
+<p>Registro estructurado de indicadores clave: frecuencia y duración de las tomas, pañales mojados, curva de peso del lactante, estado emocional materno (escala de Edimburgo adaptada) y adherencia a LME. Los datos generan un dashboard clínico que la matrona puede revisar antes de cada control, optimizando la consulta presencial.</p>
+</div>
+<div class="card">
+<div class="card-icon pink">🎬</div>
+<h3>Videos Educativos</h3>
+<p>Biblioteca multimedia con contenido validado por comité de expertos: técnicas de acople en diferentes posiciones (cuna, rugby, acostada), extracción y conservación de leche, manejo de complicaciones, y alimentación materna. Los videos se desbloquean progresivamente según la edad del lactante, asegurando pertinencia temporal.</p>
+</div>
+<div class="card">
+<div class="card-icon green">💡</div>
+<h3>Tips Personalizados</h3>
+<p>Sistema de notificaciones inteligentes que envía recomendaciones personalizadas basadas en el perfil de cada diada: edad gestacional, tipo de parto, paridad, factores de riesgo identificados y patrones de uso de la plataforma. Los tips se adaptan según la fase de lactancia (calostro, transicional, madura).</p>
+</div>
+<div class="card">
+<div class="card-icon pink">🔔</div>
+<h3>Alertas Clínicas</h3>
+<p>Sistema automatizado de alertas tempranas que notifica a la matrona cuando se detectan patrones de riesgo: disminución en frecuencia de tomas, baja de peso significativa, signos de depresión postparto, o inactividad prolongada en la plataforma. Permite intervención proactiva antes de que ocurra el abandono de la lactancia.</p>
+</div>
+<div class="card">
+<div class="card-icon green">📅</div>
+<h3>Agenda de Controles</h3>
+<p>Integración con calendario de controles del CESFAM. Envía recordatorios automatizados, permite confirmar o reagendar citas, y genera resúmenes pre-consulta con los datos registrados en la plataforma para optimizar el tiempo del control presencial.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ===== 9. ROL DE LA MATRONA ===== -->
+<section class="section" id="matrona">
+<div class="section-inner">
+<span class="section-tag reveal">Rol Profesional</span>
+<h2 class="section-title reveal">Rol de la Matrona/Matrón</h2>
+<p class="section-subtitle reveal">La matrona es el eje central de la plataforma: su experticia clínica y competencias en consejería son irremplazables. La tecnología amplifica su alcance.</p>
+
+<div class="cards-grid reveal">
+<div class="card">
+<div class="card-icon pink">🩺</div>
+<h3>Consejería en Lactancia</h3>
+<p>La matrona ejerce la consejería en lactancia como competencia profesional fundamental, aplicando los principios de la comunicación efectiva y la escucha activa. A través de la plataforma, puede realizar consejería asíncrona mediante mensajería, evaluando imágenes del acople enviadas por la madre, identificando problemas de técnica y brindando orientación personalizada. Esta función se sustenta en las competencias establecidas por la International Board of Lactation Consultant Examiners (IBLCE).</p>
+</div>
+<div class="card">
+<div class="card-icon green">📋</div>
+<h3>Evaluación Clínica Remota</h3>
+<p>Mediante los datos registrados en la plataforma (frecuencia de tomas, patrón de eliminación, curva ponderal), la matrona realiza una evaluación clínica a distancia que complementa el examen presencial. Puede detectar precozmente signos de hipogalactia, ictericia neonatal, deshidratación o problemas de acople, derivando oportunamente a control presencial o urgencia según criterio clínico profesional.</p>
+</div>
+<div class="card">
+<div class="card-icon pink">📖</div>
+<h3>Educación en Salud</h3>
+<p>Diseña, valida y actualiza el contenido educativo de la plataforma, asegurando que esté basado en evidencia científica actualizada y sea culturalmente pertinente. Adapta los mensajes educativos al perfil de cada madre, considerando su nivel educacional, experiencia previa de lactancia, red de apoyo familiar y factores de riesgo psicosocial identificados en el control prenatal.</p>
+</div>
+<div class="card">
+<div class="card-icon green">💚</div>
+<h3>Acompañamiento Emocional</h3>
+<p>Más allá del aspecto técnico, la matrona provee contención emocional a través de la plataforma. El postparto es un período de alta vulnerabilidad psicológica, y la disponibilidad de un canal de comunicación con la profesional de confianza reduce la ansiedad materna, favorece la autoeficacia y contribuye a la prevención de la depresión postparto. Este rol se conecta con el modelo de cuidados centrados en la persona de la APS.</p>
+</div>
+</div>
+
+<div class="case-box reveal" style="margin-top:30px;">
+<h4>Relación con APS y Continuidad del Cuidado</h4>
+<p>La plataforma fortalece el modelo de salud familiar al permitir que la matrona de sector mantenga un vínculo activo con las madres de su población a cargo entre los controles presenciales. Esto materializa el principio de continuidad del cuidado que fundamenta la APS, transformando la atención episódica en un acompañamiento longitudinal. El rol de la matrona como gestora del cuidado se potencia al disponer de datos objetivos y una vía de comunicación permanente con sus usuarias.</p>
+</div>
+</div>
+</section>
+
+<!-- ===== 10. E-SALUD ===== -->
+<section class="section" id="esalud">
+<div class="section-inner">
+<span class="section-tag reveal">E-Salud</span>
+<h2 class="section-title reveal">Relación con E-Salud</h2>
+<p class="section-subtitle reveal">Lactancia Contigo se enmarca en los tres pilares de la salud digital definidos por la OMS y el Programa Nacional de Telesalud de Chile.</p>
+
+<div class="cards-grid reveal">
+<div class="card">
+<div class="card-icon pink">🖥️</div>
+<h3>Telemedicina</h3>
+<p>La plataforma implementa teleconsulta asíncrona entre matrona y madre, permitiendo evaluación clínica remota mediante el análisis de datos registrados, fotografías de la lactancia y reportes automatizados. Esto se alinea con la normativa técnica de telemedicina del MINSAL (Resolución Exenta N°856/2018) y la Ley N°21.541 de Telesalud, que regula la prestación de servicios de salud a distancia en Chile, otorgando el marco legal para la teleconsulta por profesionales no médicos como matronas.</p>
+</div>
+<div class="card">
+<div class="card-icon green">🎓</div>
+<h3>Teleeducación</h3>
+<p>El módulo educativo constituye una intervención de teleeducación en salud, proporcionando contenido multimedia validado científicamente, accesible 24/7 desde el dispositivo móvil de la usuaria. Los videos, infografías y módulos interactivos siguen principios de diseño instruccional adaptativo, permitiendo que cada madre acceda al contenido pertinente según su etapa de lactancia y necesidades específicas.</p>
+</div>
+<div class="card">
+<div class="card-icon pink">🤝</div>
+<h3>Teleasistencia</h3>
+<p>El sistema de alertas, seguimiento continuo y comunicación proactiva constituye teleasistencia sanitaria: monitoreo remoto del proceso de lactancia con intervención ante desviaciones. Esto permite detectar y abordar problemas antes de que escalen, reduciendo consultas de urgencia innecesarias y hospitalizaciones evitables por complicaciones asociadas al abandono de lactancia.</p>
+</div>
+</div>
+
+<div class="content-block reveal" style="margin-top:30px;">
+<h3>📋 Alineamiento con Políticas Nacionales</h3>
+<p>El proyecto se articula con la <strong>Estrategia de Transformación Digital en Salud</strong> del MINSAL, que promueve la incorporación de TIC en todos los niveles de atención. Asimismo, se vincula con los Objetivos Sanitarios de la Década 2021-2030, particularmente en los ejes de salud materno-infantil y fortalecimiento de la APS. La plataforma contribuye al cumplimiento de las metas del programa Chile Crece Contigo al fortalecer el acompañamiento durante los primeros meses de vida.</p>
+</div>
+</div>
+</section>
+
+<!-- ===== 11. ONTOLOGÍA ===== -->
+<section class="section" id="ontologia">
+<div class="section-inner">
+<span class="section-tag reveal">Ontología</span>
+<h2 class="section-title reveal">Ontología e Interoperabilidad</h2>
+
+<div class="two-cols reveal">
+<div class="content-block">
+<h3>🔄 Interoperabilidad en Salud</h3>
+<p>La interoperabilidad se define como la capacidad de diferentes sistemas de información en salud para intercambiar, interpretar y utilizar datos de manera coordinada. Lactancia Contigo se diseña siguiendo estándares internacionales para garantizar la integración con los sistemas clínicos existentes en Chile.</p>
+<p>Se implementa el estándar <strong>HL7 FHIR (Fast Healthcare Interoperability Resources)</strong>, que permite el intercambio de recursos clínicos estructurados como datos del paciente, observaciones clínicas, planes de cuidado y resultados. Esto facilita la conexión con SIDRA (Sistema de Información de la Red Asistencial), la ficha clínica electrónica de APS y los registros del Programa Nacional de Inmunizaciones.</p>
+</div>
+<div class="content-block">
+<h3>🏗️ Estándares y Taxonomías</h3>
+<p>La plataforma utiliza terminologías estandarizadas como <strong>SNOMED-CT</strong> para la codificación de diagnósticos y procedimientos relacionados con la lactancia, y <strong>CIE-10</strong> para la clasificación de complicaciones. Los datos de seguimiento se estructuran según el modelo de información de openEHR, permitiendo la portabilidad y reutilización de datos clínicos.</p>
+<p>La arquitectura de datos implementa un modelo ontológico que define las relaciones semánticas entre conceptos clave: madre, lactante, tipo de lactancia, complicaciones, intervenciones y resultados. Esto permite no solo el registro sino el análisis inteligente de datos para la toma de decisiones clínicas y la generación de indicadores poblacionales.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ===== 12. ÉTICA ===== -->
+<section class="section" id="etica">
+<div class="section-inner">
+<span class="section-tag reveal">Ética y Legal</span>
+<h2 class="section-title reveal">Aspectos Éticos, Legales y Ciberseguridad</h2>
+
+<div class="cards-grid reveal">
+<div class="card">
+<div class="card-icon pink">🔒</div>
+<h3>Protección de Datos Personales</h3>
+<p>La plataforma cumple con la <strong>Ley 19.628</strong> sobre Protección de la Vida Privada y sus modificaciones. Los datos personales y de salud se clasifican como datos sensibles, requiriendo consentimiento expreso e informado para su recopilación y tratamiento. Se implementan principios de minimización de datos, limitación de finalidad y proporcionalidad en el tratamiento de información.</p>
+</div>
+<div class="card">
+<div class="card-icon green">📜</div>
+<h3>Confidencialidad Clínica</h3>
+<p>Todos los datos clínicos se manejan bajo estricta confidencialidad, alineándose con el secreto profesional que rige la práctica de la matrona según el Código de Ética del Colegio de Matronas de Chile. El acceso a la información está segmentado por roles: cada matrona solo visualiza datos de las madres de su sector, y existen protocolos de auditoría para todo acceso a datos sensibles.</p>
+</div>
+<div class="card">
+<div class="card-icon pink">✅</div>
+<h3>Consentimiento Informado Digital</h3>
+<p>El proceso de consentimiento informado se implementa de forma digital, cumpliendo con la Ley 20.584 de Derechos y Deberes del Paciente. La madre recibe información clara sobre: qué datos se recopilan, con qué finalidad, quién tiene acceso, por cuánto tiempo se almacenan, y cómo ejercer sus derechos de acceso, rectificación y eliminación. El consentimiento es revocable en cualquier momento.</p>
+</div>
+<div class="card">
+<div class="card-icon green">🛡️</div>
+<h3>Ciberseguridad</h3>
+<p>Se implementan medidas de seguridad técnicas y organizativas: cifrado end-to-end (AES-256) para datos en tránsito y reposo, autenticación multifactor para profesionales, servidores alojados en territorio chileno conforme a la normativa de datos de salud, respaldos automatizados, pruebas de penetración periódicas y plan de respuesta ante incidentes de seguridad.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ===== 13. CALIDAD ===== -->
+<section class="section" id="calidad">
+<div class="section-inner">
+<span class="section-tag reveal">Calidad</span>
+<h2 class="section-title reveal">Estándares de Calidad y Seguridad</h2>
+
+<div class="two-cols reveal">
+<div class="content-block">
+<h3>📋 Protocolos Clínicos</h3>
+<p>Todo el contenido clínico y las recomendaciones de la plataforma se basan en guías de práctica clínica actualizadas: la Guía Perinatal del MINSAL (2015), las recomendaciones de la OMS sobre lactancia materna (2023), y los protocolos de la Academy of Breastfeeding Medicine (ABM). Un comité clínico multidisciplinario revisa y actualiza los contenidos semestralmente.</p>
+<p>Los algoritmos de alertas y detección de riesgo son validados por un panel de expertos en lactancia, y las respuestas automatizadas incluyen siempre la recomendación de consultar a la matrona cuando la situación lo requiere, evitando la sustitución del juicio clínico profesional.</p>
+</div>
+<div class="content-block">
+<h3>📊 Indicadores de Calidad</h3>
+<p>La plataforma implementa un sistema de monitoreo de calidad basado en indicadores medibles: tiempo de respuesta del chat (meta <4 horas), tasa de resolución de consultas, NPS (Net Promoter Score) de las usuarias, tasa de derivación a control presencial, y concordancia entre evaluación remota y hallazgos presenciales. Estos indicadores se reportan mensualmente al equipo directivo del CESFAM para la mejora continua del servicio.</p>
+<p>Se aplican estándares de usabilidad según las heurísticas de Nielsen para interfaces de salud, garantizando accesibilidad WCAG 2.1 nivel AA, y se realizan pruebas de usabilidad con madres reales antes de cada actualización mayor.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ===== 14. BRECHAS ===== -->
+<section class="section" id="brechas">
+<div class="section-inner">
+<span class="section-tag reveal">Brechas Digitales</span>
+<h2 class="section-title reveal">Brechas Digitales y Aporte Tecnológico</h2>
+
+<div class="two-cols reveal">
+<div class="content-block">
+<h3>📱 ¿Qué son las Brechas Digitales?</h3>
+<p>Las brechas digitales representan las desigualdades en el acceso, uso y apropiación de tecnologías de información y comunicación entre distintos grupos poblacionales. En Chile, si bien la penetración de internet supera el 90%, persisten brechas significativas asociadas a edad, nivel socioeconómico, ruralidad, nivel educacional y alfabetización digital.</p>
+<p>En el contexto de salud materna, estas brechas se manifiestan en: madres sin acceso a datos móviles, baja alfabetización digital en población vulnerable, desconfianza hacia herramientas tecnológicas en salud, y falta de dispositivos adecuados para acceder a plataformas complejas.</p>
+</div>
+<div class="content-block">
+<h3>🌉 Cómo la Plataforma Reduce Brechas</h3>
+<p><strong>Diseño inclusivo:</strong> Interfaz simple e intuitiva con iconografía clara, tamaños de texto ajustables, y soporte para lectores de pantalla. Se privilegia el bajo consumo de datos móviles y la compatibilidad con dispositivos de gama baja.</p>
+<p><strong>Modo offline:</strong> Los contenidos educativos pueden descargarse para visualización sin conexión, permitiendo el acceso en zonas con conectividad limitada.</p>
+<p><strong>Capacitación:</strong> Se incluye un tutorial interactivo de onboarding y la matrona acompaña presencialmente el primer uso de la plataforma durante el control prenatal.</p>
+<p><strong>Acceso alternativo:</strong> Para madres sin smartphone, se ofrece acceso vía SMS para alertas básicas y un canal telefónico de respaldo.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ===== 15. CASO DE USO ===== -->
+<section class="section" id="caso">
+<div class="section-inner">
+<span class="section-tag reveal">Caso de Uso</span>
+<h2 class="section-title reveal">Caso de Uso: Historia de María</h2>
+
+<div class="case-box reveal">
+<span class="quote-icon">📖</span>
+<h4>María, 23 años — Madre Primeriza</h4>
+<p>María es una madre primeriza de 23 años, atendida en el CESFAM de su comuna en la Región Metropolitana. Durante su embarazo, asistió a los controles prenatales donde su matrona, Claudia, le presentó la plataforma Lactancia Contigo y la ayudó a crear su cuenta.</p>
+<p style="margin-top:12px;">Tras un parto vaginal sin complicaciones, María recibe el alta a las 24 horas. En casa, al segundo día, experimenta dolor intenso al amamantar y observa grietas en ambos pezones. Su bebé llora constantemente y ella siente que "su leche no alcanza". Su suegra le sugiere dar fórmula.</p>
+<p style="margin-top:12px;">Angustiada, María abre la app y envía un mensaje a Claudia con una foto del acople. En 2 horas, Claudia responde: identifica un acople superficial, le envía un video de corrección de técnica y le explica que el llanto frecuente es normal en la bajada de leche. Le indica aplicar leche materna en las grietas y le agenda una videollamada para el día siguiente.</p>
+<p style="margin-top:12px;">En la videollamada, Claudia guía a María para mejorar la posición. Le recuerda que el calostro es suficiente y que la bajada de leche ocurrirá entre el día 3 y 5. María recibe tips diarios personalizados y registra las tomas en la app. Al día 5, la bajada de leche llega y el bebé comienza a ganar peso. María continúa con LME gracias al apoyo oportuno de su matrona a través de la plataforma.</p>
+</div>
+</div>
+</section>
+
+<!-- ===== 16. FLUJO ===== -->
+<section class="section" id="flujo">
+<div class="section-inner">
+<span class="section-tag reveal">Flujo de Uso</span>
+<h2 class="section-title reveal">Flujo de Uso Paso a Paso</h2>
+<p class="section-subtitle reveal">Desde el registro hasta el seguimiento continuo, un recorrido claro y sencillo.</p>
+
+<div class="flow-steps reveal">
+<div class="flow-step"><h4>Registro</h4><p>La matrona registra a la madre durante el control prenatal del tercer trimestre. Se crea el perfil con datos clínicos relevantes.</p></div>
+<div class="flow-step"><h4>Onboarding</h4><p>Tutorial interactivo de la app. La matrona acompaña el primer uso presencialmente.</p></div>
+<div class="flow-step"><h4>Alta y Activación</h4><p>Al alta hospitalaria se activa el seguimiento activo. La plataforma envía el primer contacto digital.</p></div>
+<div class="flow-step"><h4>Uso Diario</h4><p>La madre registra tomas, consulta videos, envía dudas por chat y recibe tips personalizados.</p></div>
+<div class="flow-step"><h4>Seguimiento</h4><p>La matrona revisa dashboards, responde consultas, activa alertas y programa controles presenciales.</p></div>
+</div>
+</div>
+</section>
+
+<!-- ===== 17. INNOVACIÓN ===== -->
+<section class="section" id="innovacion">
+<div class="section-inner">
+<span class="section-tag reveal">Innovación</span>
+<h2 class="section-title reveal">Innovación Tecnológica</h2>
+<p class="section-subtitle reveal">Lactancia Contigo incorpora tecnologías emergentes para optimizar la experiencia y los resultados clínicos.</p>
+
+<div class="cards-grid reveal">
+<div class="card">
+<div class="card-icon pink">🤖</div>
+<h3>IA para Recomendaciones</h3>
+<p>Un motor de inteligencia artificial analiza los datos registrados por la madre (frecuencia de tomas, patrones de sueño del lactante, estado emocional) y genera recomendaciones personalizadas basadas en modelos predictivos entrenados con datos de lactancia exitosa. El sistema identifica factores de riesgo de abandono con una anticipación de 48-72 horas, permitiendo intervención preventiva.</p>
+</div>
+<div class="card">
+<div class="card-icon green">🎯</div>
+<h3>Personalización Adaptativa</h3>
+<p>La plataforma adapta dinámicamente su contenido según el perfil de cada diada: tipo de parto, paridad, edad gestacional, complicaciones identificadas y patrones de uso. Una madre con cesárea recibe contenido sobre posiciones que evitan presión en la herida; una madre de gemelos recibe guías de lactancia simultánea. Esta personalización mejora la relevancia y adherencia.</p>
+</div>
+<div class="card">
+<div class="card-icon pink">🔔</div>
+<h3>Alertas Inteligentes</h3>
+<p>El sistema de alertas utiliza algoritmos de machine learning para distinguir entre variaciones normales y patrones preocupantes. Considera múltiples variables simultáneamente: si la madre deja de registrar tomas por 12 horas, si el patrón de pañales cambia, o si las respuestas al screening de ánimo indican riesgo de depresión postparto. La alerta se envía tanto a la madre como a la matrona con nivel de prioridad diferenciado.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ===== 18. GESTIÓN DEL CAMBIO ===== -->
+<section class="section" id="gestion">
+<div class="section-inner">
+<span class="section-tag reveal">Gestión del Cambio</span>
+<h2 class="section-title reveal">Gestión del Cambio</h2>
+
+<div class="timeline reveal">
+<div class="timeline-item">
+<h4>Fase 1 — Sensibilización (Mes 1-2)</h4>
+<p>Presentación del proyecto al equipo directivo y profesional del CESFAM. Identificación de líderes de opinión entre las matronas, socialización de beneficios y resolución de resistencias iniciales. Se realiza un diagnóstico de la cultura digital del equipo y las condiciones tecnológicas del establecimiento.</p>
+</div>
+<div class="timeline-item">
+<h4>Fase 2 — Capacitación (Mes 2-3)</h4>
+<p>Programa de formación para matronas: uso técnico de la plataforma, protocolos de teleconsulta en lactancia, manejo de datos y registros digitales. Se incluyen talleres prácticos con simulación de casos y acompañamiento durante las primeras semanas de uso real. Se certifica a cada profesional antes de la implementación.</p>
+</div>
+<div class="timeline-item">
+<h4>Fase 3 — Piloto (Mes 3-5)</h4>
+<p>Implementación piloto con un grupo controlado de 50 madres y 5 matronas en un CESFAM seleccionado. Se evalúan indicadores de proceso, se recogen retroalimentaciones y se realizan ajustes técnicos y de flujo antes del escalamiento.</p>
+</div>
+<div class="timeline-item">
+<h4>Fase 4 — Escalamiento (Mes 6-12)</h4>
+<p>Expansión progresiva a otros sectores del CESFAM y posteriormente a otros establecimientos de la comuna. Se establece un equipo de soporte técnico y clínico permanente, y se integra la plataforma en los protocolos institucionales de atención prenatal y postparto.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ===== 19. EVALUACIÓN ===== -->
+<section class="section" id="evaluacion">
+<div class="section-inner">
+<span class="section-tag reveal">Evaluación</span>
+<h2 class="section-title reveal">Evaluación del Proyecto</h2>
+<p class="section-subtitle reveal">Un sistema de indicadores medibles permite evaluar el impacto y la efectividad de la plataforma.</p>
+
+<table class="indicator-table reveal">
+<thead>
+<tr><th>Indicador</th><th>Fórmula / Descripción</th><th>Meta</th><th>Frecuencia</th></tr>
+</thead>
+<tbody>
+<tr><td>Tasa de LME al 6° mes</td><td>N° madres con LME al 6° mes / Total de madres registradas × 100</td><td>≥ 65%</td><td>Semestral</td></tr>
+<tr><td>Satisfacción usuaria</td><td>Encuesta estandarizada (escala Likert 1-5)</td><td>≥ 4.2/5</td><td>Trimestral</td></tr>
+<tr><td>Adherencia a la plataforma</td><td>N° madres activas al mes 3 / Total registradas × 100</td><td>≥ 70%</td><td>Mensual</td></tr>
+<tr><td>Tiempo de respuesta chat</td><td>Promedio de horas entre consulta y respuesta</td><td>< 4 hrs</td><td>Semanal</td></tr>
+<tr><td>Detección precoz de riesgo</td><td>N° alertas activadas con intervención oportuna / Total alertas × 100</td><td>≥ 80%</td><td>Mensual</td></tr>
+<tr><td>Reducción de consultas urgencia</td><td>Comparación pre-post de consultas por complicaciones de lactancia</td><td>↓ 30%</td><td>Semestral</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<!-- ===== 20. BENEFICIOS E IMPACTO ===== -->
+<section class="section" id="beneficios">
+<div class="section-inner">
+<span class="section-tag reveal">Impacto</span>
+<h2 class="section-title reveal">Beneficios e Impacto en Salud Pública</h2>
+
+<div class="benefit-cols reveal">
+<div class="benefit-col pink-bg">
+<h3>👩 Para la Madre</h3>
+<ul>
+<li>Acompañamiento profesional continuo que reduce la ansiedad y favorece la autoeficacia materna en el proceso de lactancia</li>
+<li>Acceso inmediato a orientación profesional sin necesidad de desplazamiento, crucial durante el puerperio</li>
+<li>Educación basada en evidencia que desmitifica creencias erróneas y empodera la toma de decisiones informada</li>
+<li>Detección precoz de depresión postparto mediante screening integrado</li>
+<li>Fortalecimiento del vínculo con la matrona tratante y el equipo de salud</li>
+</ul>
+</div>
+<div class="benefit-col green-bg">
+<h3>👶 Para el Recién Nacido</h3>
+<ul>
+<li>Mayor probabilidad de recibir lactancia materna exclusiva durante los primeros 6 meses, con todos sus beneficios inmunológicos y nutricionales</li>
+<li>Detección temprana de problemas de alimentación, deshidratación o ictericia a través del monitoreo continuo</li>
+<li>Menor exposición a riesgos asociados al uso inadecuado de fórmulas: preparación incorrecta, contaminación, alergias</li>
+<li>Mejor desarrollo cognitivo y emocional asociado a la lactancia materna prolongada</li>
+</ul>
+</div>
+<div class="benefit-col white-bg">
+<h3>🏥 Para el Sistema de Salud</h3>
+<ul>
+<li>Reducción de hospitalizaciones por deshidratación, desnutrición e infecciones asociadas al abandono precoz de LM</li>
+<li>Optimización del tiempo profesional de las matronas mediante la priorización de casos de mayor riesgo</li>
+<li>Generación de datos epidemiológicos sobre patrones de lactancia a nivel poblacional</li>
+<li>Disminución de costos asociados a fórmulas lácteas del programa PNAC</li>
+<li>Fortalecimiento del modelo de APS y continuidad del cuidado</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ===== 21. LIMITACIONES ===== -->
+<section class="section" id="limitaciones">
+<div class="section-inner">
+<span class="section-tag reveal">Limitaciones</span>
+<h2 class="section-title reveal">Limitaciones del Proyecto</h2>
+
+<div class="two-cols reveal">
+<div class="content-block">
+<h3>📱 Acceso Digital</h3>
+<p>A pesar de la alta penetración de smartphones en Chile, persiste un porcentaje de madres sin acceso a dispositivos adecuados o conectividad estable, particularmente en zonas rurales y población en situación de vulnerabilidad extrema. La brecha de alfabetización digital puede dificultar la adopción en madres de mayor edad o menor nivel educacional. Las estrategias de acceso alternativo (SMS, teléfono) mitigan parcialmente esta limitación pero no replican la experiencia completa de la plataforma.</p>
+</div>
+<div class="content-block">
+<h3>👩‍⚕️ Recursos Humanos</h3>
+<p>La implementación exitosa requiere que las matronas dispongan de tiempo protegido dentro de su jornada laboral para gestionar las consultas digitales, lo cual puede ser complejo en CESFAM con alta carga asistencial. La resistencia al cambio por parte de algunos profesionales, la necesidad de capacitación continua y la rotación de personal representan desafíos para la sustentabilidad del proyecto. Además, la plataforma no reemplaza la evaluación clínica presencial, por lo que debe integrarse como complemento y no como sustituto.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ===== 22. CONCLUSIÓN ===== -->
+<section class="section" id="conclusion">
+<div class="section-inner" style="text-align:center;">
+<span class="section-tag reveal">Conclusión</span>
+<h2 class="section-title reveal">Conclusión</h2>
+
+<div class="content-block reveal" style="max-width:800px; margin:0 auto; text-align:left;">
+<p>Lactancia Contigo representa una propuesta innovadora y factible para abordar uno de los desafíos más relevantes de la salud materno-infantil en Chile: la brecha de acompañamiento profesional durante el período crítico de establecimiento de la lactancia materna. Al integrar tecnología digital con el modelo de Atención Primaria de Salud, la plataforma no pretende reemplazar el vínculo presencial entre matrona y madre, sino potenciarlo, asegurando continuidad del cuidado cuando más se necesita.</p>
+<p>El proyecto se sustenta en evidencia científica sólida, se alinea con las políticas públicas vigentes en Chile y responde a los criterios de calidad, seguridad, ética e interoperabilidad que exige la salud digital contemporánea. Su diseño centrado en la usuaria, la personalización mediante inteligencia artificial y la integración con los sistemas clínicos existentes lo posicionan como una herramienta con potencial de escalamiento a nivel nacional.</p>
+<p>El rol de la matrona como eje articulador de la plataforma reafirma la importancia insustituible del profesional de salud en el acompañamiento de la lactancia. La tecnología amplifica su alcance, optimiza su tiempo y le proporciona datos objetivos para una toma de decisiones más informada, pero es su experticia clínica, su calidez humana y su compromiso profesional lo que hace posible que cada madre reciba el apoyo que necesita para una lactancia exitosa.</p>
+</div>
+
+<div class="hero-illustration reveal" style="margin-top:40px; width:160px; height:160px; font-size:4rem;">💚</div>
+</div>
+</section>
+
+<!-- ===== 23. REFERENCIAS ===== -->
+<section class="section" id="referencias">
+<div class="section-inner">
+<span class="section-tag reveal">Referencias</span>
+<h2 class="section-title reveal">Referencias Bibliográficas</h2>
+
+<ul class="ref-list reveal">
+<li>Organización Mundial de la Salud (OMS). (2023). <em>Recomendaciones sobre lactancia materna.</em> Ginebra: OMS.</li>
+<li>UNICEF. (2022). <em>Breastfeeding: A Mother's Gift, for Every Child.</em> Nueva York: UNICEF.</li>
+<li>Ministerio de Salud de Chile (MINSAL). (2015). <em>Guía Perinatal.</em> Santiago: MINSAL.</li>
+<li>Ministerio de Salud de Chile (MINSAL). (2021). <em>Estrategia Nacional de Salud 2021-2030.</em> Santiago: MINSAL.</li>
+<li>Ministerio de Salud de Chile (MINSAL). (2018). <em>Estrategia de Salud Digital.</em> Santiago: MINSAL.</li>
+<li>Ley N° 19.628 sobre Protección de la Vida Privada. Congreso Nacional de Chile.</li>
+<li>Ley N° 20.584 sobre Derechos y Deberes de los Pacientes. Congreso Nacional de Chile.</li>
+<li>Ley N° 21.541 sobre Telesalud. Congreso Nacional de Chile.</li>
+<li>Rollins, N. et al. (2016). Why invest, and what it will take to improve breastfeeding practices? <em>The Lancet</em>, 387(10017), 491-504.</li>
+<li>Victora, C. et al. (2016). Breastfeeding in the 21st century: epidemiology, mechanisms, and lifelong effect. <em>The Lancet</em>, 387(10017), 475-490.</li>
+<li>Academy of Breastfeeding Medicine. (2020). <em>ABM Clinical Protocols.</em></li>
+<li>Programa Chile Crece Contigo. Ministerio de Desarrollo Social de Chile.</li>
+</ul>
+</div>
+</section>
+
+<footer class="footer">
+<p>🤱 <strong>Lactancia Contigo</strong> — Proyecto de Salud Digital</p>
+<p>Universidad San Sebastián · Carrera de Obstetricia y Puericultura · 2026</p>
+<p style="margin-top:4px;">Docente: Cristhofer Zurita</p>
+</footer>
+
+<script>
+/* ========== SCROLL REVEAL ========== */
+function initReveal() {
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+}
+
+/* ========== NAVBAR SCROLL ========== */
+function initNavbar() {
+  const nav = document.querySelector('.navbar');
+  const links = document.querySelectorAll('.nav-links a');
+  const sections = document.querySelectorAll('.section');
+  const progress = document.querySelector('.scroll-progress');
+  const toggle = document.querySelector('.nav-toggle');
+  const menu = document.querySelector('.nav-links');
+
+  window.addEventListener('scroll', () => {
+    // shadow
+    nav.classList.toggle('scrolled', window.scrollY > 40);
+    // progress bar
+    const h = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.width = (window.scrollY / h * 100) + '%';
+    // active link
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 200) current = s.id;
+    });
+    links.forEach(a => {
+      a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+    });
+  });
+
+  // mobile toggle
+  if (toggle) {
+    toggle.addEventListener('click', () => menu.classList.toggle('open'));
+    links.forEach(a => a.addEventListener('click', () => menu.classList.remove('open')));
+  }
+}
+
+/* ========== ACCORDION ========== */
+function initAccordions() {
+  document.querySelectorAll('.accordion-header').forEach(h => {
+    h.addEventListener('click', () => {
+      const item = h.parentElement;
+      const wasOpen = item.classList.contains('open');
+      // close all siblings
+      item.parentElement.querySelectorAll('.accordion-item').forEach(i => i.classList.remove('open'));
+      if (!wasOpen) item.classList.add('open');
+    });
+  });
+}
+
+/* ========== COUNTER ANIMATION ========== */
+function initCounters() {
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting && !e.target.dataset.counted) {
+        e.target.dataset.counted = 'true';
+        const target = parseInt(e.target.dataset.target);
+        const suffix = e.target.dataset.suffix || '';
+        let current = 0;
+        const step = Math.max(1, Math.floor(target / 60));
+        const timer = setInterval(() => {
+          current += step;
+          if (current >= target) { current = target; clearInterval(timer); }
+          e.target.textContent = current + suffix;
+        }, 25);
+      }
+    });
+  }, { threshold: 0.5 });
+  document.querySelectorAll('.stat-number[data-target]').forEach(el => obs.observe(el));
+}
+
+/* ========== SMOOTH SCROLL ========== */
+function initSmoothScroll() {
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+}
+
+/* ========== INIT ========== */
+document.addEventListener('DOMContentLoaded', () => {
+  initReveal();
+  initNavbar();
+  initAccordions();
+  initCounters();
+  initSmoothScroll();
+});
+
+</script>
+</body>
+</html>
